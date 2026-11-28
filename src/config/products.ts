@@ -2246,12 +2246,13 @@ Hardware and analyzer compatibility depend on supported models, communication in
   keywords: "LactoTrack AMCS, all in one dairy automation platform, automatic milk collection system, AMCS software, automatic milk collection center software, dairy automation software, dairy management software India, milk collection software, milk procurement software, dairy mobile application, web based dairy management system, electronic milk weighing scale, milk weighing machine with thermal printer, built in thermal printer, milk collection receipt printer, multi brand milk analyzer integration, Ekomilk analyzer integration, Advance milk analyzer integration, Lactoscan analyzer integration, Essae milk analyzer integration, milk analyzer software, milk FAT SNF testing, milk quality testing software, FAT SNF CLR density, farmer wise milk collection, automatic milk billing software, dairy rate chart management, farmer payment management, milk collection center management, dairy society software, milk cooperative management software, dairy inventory management, milk purchase and sales management, milk dispatch management, dairy collection reports, dairy billing reports, dairy automation India"
 },
 ];
+
 export const creamSeparatorMachine: Products[] = [
   {
     id: 1,
     name: "Paras Milk Cream Separator Machine 7 UT HO 60 LPH",
     url: "cream-separator-machine-7ut-ho-60-lph",
-updatedAt: "2026-07-09",
+    updatedAt: "2026-07-09",
     category: "dairy-equipment",
     smallDesc:
       "The Paras Milk Cream Separator Machine 7 UT HO 60 LPH is a hand-operated stainless steel cream separator designed for efficient milk fat separation. Ideal for dairy farms, milk collection centers, and small dairy plants.",
@@ -2282,7 +2283,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "1D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: "10-12",
       },
       {
@@ -2318,7 +2319,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "paras milk separator, milk cream separator machine, Paras Milk Cream Separator Machine, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 60 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, hand operated milk separator, 60 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, Paras cream separator",
+      "Paras 7 UT HO 60 LPH cream separator, Paras hand operated milk cream separator, 60 LPH milk cream separator price, buy Paras 60 LPH cream separator, purchase hand operated cream separator, manual milk separator machine price, small dairy cream separator, stainless steel milk separator, Paras milk separator dealer, Paras cream separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, milk separator supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy ",
   },
   {
     id: 2,
@@ -2350,7 +2351,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "2C",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: "10-12",
       },
       {
@@ -2391,7 +2392,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, paras milk separator, Paras Milk Cream Separator Machine, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 60 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, hand operated milk separator, 60 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, Paras cream separator",  },
+      " Paras 7 UT AE 60 LPH cream separator, Paras electric milk cream separator, 60 LPH electric cream separator price, buy Paras electric cream separator, purchase 60 LPH milk separator, electric milk separator machine price, small electric dairy separator, stainless steel electric cream separator, Paras milk separator dealer, Paras cream separator supplier, Paras cream separator distributor, buy electric cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, cream separator supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",  },
   {
     id: 3,
     name: "Paras Milk Cream Separator Machine 8 HO 90 LPH",
@@ -2426,7 +2427,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "3D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: "14-16 ",
       },
       {
@@ -2462,15 +2463,15 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, paras milk separator, Paras Milk Cream Separator Machine, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 90 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator,90 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, Paras cream separator",
+      " Paras 8 HO 90 LPH cream separator, Paras hand operated cream separator, 90 LPH milk separator price, buy Paras 90 LPH milk separator, purchase manual milk cream separator, manual milk separator machine price, hand operated dairy separator, stainless steel milk cream separator, Paras cream separator dealer, Paras milk separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator supplier in Hanumangarh, dairy machinery dealer in Anupgarh, milk processing equipment Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
     },
   {
     id: 4,
     name: "Paras Milk Cream Separator Machine 8 AE 90 LPH",
-    url: "cream-separator-machine-8-ae-90-lph", updatedAt: "2026-07-09",
+    url: "cream-separator-machine-8-ae-90-lph", 
+    updatedAt: "2026-07-09",
     category: "dairy-equipment",
-    smallDesc:
-      "The Paras Milk Cream Separator Machine 8 AE 90 LPH is an electric cream separator with 90 LPH capacity, offering efficient cream extraction for commercial dairy operations.",
+    smallDesc: "The Paras Milk Cream Separator Machine 8 AE 90 LPH is an electric cream separator with 90 LPH capacity, offering efficient cream extraction for commercial dairy operations.",
     images: [
       {
         src: cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1731401215/CREAM%20SEPARATOR%20MACHINE%208%20AE%2090%20LPH.jpg",),
@@ -2497,7 +2498,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "4D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: "14-16",
       },
       {
@@ -2533,7 +2534,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, Paras Milk Cream Separator Machine,paras milk separator,  cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 90 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, 90 LPH milk separator,Paras milk cream separator, Paras milk processing machinery, Paras milk separator, Paras cream separator",
+      " Paras 8 AE 90 LPH cream separator, Paras electric cream separator machine, 90 LPH electric milk separator price, buy Paras 90 LPH cream separator, purchase electric milk cream separator, electric dairy cream separator, commercial milk separator machine price, stainless steel electric milk separator, Paras cream separator price, Paras milk separator dealer, milk separator supplier, Paras cream separator distributor, buy cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, dairy machinery supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
   },
   {
     id: 5,
@@ -2555,7 +2556,7 @@ updatedAt: "2026-07-09",
       {
         id: "5A",
         key: "Type",
-        value: "DUAL Electric,AND Hand Operated ",
+        value: "DUAL Electric AND Hand Operated ",
       },
       {
         id: "5B",
@@ -2569,7 +2570,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "5D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: "20-22",
       },
       {
@@ -2605,7 +2606,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, Paras Milk Cream Separator Machine, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 165 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, 165 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, paras milk separator, Paras cream separator",
+      "Paras 9 DUAL 165 LPH cream separator, Paras dual operated milk separator, electric and hand operated cream separator, 165 LPH milk separator price, buy Paras dual cream separator, purchase dual operation milk separator, dual operation dairy separator machine, commercial milk cream separator, stainless steel milk separator, Paras cream separator dealer, Paras milk separator supplier, Paras dual cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
   },
   {
     id: 6,
@@ -2641,7 +2642,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "6D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: "20-22",
       },
       {
@@ -2677,7 +2678,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, Paras Milk Cream Separator Machine, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 165 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, 165 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, paras milk separator,  Paras cream separator",
+      " Paras 9 AE 165 LPH cream separator, Paras electric milk cream separator 165 LPH, 165 LPH electric cream separator price, buy Paras 165 LPH milk separator, purchase electric cream separator, commercial electric milk separator machine, automatic dairy cream separator, stainless steel milk processing machine, Paras cream separator price, Paras milk separator supplier, Paras milk separator dealer, Paras electric cream separator distributor, buy cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, dairy machinery supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
   },
   {
     id: 7,
@@ -2713,7 +2714,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "7D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: " 22-24",
       },
       {
@@ -2749,7 +2750,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine 165 LPH, Paras Milk Cream Separator Machine,Paras Milk Cream Separator Machine 165 LPH, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 165 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, 165 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, paras milk separator, Paras cream separator",
+      " Paras AED 165 LPH milk cream separator, Paras AED electric cream separator, 165 LPH stainless steel milk separator, Paras AED cream separator price, buy Paras AED 165 LPH machine, purchase Paras electric cream separator, electric dairy cream separator machine, semi automatic milk separator, commercial dairy processing equipment, Paras milk separator dealer, Paras cream separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, dairy equipment Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
     },
     {    id: 8,
     name: "Paras Milk Cream Separator Machine 11 AE 300 LHP",
@@ -2784,7 +2785,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "7D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: " 30",
       },
       {
@@ -2820,7 +2821,7 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, Paras Milk Cream Separator Machine, paras milk separator, cream separator machine, milk separator machine, Paras cream separator machine, Paras milk cream separator, Paras 300 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, hand operated milk separator, 300 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, Paras cream separator",
+      " Paras 11 AE 300 LPH cream separator, Paras 300 LPH electric milk separator, 300 LPH cream separator machine price, buy Paras 300 LPH milk cream separator, purchase industrial milk separator, industrial electric milk separator, commercial dairy cream separator machine, high capacity milk separator, stainless steel dairy separator, Paras 300 LPH machine dealer, Paras cream separator supplier, Paras milk separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, industrial dairy machinery Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
     },
     {    id: 9,
     name: "Paras Milk Cream Separator Machine AE 600 LHP",
@@ -2855,7 +2856,7 @@ updatedAt: "2026-07-09",
       },
       {
         id: "7D",
-        key: "NO OF DISCS",
+        key: "Number of Discs",
         value: " 38-40",
       },
       {
@@ -2891,12 +2892,9 @@ updatedAt: "2026-07-09",
     ],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
-      "milk cream separator machine, Paras Milk Cream Separator Machine, cream separator machine, milk separator machine, paras milk separator, Paras cream separator machine, Paras milk cream separator, Paras 600 LPH cream separator, Jai Shree Equipment dairy equipment, best milk cream separator machine, best milk cream separator machine near me, best milk cream separator machine in Sri Ganganagar,  buy Paras cream separator machine, buy Paras cream separator machine in Hanumangarh, where to buy milk separator machine in Anupgarh, milk fat separation machine, Stainless steel milk separator, electric milk separator, hand operated milk separator, 600 LPH milk separator, Paras milk cream separator, Paras milk processing machinery, Paras milk separator, Paras cream separator",
+      " Paras AE 600 LPH milk cream separator, Paras 600 LPH electric cream separator, 600 LPH milk separator machine price, Paras AE 600 LPH machine price, buy Paras 600 LPH cream separator, purchase industrial milk cream separator, industrial milk cream separator machine, high capacity electric milk separator, commercial dairy processing machine, stainless steel industrial cream separator, Paras milk separator dealer, Paras cream separator supplier, Paras 600 LPH cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, industrial dairy equipment Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
     },
 ];
-
-
-
 
 export const MilkTestingEquipment: Products[] = [
   {
