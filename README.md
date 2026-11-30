@@ -23,8 +23,8 @@ Our mission is to provide reliable, accurate, and affordable equipment that help
 We offer a range of dairy equipment, including:
 
 - 🥛 **Milk Analyzer Machines** — Ekomilk, Lactoscan and Advance
-- ⚙️ **Advance Milk Analyzers** — Ultra, Max, Plus, Bond,
-- 🧈 **Milk Cream Separators** — Paras Cream Separator 60,90,165,300,600,900, 
+- ⚙️ **Advance Milk Analyzers** — Ultra, Max, Plus, Bond
+- 🧈 **Milk Cream Separators** — Paras Cream Separator 60,90,165,300,600,900
 - ⚖️ **Digital Weighing Scales**
 - 🧾 **Automatic Milk Collection Units** — Dairy khata dpu
 - 🔧 **Dairy Equipment Spare Parts and Repair Services**
