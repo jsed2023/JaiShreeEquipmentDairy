@@ -49,16 +49,22 @@ const pageTitle = title.includes(siteConfig.name)
   ? title
   : `${title} - ${siteConfig.name}`;
 
+
 const siteUrl = siteConfig.url.replace(/\/+$/, "");
 
 const rawCanonical = canonical
-  ? new URL(canonical, `${siteUrl}/`).href
-  : new URL(Astro.url.pathname, `${siteUrl}/`).href;
+  ? new URL(canonical, `${siteUrl}/`)
+  : new URL(Astro.url.pathname, `${siteUrl}/`);
 
-const canonicalUrl =
-  rawCanonical === `${siteUrl}/`
-    ? `${siteUrl}/`
-    : rawCanonical.replace(/\/+$/, "");
+rawCanonical.search = "";
+rawCanonical.hash = "";
+
+// Remove trailing slash except homepage
+rawCanonical.pathname =
+  rawCanonical.pathname.replace(/\/+$/, "") || "/";
+
+const canonicalUrl = rawCanonical.href;
+
 
 const finalOgTitle = ogTitle || pageTitle;
 const finalOgDescription = ogDescription || description;
