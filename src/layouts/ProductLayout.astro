@@ -21,11 +21,18 @@ const {
 
 const baseUrl = siteConfig.url.replace(/\/$/, "");
 
-// Generate absolute canonical URL
-const canonicalURL = new URL(
+
+// Generate absolute canonical URL without trailing slash
+const canonical = new URL(
   productUrl.startsWith("/") ? productUrl : `/${productUrl}`,
   baseUrl
-).href;
+);
+
+// Remove trailing slash (except homepage)
+canonical.pathname = canonical.pathname.replace(/\/+$/, "") || "/";
+
+const canonicalURL = canonical.href;
+
 
 // Convert keyword array into a string
 const keywordsContent = Array.isArray(keywords)
