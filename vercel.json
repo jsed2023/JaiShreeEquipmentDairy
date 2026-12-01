@@ -1,6 +1,14 @@
+
 {
   "installCommand": "npm install --legacy-peer-deps",
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/robots.txt",
