@@ -20,7 +20,7 @@ export type SiteConfig = {
 export const siteConfig = {
   name: "Jai Shree Equipment Dairy",
   description:
-    "Jai Shree Equipment Dairy is a trusted supplier of milk analyzer machines and dairy equipment in Sri Ganganagar, Rajasthan. Established in 2020, we provide high-quality milk testing machines, automatic milk collection units, and dairy automation solutions.",
+    "Jai Shree Equipment Dairy, established in 2020, offers quality milk analyzer machines, milk testing equipment and automatic milk collection units in Sri Ganganagar, Rajasthan.",
   url: "https://jaishreeequipmentdairy.co.in",
   navItems: [
     {
