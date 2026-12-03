@@ -1,3 +1,4 @@
+
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
@@ -6,13 +7,14 @@ export default defineConfig({
   site: "https://jaishreeequipmentdairy.co.in",
 
   trailingSlash: "never",
+   build: {
+    format: "file",
+  },
 
   integrations: [react()],
 
   vite: {
-    plugins: [
-      tailwindcss(),
-    ],
+    plugins: [tailwindcss()],
     build: {
       chunkSizeWarningLimit: 1000,
     },

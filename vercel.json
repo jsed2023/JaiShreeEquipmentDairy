@@ -1,6 +1,7 @@
 
 {
   "installCommand": "npm install --legacy-peer-deps",
+  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
