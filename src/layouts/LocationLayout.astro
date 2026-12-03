@@ -3,6 +3,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import { getLocationKeywords } from "@/config/location-keywords";
 import { getLocationSEOContent } from "@/lib/location-seo-content";
 import { rajasthanLocations } from "@/lib/rajasthan-locations";
+import { siteConfig } from "@/config/site";
 
 interface Props {
   locationName: string;
@@ -10,9 +11,10 @@ interface Props {
 
 const { locationName } = Astro.props;
 
-const SITE_URL = "https://jaishreeequipmentdairy.co.in";
-const SITE_NAME = "Jai Shree Equipment Dairy";
-const AUTHOR = "Jai Shree Equipment Dairy";
+// Website configuration
+const SITE_URL = siteConfig.url.replace(/\/+$/, "");
+const SITE_NAME = siteConfig.name;
+const AUTHOR = SITE_NAME;
 const PREFIX = "milk-analyzer-";
 
 // Validate location slug
@@ -25,44 +27,45 @@ const locationSlug = normalizedName.startsWith(PREFIX)
   ? normalizedName.slice(PREFIX.length)
   : normalizedName;
 
-// Find location
+// Find Rajasthan location
 const location = rajasthanLocations.find(
   (item) => item.slug.toLowerCase() === locationSlug
 );
 
-// Set 404 status for invalid location
+// Handle invalid location
 if (!location) {
   Astro.response.status = 404;
 }
 
 // City name
-const city = location?.city ?? "Rajasthan";
+const city = location?.city ?? "";
 
 // Location SEO content
 const seo = location
   ? getLocationSEOContent(location.slug)
   : null;
 
-// Page title
+// SEO title
 const title = location
-  ? `Milk Analyzer Machine Supplier in ${city}, Rajasthan`
+  ? `Milk Analyzer Machine Supplier in ${city}`
   : "Location Not Found";
 
 // Meta description
 const description = location
   ? seo?.intro ??
-    `Buy milk analyzer machines and dairy equipment in ${city}, Rajasthan from Jai Shree Equipment Dairy.`
-  : "The requested service location could not be found.";
+    `Find milk analyzer machines and dairy equipment in ${city}, Rajasthan. Contact Jai Shree Equipment Dairy for milk testing machines, cream separators and dairy equipment.`
+  : "The requested dairy equipment service location could not be found.";
 
 // City-specific SEO keywords
-const keywords = getLocationKeywords(city).join(", ");
+// Safe handling when location is invalid
+const keywords = location
+  ? getLocationKeywords(location.city)
+  : [];
 
-// Canonical URL
-const baseUrl = SITE_URL.replace(/\/+$/, "");
-
+// Canonical URL - no trailing slash
 const canonical = location
-  ? `${baseUrl}/${PREFIX}${location.slug}`
-  : `${baseUrl}/404`;
+  ? `${SITE_URL}/${PREFIX}${location.slug}`
+  : undefined;
 
 // Open Graph image
 const ogImage =
@@ -80,9 +83,32 @@ const ogImage =
   ogImage={ogImage}
   ogType="website"
 >
+  <!-- Search Engine Indexing -->
+  <meta
+    slot="head"
+    name="robots"
+    content={location
+      ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      : "noindex, nofollow"}
+  />
+
+  <meta
+    slot="head"
+    name="googlebot"
+    content={location
+      ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      : "noindex, nofollow"}
+  />
+
   <!-- Open Graph Metadata -->
   <meta slot="head" property="og:site_name" content={SITE_NAME} />
   <meta slot="head" property="og:locale" content="en_IN" />
+  <meta slot="head" property="og:type" content="website" />
+
+  {location && (
+    <meta slot="head" property="og:url" content={canonical} />
+  )}
+
   <meta slot="head" property="og:image:alt" content={title} />
 
   <!-- Twitter Metadata -->
@@ -91,8 +117,11 @@ const ogImage =
   <meta slot="head" name="twitter:description" content={description} />
   <meta slot="head" name="twitter:image" content={ogImage} />
 
+  <!-- Publisher -->
+  <meta slot="head" name="publisher" content={AUTHOR} />
+
   {
-    location && seo ? (
+    location ? (
       <div class="w-full overflow-x-hidden">
         <slot />
       </div>

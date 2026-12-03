@@ -37,7 +37,7 @@ function createLocationContent({
       `Jai Shree Equipment Dairy supplies milk analyzer machines, milk testing equipment, dairy equipment and milk collection systems in ${city}, Rajasthan.`,
 
     intro:
-      `Jai Shree Equipment Dairy supplies milk analyzer machines and dairy equipment in ${city}, ${district}, Rajasthan. Our equipment is suitable for dairy farms, milk collection centers, milk procurement points and other dairy applications requiring reliable milk testing and collection solutions.`,
+      `Jai Shree Equipment Dairy supplies milk analyzer machines and dairy equipment in ${city}, ${district}, Rajasthan. We support ${focus} with equipment for routine milk testing, collection and weighing requirements. Our solutions are selected according to the customer's dairy application and operating needs.`,
 
     about:
       `Customers in ${city} can enquire about milk analyzers, milk fat testing machines, automatic milk collection equipment, cream separators, weighing equipment and related dairy machinery. We provide product guidance and after-sales assistance based on the equipment requirement. ${localNote}`,
@@ -57,9 +57,8 @@ function createLocationContent({
 
 
 
-const LOCATION_CONTENT: Record<
-  RajasthanLocation["slug"],
-  LocationSEOContent
+const LOCATION_CONTENT: Partial<
+  Record<RajasthanLocation["slug"], LocationSEOContent>
 > = {
   /*
   |--------------------------------------------------------------------------
@@ -830,8 +829,8 @@ const LOCATION_CONTENT: Record<
 
 export function generateLocationSEOContent(
   locationSlug: RajasthanLocation["slug"],
-): LocationSEOContent {
-  return LOCATION_CONTENT[locationSlug];
+): LocationSEOContent | null {
+  return LOCATION_CONTENT[locationSlug] ?? null;
 }
 
 export function getLocationSEOContent(
@@ -851,5 +850,5 @@ export function hasUniqueLocationSEOContent(
     .toLowerCase()
     .trim() as RajasthanLocation["slug"];
 
-  return Boolean(LOCATION_CONTENT[normalizedSlug]);
+  return LOCATION_CONTENT[normalizedSlug] !== undefined;
 }

@@ -1,4 +1,3 @@
-
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import { siteConfig } from "@/config/site";
@@ -19,22 +18,16 @@ const {
   ogImage,
 } = Astro.props;
 
-const baseUrl = siteConfig.url.replace(/\/$/, "");
+const baseUrl = siteConfig.url.replace(/\/+$/, "");
 
+// Generate canonical URL without trailing slash
+const normalizedPath = (
+  productUrl.startsWith("/") ? productUrl : `/${productUrl}`
+).replace(/\/+$/, "") || "/";
 
-// Generate absolute canonical URL without trailing slash
-const canonical = new URL(
-  productUrl.startsWith("/") ? productUrl : `/${productUrl}`,
-  baseUrl
-);
+const canonicalURL = `${baseUrl}${normalizedPath}`;
 
-// Remove trailing slash (except homepage)
-canonical.pathname = canonical.pathname.replace(/\/+$/, "") || "/";
-
-const canonicalURL = canonical.href;
-
-
-// Convert keyword array into a string
+// Convert keywords into string
 const keywordsContent = Array.isArray(keywords)
   ? keywords.filter(Boolean).join(", ")
   : keywords;
@@ -52,7 +45,7 @@ const productTitle = productName;
   ogTitle={productTitle}
   ogDescription={description}
   ogImage={ogImage}
-  ogType="website"
+  ogType="product"
 >
   <meta slot="head" property="og:url" content={canonicalURL} />
   <meta slot="head" property="og:site_name" content={siteConfig.name} />

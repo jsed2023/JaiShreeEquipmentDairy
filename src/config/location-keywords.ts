@@ -1,5 +1,10 @@
 
-const locationKeywords = [
+/**
+ * Common SEO keywords for Jai Shree Equipment Dairy.
+ * City names are automatically added by getLocationKeywords().
+ */
+
+export const locationKeywords = [
   // Advance Milk Analyzer
   "Advance Milk Analyzer",
   "Advance Milk Analyzer Machine",
@@ -39,12 +44,12 @@ const locationKeywords = [
 
   // Dairy Equipment
   "Dairy Equipment Supplier",
-  "Dairy Equipment Dealer Rajasthan",
+  "Dairy Equipment Dealer",
   "Dairy Equipment Shop",
   "Dairy Farm Equipment",
   "Dairy Processing Equipment",
   "Dairy Machinery Supplier",
-  "Dairy Equipment Distributor India",
+  "Dairy Equipment Distributor",
 
   // Automatic Milk Collection System
   "Automatic Milk Collection System",
@@ -61,7 +66,7 @@ const locationKeywords = [
   // Milk Testing
   "Milk Fat Testing Machine",
   "Milk Fat and SNF Testing Machine",
-  "Milk Testing Equipment Rajasthan",
+  "Milk Testing Equipment",
   "Milk Testing Lab Equipment",
 
   // Cream Separator
@@ -71,31 +76,12 @@ const locationKeywords = [
   "Paras Cream Separator Machine",
   "Paras Cream Separator Machine Price",
   "Paras Cream Separator Dealer",
-  "Cream Separator Supplier Rajasthan",
-  "Cream Separator Machine Rajasthan",
-  "Cream Separator Machine Sri Ganganagar",
+  "Cream Separator Supplier",
 
   // Weighing Machines
   "Electronic Weighing Machine",
   "Milk Weighing Machine",
   "Dairy Weighing Scale",
-
-  // Rajasthan Location Keywords
-  "Milk Analyzer Machine Rajasthan",
-  "Milk Analyzer Supplier Rajasthan",
-  "Milk Analyzer Dealer Rajasthan",
-  "Milk Analyzer Machine Sri Ganganagar",
-  "Milk Analyzer Machine Hanumangarh",
-  "Milk Analyzer Machine Bikaner",
-  "Dairy Equipment Rajasthan",
-  "Dairy Equipment Sri Ganganagar",
-  "Dairy Equipment Hanumangarh",
-  "Dairy Equipment Bikaner",
-
-  // Near Me
-  "Milk Analyzer Machine Near Me",
-  "Dairy Equipment Near Me",
-  "Milk Testing Lab Near Me",
 
   // Dairy Khata
   "Dairy Khata DPU",
@@ -120,98 +106,50 @@ const locationKeywords = [
 ] as const;
 
 /**
- * Generate SEO keywords for individual Rajasthan location pages.
+ * Generate unique city-specific SEO keywords.
+ *
+ * Example:
+ * getLocationKeywords("Jaipur")
+ * => "Milk Analyzer Machine in Jaipur"
  */
 export function getLocationKeywords(city: string): string[] {
-  const cityName = city.trim();
+  const cityName = city.trim().replace(/\s+/g, " ");
 
+  // Do not generate generic keywords without a city.
   if (!cityName) {
-    return [...locationKeywords];
+    return [];
   }
 
-  const cityKeywords = [
-    // Advance Milk Analyzer
-    `Advance Milk Analyzer in ${cityName}`,
-    `Advance Milk Analyzer Machine in ${cityName}`,
-    `Advance Milk Analyzer Max in ${cityName}`,
-    `Advance Milk Analyzer Ultra in ${cityName}`,
-    `Advance Milk Analyzer Pro20 in ${cityName}`,
-    `Advance Milk Analyzer Plus in ${cityName}`,
-    `Advance Milk Analyzer Price in ${cityName}`,
+  const uniqueKeywords = new Map<string, string>();
 
-    // Ekomilk
-    `Ekomilk Milk Analyzer in ${cityName}`,
-    `Ekomilk Ultra Milk Analyzer in ${cityName}`,
-    `Ekomilk Analyzer Machine in ${cityName}`,
-    `Ekomilk Milk Analyzer Supplier in ${cityName}`,
+  for (const keyword of locationKeywords) {
+    // Remove generic location modifiers if present.
+    const cleanKeyword = keyword
+      .replace(/\s+near\s+me$/i, "")
+      .replace(/\s+in\s+India$/i, "")
+      .replace(/\s+in\s+Rajasthan$/i, "")
+      .trim();
 
-    // Lactoscan
-    `Lactoscan Milk Analyzer in ${cityName}`,
-    `Lactoscan Mini Milk Analyzer in ${cityName}`,
-    `Lactoscan S Milk Analyzer in ${cityName}`,
-    `Lactoscan SP Milk Analyzer in ${cityName}`,
+    if (!cleanKeyword) continue;
 
-    // Milk Analyzer
-    `Milk Analyzer Machine in ${cityName}`,
-    `Milk Analyzer Supplier in ${cityName}`,
-    `Milk Analyzer Dealer in ${cityName}`,
-    `Milk Testing Machine in ${cityName}`,
-    `Digital Milk Analyzer in ${cityName}`,
-    `Portable Milk Analyzer in ${cityName}`,
-    `Milk Analyzer Service in ${cityName}`,
-    `Milk Analyzer Repair in ${cityName}`,
+    // Add the current city to every keyword.
+    const cityKeyword = `${cleanKeyword} in ${cityName}`;
 
-    // Dairy Equipment
-    `Dairy Equipment Supplier in ${cityName}`,
-    `Dairy Equipment Dealer in ${cityName}`,
-    `Dairy Equipment Shop in ${cityName}`,
-    `Dairy Farm Equipment in ${cityName}`,
-    `Dairy Machinery Supplier in ${cityName}`,
-    `Dairy Equipment Service in ${cityName}`,
+    // Case-insensitive duplicate removal.
+    const normalizedKeyword = cityKeyword
+      .toLocaleLowerCase("en")
+      .replace(/\s+/g, " ")
+      .trim();
 
-    // Automatic Milk Collection System
-    `Automatic Milk Collection System in ${cityName}`,
-    `Milk Collection Unit in ${cityName}`,
-    `Milk Collection System in ${cityName}`,
-    `AMCS Milk Collection in ${cityName}`,
-    `DPU Machine in ${cityName}`,
-    `Milk Procurement System in ${cityName}`,
-    `Milk Collection Center Equipment in ${cityName}`,
+    if (!uniqueKeywords.has(normalizedKeyword)) {
+      uniqueKeywords.set(normalizedKeyword, cityKeyword);
+    }
+  }
 
-    // Milk Testing
-    `Milk Fat Testing Machine in ${cityName}`,
-    `Milk Fat and SNF Testing Machine in ${cityName}`,
-    `Milk Testing Equipment in ${cityName}`,
-    `Milk Testing Lab Equipment in ${cityName}`,
-
-    // Cream Separator
-    `Cream Separator Machine in ${cityName}`,
-    `Mini Cream Separator Machine in ${cityName}`,
-    `Milk Cream Separator Machine in ${cityName}`,
-    `Paras Cream Separator Machine in ${cityName}`,
-
-    // Weighing Machines
-    `Electronic Weighing Machine in ${cityName}`,
-    `Milk Weighing Machine in ${cityName}`,
-    `Dairy Weighing Scale in ${cityName}`,
-
-    // Dairy Khata
-    `Dairy Khata DPU in ${cityName}`,
-    `Dairy Khata Milk Collection System in ${cityName}`,
-    `Dairy Khata Milk Collection Machine in ${cityName}`,
-
-    // Brand + City
-    `Jai Shree Equipment Dairy ${cityName}`,
-    `Jai Shree Equipment Dairy ${cityName} Rajasthan`,
-  ];
-
-  return [
-    ...new Set([
-      ...locationKeywords,
-      ...cityKeywords,
-    ]),
-  ];
+  return Array.from(uniqueKeywords.values());
 }
 
-// Optional: export common keywords separately
-export { locationKeywords };
+/**
+ * Export common keywords separately when needed.
+ */
+export { locationKeywords as commonLocationKeywords };

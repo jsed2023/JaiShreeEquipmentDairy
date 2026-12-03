@@ -1,12 +1,12 @@
 ---
 import "@/styles/globals.css";
-
+import Analytics from '@vercel/analytics/astro'
 import Navbar from "@/components/navbar.astro";
 import Footer from "@/components/footer.astro";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import PageLoader from "@/components/PageLoader.astro";
-
+import SpeedInsights from "@vercel/speed-insights/astro"
 import { metaKeywords, siteConfig } from "@/config/site";
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
-  ogType?: "website" | "article";
+  ogType?: "website" | "product";
   robots?: string;
   lang?: string;
   noindex?: boolean;
@@ -35,7 +35,7 @@ const {
   ogImage,
   ogType = "website",
   robots,
-  lang = "en",
+  lang = "en-IN",
   noindex = false,
 } = Astro.props;
 
@@ -53,15 +53,15 @@ const pageTitle = title.includes(siteConfig.name)
 const siteUrl = siteConfig.url.replace(/\/+$/, "");
 
 const rawCanonical = canonical
-  ? new URL(canonical, `${siteUrl}/`)
-  : new URL(Astro.url.pathname, `${siteUrl}/`);
+  ? new URL(canonical, `${siteUrl}`)
+  : new URL(Astro.url.pathname, `${siteUrl}`);
 
 rawCanonical.search = "";
 rawCanonical.hash = "";
 
 // Remove trailing slash except homepage
 rawCanonical.pathname =
-  rawCanonical.pathname.replace(/\/+$/, "") || "/";
+  rawCanonical.pathname.replace(/\/+$/, "") ;
 
 const canonicalUrl = rawCanonical.href;
 
@@ -219,7 +219,7 @@ const finalRobots =
     </script>
 
     <LocalBusinessSchema />
-
+     
     <slot name="head" />
   </head>
 
@@ -235,7 +235,6 @@ const finalRobots =
     </noscript>
 
     <a href="#main-content" class="skip-to-content">
-      Skip to main content
     </a>
 
     <PageLoader>
@@ -249,64 +248,14 @@ const finalRobots =
         </main>
 
         <Footer />
-
+        
         <WhatsAppButton />
       </div>
     </PageLoader>
+    <!-- Vercel Analytics -->
+<Analytics />
+
+<!-- Vercel Speed Insights -->
+<SpeedInsights />
   </body>
 </html>
-
-<style>
-  :global(html) {
-    min-height: 100%;
-    scroll-behavior: smooth;
-  }
-
-  :global(body) {
-    min-height: 100vh;
-    margin: 0;
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    transition:
-      background-color 250ms ease,
-      color 250ms ease;
-  }
-
-  :global(main) {
-    width: 100%;
-  }
-
-  .skip-to-content {
-    position: fixed;
-    top: -100px;
-    left: 16px;
-    z-index: 99999;
-    padding: 12px 18px;
-    border-radius: 8px;
-    background: linear-gradient(100deg, #00d5df, #087cff);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 8px 25px rgb(0 0 0 / 18%);
-    transition: top 180ms ease;
-  }
-
-  .skip-to-content:focus {
-    top: 16px;
-    outline: 3px solid #00d5df;
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) {
-      scroll-behavior: auto;
-    }
-
-    :global(body),
-    .skip-to-content {
-      transition: none;
-    }
-  }
-</style>
