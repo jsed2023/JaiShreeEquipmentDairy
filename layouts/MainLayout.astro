@@ -1,0 +1,257 @@
+---
+import "@/styles/globals.css";
+
+import Navbar from "@/components/navbar.astro";
+import Footer from "@/components/footer.astro";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import PageLoader from "@/components/PageLoader.astro";
+
+import { metaKeywords, siteConfig } from "@/config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  keywords?: string | string[];
+  author?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: "website" | "product";
+  robots?: string;
+  lang?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  canonical,
+  keywords,
+  author = siteConfig.name,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogType = "website",
+  robots,
+  lang = "en",
+  noindex = false,
+} = Astro.props;
+
+const keywordData = metaKeywords[0];
+
+const finalKeywords = Array.isArray(keywords)
+  ? keywords.join(", ")
+  : keywords || keywordData?.keywords || "";
+
+const pageTitle = title.includes(siteConfig.name)
+  ? title
+  : `${title} - ${siteConfig.name}`;
+
+
+const siteUrl = siteConfig.url.replace(/\/+$/, "");
+
+const rawCanonical = canonical
+  ? new URL(canonical, `${siteUrl}/`)
+  : new URL(Astro.url.pathname, `${siteUrl}/`);
+
+rawCanonical.search = "";
+rawCanonical.hash = "";
+
+// Remove trailing slash except homepage
+rawCanonical.pathname =
+  rawCanonical.pathname.replace(/\/+$/, "") || "/";
+
+const canonicalUrl = rawCanonical.href;
+
+
+const finalOgTitle = ogTitle || pageTitle;
+const finalOgDescription = ogDescription || description;
+
+const finalOgImage =
+  ogImage ||
+  "https://res.cloudinary.com/dddhtbuzs/image/upload/f_auto,q_auto,w_1200/v1728902101/bp2mmtxztn5xuzjdeuop.png";
+
+const finalRobots =
+  robots || (noindex ? "noindex, nofollow" : "index, follow");
+---
+
+<!doctype html>
+<html lang={lang} data-scroll-behavior="smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+     content="width=device-width, initial-scale=1.0" />
+
+<!-- Cloudinary -->
+<link
+  rel="preconnect"
+  href="https://res.cloudinary.com"
+  crossorigin
+/>
+<link rel="dns-prefetch" href="//res.cloudinary.com" />
+
+<!-- Google Fonts: Only if using Google Fonts CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+/>
+
+
+    <title>{pageTitle}</title>
+
+    <meta name="description" content={description} />
+    <meta name="robots" content={finalRobots} />
+    <meta name="author" content={author} />
+
+    {finalKeywords && <meta name="keywords" content={finalKeywords} />}
+
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta
+      name="google-site-verification"
+      content="szRN11DRRCd9NtuijX2dAAtPfaV_EGAfuwSv_iM7t94"
+    />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <link
+      rel="sitemap"
+      type="application/xml"
+      href={`${siteUrl}/sitemap.xml`}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={finalOgTitle} />
+    <meta property="og:description" content={finalOgDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={finalOgImage} />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={finalOgTitle} />
+    <meta name="twitter:description" content={finalOgDescription} />
+    <meta name="twitter:image" content={finalOgImage} />
+    <meta name="twitter:image:alt" content={pageTitle} />
+
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          const theme =
+            savedTheme === "light" || savedTheme === "dark"
+              ? savedTheme
+              : systemDark
+                ? "dark"
+                : "light";
+
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+              "gtm.start": new Date().getTime(),
+              event: "gtm.js",
+            });
+
+            const firstScript = d.getElementsByTagName(s)[0];
+            const script = d.createElement(s);
+            const dataLayerParam = l !== "dataLayer" ? "&l=" + l : "";
+
+            script.async = true;
+            script.src =
+              "https://www.googletagmanager.com/gtm.js?id=" +
+              i +
+              dataLayerParam;
+
+            if (firstScript?.parentNode) {
+              firstScript.parentNode.insertBefore(script, firstScript);
+            } else {
+              d.head.appendChild(script);
+            }
+          })(window, document, "script", "dataLayer", "GTM-P3FFNTJ9");
+        }, 1500);
+      });
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-RBFDTF7PWV"
+    ></script>
+
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+
+      gtag("js", new Date());
+      gtag("config", "G-RBFDTF7PWV");
+    </script>
+
+    <LocalBusinessSchema />
+
+    <slot name="head" />
+  </head>
+
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-P3FFNTJ9"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
+    <a href="#main-content" class="skip-to-content">
+      Skip to main content
+    </a>
+
+    <PageLoader>
+      <div class="relative flex min-h-screen flex-col">
+        <Navbar />
+
+        <main id="main-content" class="grow w-full">
+          <div class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
+            <slot />
+          </div>
+        </main>
+
+        <Footer />
+
+        <WhatsAppButton />
+      </div>
+    </PageLoader>
+  </body>
+</html>
