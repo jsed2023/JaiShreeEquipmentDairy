@@ -1,10 +1,11 @@
 {
   "name": "jai-shree-equipment-dairy",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/bump-version.js",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -54,7 +55,7 @@
     "@types/nodemailer": "8.0.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "eslint": "^10.15.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",

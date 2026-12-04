@@ -1,13 +1,18 @@
-
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
+import fs from "node:fs";
+
+const packageData = JSON.parse(
+  fs.readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+);
 
 export default defineConfig({
   site: "https://jaishreeequipmentdairy.co.in",
 
   trailingSlash: "never",
-   build: {
+
+  build: {
     format: "file",
   },
 
@@ -17,6 +22,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
     build: {
       chunkSizeWarningLimit: 1000,
+    },
+    define: {
+      __BUILD_VERSION__: JSON.stringify(packageData.version),
     },
   },
 
