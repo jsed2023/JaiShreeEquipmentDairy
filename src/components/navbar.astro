@@ -54,28 +54,30 @@ const isProductsActive = productLinks.some((item) =>
   <div class="navbar">
 
     <!-- BRAND -->
-    <a
-      href="/"
-      class="brand"
-      aria-label="Jai Shree Equipment Dairy Home"
-    >
-      <img
-        src={logoUrl}
-        alt="Jai Shree Equipment Dairy Logo"
-        width="52"
-        height="52"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
+    
+<a
+  href="/"
+  class="brand"
+  aria-label="Jai Shree Equipment Dairy Home"
+>
+  <img
+    src={logoUrl}
+    alt="Jai Shree Equipment Dairy Logo"
+    width="35"
+    height="35"
+    loading="eager"
+    fetchpriority="auto"
+    decoding="async"
+  />
 
-      <span class="brand-text">
-        <strong>
-          <span>Jai Shree Equipment Dairy</span>
-        </strong>
-        <small>Complete Dairy Equipment Solutions</small>
-      </span>
-    </a>
+  <span class="brand-text">
+    <strong>
+      <span>Jai Shree Equipment Dairy</span>
+    </strong>
+    <small>Complete Dairy Equipment Solutions</small>
+  </span>
+</a>
+
 
     <!-- DESKTOP NAVIGATION -->
     <nav class="desktop-nav" aria-label="Main navigation">
@@ -301,8 +303,8 @@ const isProductsActive = productLinks.some((item) =>
 
 .brand img {
   display: block;
-  width: 52px;
-  height: 52px;
+  width: 35px;
+  height: 35px;
 
   object-fit: contain;
   background: #ffffff;
