@@ -39,19 +39,21 @@ export function Image({
       {...props}
       src={src}
       srcSet={srcSet}
-      sizes={sizes}
+      sizes={sizes ?? (fill ? "100vw" : undefined)}
       alt={alt}
       width={fill ? undefined : width ?? 800}
       height={fill ? undefined : height ?? 600}
       loading={imageLoading}
       fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
+      decoding={priority ? "sync" : "async"}
       className={[
         "max-w-full",
         fill ? "absolute inset-0 h-full w-full" : "h-auto",
         "object-contain",
         className,
-      ].filter(Boolean).join(" ")}
+      ]
+        .filter(Boolean)
+        .join(" ")}
       style={{
         maxWidth: "100%",
         ...(fill ? { width: "100%", height: "100%" } : {}),

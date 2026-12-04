@@ -1,7 +1,6 @@
-
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import { cld } from "@/utils/cloudinary";
+import { cld, cldSrcSet } from "@/utils/cloudinary";
 import GalleryCarousel from "@/components/GalleryCarousel";
 
 const HERO_IMAGE = "v1737653135/jai_shree_eq.jpg";
@@ -97,24 +96,34 @@ const cloudOptions = {
 
     <!-- ================= HERO BANNER ================= -->
 
-    <section id="hero-banner-section" class="mt-4 w-full px-3">
-      <img
-        src={cld(HERO_IMAGE, {
-          width: 1200,
-          quality: "auto",
-          format: "auto",
-          crop: "fill",
-        })}
-        alt="Jai Shree Equipment Dairy Banner"
-        width="1200"
-        height="450"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        sizes="100vw"
-        class="mx-auto block h-auto w-full max-w-5xl rounded-lg"
-      />
-    </section>
+    
+<section id="hero-banner-section" class="mt-4 w-full px-3">
+  <img
+    src={cld(HERO_IMAGE, {
+      width: 1200,
+      quality: "auto",
+      format: "auto",
+      crop: "fill",
+    })}
+    srcset={cldSrcSet(
+      HERO_IMAGE,
+      [480, 640, 768, 960, 1200],
+      {
+        quality: "auto",
+        format: "auto",
+        crop: "fill",
+      }
+    )}
+    sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1024px) calc(100vw - 24px), 960px"
+    alt="Jai Shree Equipment Dairy Banner"
+    width="1200"
+    height="450"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="mx-auto block h-auto w-full max-w-5xl rounded-lg"
+  />
+</section>
 
     <!-- ================= HERO WELCOME ================= -->
 
@@ -200,18 +209,33 @@ const cloudOptions = {
         {repairItems.map((item) => (
           <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 font-bold dark:bg-[#27272a]">
 
-            <div class="flex h-36 w-full items-center justify-center overflow-hidden sm:h-44 md:h-52 lg:h-60 xl:h-64">
-              <img
-                src={cld(item.src, cloudOptions)}
-                alt={item.label}
-                width="600"
-                height="600"
-                loading="lazy"
-                sizes="(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, (max-width: 1280px) 25vw, 300px"
-                class="h-auto w-auto max-h-full max-w-full object-contain"
-              />
-            </div>
-
+            
+<div class="flex h-36 w-full items-center justify-center overflow-hidden sm:h-44 md:h-52 lg:h-60 xl:h-64">
+  <img
+    src={cld(item.src, {
+      ...cloudOptions,
+      width: 600,
+      quality: "auto",
+      format: "auto",
+    })}
+    srcset={cldSrcSet(
+      item.src,
+      [240, 320, 400, 480, 600],
+      {
+        ...cloudOptions,
+        quality: "auto",
+        format: "auto",
+      }
+    )}
+    alt={item.label}
+    width="600"
+    height="600"
+    loading="lazy"
+    decoding="async"
+    sizes="(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, (max-width: 1280px) 25vw, 300px"
+    class="h-auto w-auto max-h-full max-w-full object-contain"
+  />
+</div>
             <figcaption>{item.label}</figcaption>
 
           </figure>
@@ -264,17 +288,33 @@ const cloudOptions = {
               data-product={item.label}
               class="block w-full"
             >
-              <div class="flex h-36 w-full items-center justify-center overflow-hidden sm:h-44 md:h-52 lg:h-60 xl:h-64">
-                <img
-                  src={cld(item.src, cloudOptions)}
-                  alt={item.label}
-                  width="600"
-                  height="600"
-                  loading="lazy"
-                  sizes="(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, (max-width: 1280px) 25vw, 300px"
-                  class="h-auto w-auto max-h-full max-w-full object-contain"
-                />
-              </div>
+              
+<div class="flex h-36 w-full items-center justify-center overflow-hidden sm:h-44 md:h-52 lg:h-60 xl:h-64">
+  <img
+    src={cld(item.src, {
+      ...cloudOptions,
+      width: 600,
+      quality: "auto",
+      format: "auto",
+    })}
+    srcset={cldSrcSet(
+      item.src,
+      [240, 320, 400, 480, 600],
+      {
+        ...cloudOptions,
+        quality: "auto",
+        format: "auto",
+      }
+    )}
+    alt={item.label}
+    width="600"
+    height="600"
+    loading="lazy"
+    decoding="async"
+    sizes="(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, (max-width: 1280px) 25vw, 300px"
+    class="h-auto w-auto max-h-full max-w-full object-contain"
+  />
+</div>
             </a>
 
             <figcaption>{item.label}</figcaption>
@@ -356,7 +396,7 @@ const cloudOptions = {
 
         <div class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
 
-        <p className="max-w-5xl px-6 text-center text-base leading-relaxed text-stone-700 md:text-lg lg:text-xl dark:text-gray-300">
+        <p class="max-w-5xl px-6 text-center text-base leading-relaxed text-stone-700 md:text-lg lg:text-xl dark:text-gray-300">
   <strong>JAI SHREE EQUIPMENT DAIRY</strong>
   {" "}is an{" "}
   <strong>
