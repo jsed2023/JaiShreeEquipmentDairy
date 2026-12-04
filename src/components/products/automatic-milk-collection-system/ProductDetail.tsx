@@ -372,11 +372,11 @@ export default function ProductDetail({
                 onKeyDown={handleTabKeyDown}
                 className={`
                   relative -mb-0.5 shrink-0 whitespace-nowrap border-b-2
-                  px-4 py-3 text-sm font-semibold transition-colors duration-300
+                  px-3 py-2 text-xs font-semibold transition-colors duration-300
                   focus-visible:outline-2 focus-visible:outline-offset-[-4px]
                   focus-visible:outline-blue-700
-                  sm:-mb-1 sm:border-b-4 sm:px-6 sm:py-4 sm:text-base
-                  lg:flex-1 lg:text-lg
+                  sm:-mb-1 sm:border-b-4 sm:px-4 sm:py-3 sm:text-sm
+                  lg:flex-1
                   ${
                     activeTab === tab.id
                       ? "border-[#1d3f9c] text-[#e3262e]"
