@@ -1,4 +1,3 @@
-
 {
   "files.watcherExclude": {
     "**/node_modules/**": true,
@@ -11,10 +10,11 @@
   },
 
   "css.lint.unknownAtRules": "ignore",
-  "css.validate": false,
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+  "css.validate": true,
 
   "tailwindCSS.includeLanguages": {
-    "astro": "html",
     "plaintext": "html",
     "css": "css",
     "postcss": "css",
