@@ -39,9 +39,11 @@ const imageData = [
 
 const IMAGE_WIDTH = 320;
 const IMAGE_HEIGHT = 260;
-const imageWidths = [320, 480, 640];
 
-// Encode each path segment to prevent spaces breaking srcSet URLs.
+// Responsive image widths, including high-density screens.
+const imageWidths = [320, 480, 640, 960];
+
+// Encode Cloudinary path segments safely.
 function encodeCloudinaryPath(path: string) {
   return path
     .split("/")
@@ -58,16 +60,18 @@ function encodeCloudinaryPath(path: string) {
 const images = imageData.map((item) => {
   const safeSrc = encodeCloudinaryPath(item.src);
 
+  const options = {
+    width: IMAGE_WIDTH,
+    height: IMAGE_HEIGHT,
+    crop: "fit" as const,
+    quality: "auto" as const,
+    format: "auto" as const,
+  };
+
   return {
     alt: item.alt,
 
-    src: cld(safeSrc, {
-      width: IMAGE_WIDTH,
-      height: IMAGE_HEIGHT,
-      crop: "fit",
-      quality: "auto",
-      format: "auto",
-    }),
+    src: cld(safeSrc, options),
 
     srcSet: imageWidths
       .map((width) => {
@@ -76,11 +80,9 @@ const images = imageData.map((item) => {
         );
 
         const url = cld(safeSrc, {
+          ...options,
           width,
           height,
-          crop: "fit",
-          quality: "auto",
-          format: "auto",
         });
 
         return `${url} ${width}w`;
@@ -107,6 +109,7 @@ export default function GalleryCarousel() {
         aria-label="Dairy equipment product images"
       >
         <div className="gallery-marquee-track flex w-max gap-8">
+
           {/* Original images */}
           <div className="flex shrink-0 gap-8">
             {images.map((image) => (
@@ -122,6 +125,7 @@ export default function GalleryCarousel() {
                   height={IMAGE_HEIGHT}
                   loading="lazy"
                   sizes="320px"
+                  decoding="async"
                   className="max-h-[260px] max-w-80 rounded-xl object-contain shadow-lg transition-transform duration-300 hover:scale-105"
                 />
               </div>
@@ -146,11 +150,13 @@ export default function GalleryCarousel() {
                   height={IMAGE_HEIGHT}
                   loading="lazy"
                   sizes="320px"
+                  decoding="async"
                   className="max-h-[260px] max-w-80 rounded-xl object-contain shadow-lg"
                 />
               </div>
             ))}
           </div>
+
         </div>
       </div>
     </section>
