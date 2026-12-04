@@ -1,7 +1,23 @@
 
 import { useState } from "react";
+import type { KeyboardEvent } from "react";
 
 import type { ModalData, SpecsRow } from "@/types";
+
+import {
+  Activity,
+  Award,
+  Box,
+  CheckCircle2,
+  Database,
+  Display,
+  Globe,
+  Layout,
+  Milk,
+  Monitor,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 
 import { CgDetailsMore } from "react-icons/cg";
 import { MdOutlineAutoAwesome } from "react-icons/md";
@@ -16,6 +32,32 @@ type ProductTab = "description" | "specifications" | "applications";
 
 interface ProductDetailProps {
   productSlug: string;
+}
+
+interface FeatureItem {
+  id: string;
+  key: string;
+  value: string;
+}
+
+const featureIconMap: Record<string, LucideIcon> = {
+  "design type": Layout,
+  brand: Award,
+  "equipment type": Monitor,
+  display: Display,
+  "ac power supply voltage": Zap,
+  "power supply": Zap,
+  "country of origin": Globe,
+  "usage/application": Milk,
+  application: Milk,
+  phase: Activity,
+  "machine body material": Box,
+  capacity: Database,
+  price: Award,
+};
+
+function getFeatureIcon(key: string): LucideIcon {
+  return featureIconMap[key.toLowerCase()] || CheckCircle2;
 }
 
 export default function ProductDetail({
@@ -61,6 +103,9 @@ export default function ProductDetail({
       </section>
     );
   }
+
+  // Product features
+  const features = product.features as FeatureItem[];
 
   // Optional product applications
   const applications = (
@@ -146,7 +191,7 @@ export default function ProductDetail({
 
   // Keyboard navigation between tabs
   const handleTabKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>
+    event: KeyboardEvent<HTMLButtonElement>
   ) => {
     const currentTabIndex = tabs.findIndex(
       (tab) => tab.id === activeTab
@@ -193,25 +238,26 @@ export default function ProductDetail({
     <div className="mb-10">
       <section
         key={product.id}
-        className="flex flex-col gap-y-10 rounded-md py-4 dark:bg-[#27272a] sm:p-4"
+        className="flex flex-col gap-y-8 rounded-md py-4 dark:bg-[#27272a] sm:gap-y-10 sm:p-4"
       >
         {/* PRODUCT HEADER */}
         <div className="flex flex-col gap-y-4">
-          <div className="mx-auto inline-flex max-w-[95%] items-center justify-center rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-2.5 backdrop-blur-sm">
+          <div className="mx-auto inline-flex max-w-[95%] items-center justify-center rounded-full border border-purple-400/30 bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-4 py-2 sm:px-5 sm:py-2.5">
             <h1 className="animate-title-gradient bg-clip-text text-center text-lg font-bold text-transparent sm:text-xl md:text-2xl">
               {product.name}
             </h1>
           </div>
 
-          <p className="text-center text-stone-700 dark:text-gray-400 max-sm:px-2">
+          <p className="px-2 text-center text-sm text-stone-700 dark:text-gray-400 sm:text-base">
             {product.smallDesc}
           </p>
         </div>
 
-        {/* IMAGE AND FEATURES */}
-        <div className="grid gap-8 lg:grid-cols-12">
+        {/* IMAGE AND PRODUCT DETAILS */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* PRODUCT IMAGE */}
           <div className="lg:col-span-4">
-            <div className="sticky top-24">
+            <div className="lg:sticky lg:top-24">
               <ImageSlider
                 images={product.images}
                 productName={product.name}
@@ -219,12 +265,13 @@ export default function ProductDetail({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <h2 className="text-3xl font-bold">
+          {/* PRODUCT INFORMATION */}
+          <div className="lg:col-span-8">
+            <h2 className="text-xl font-bold sm:text-2xl lg:text-3xl">
               {product.name}
             </h2>
 
-            <div className="mt-3 flex flex-wrap items-center gap-4">
+            <div className="mt-3 flex flex-wrap items-center gap-3 sm:gap-4">
               <p className="text-2xl font-bold text-blue-600 sm:text-3xl">
                 {product.price
                   ? `₹ ${product.price}`
@@ -234,59 +281,83 @@ export default function ProductDetail({
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:px-5 sm:py-3 sm:text-base"
               >
                 <RiMoneyRupeeCircleLine className="text-xl" />
                 Buy Now
               </button>
             </div>
 
-            <p className="mt-4 text-gray-600 dark:text-gray-300">
+            <p className="mt-4 text-sm leading-7 text-gray-600 dark:text-gray-300 sm:text-base">
               {product.smallDesc}
             </p>
 
-            <h2 className="mt-6 font-bold tracking-widest underline">
-              Features:
-            </h2>
+            {/* PRODUCT FEATURES */}
+            <div className="mt-6">
+              <h2 className="mb-4 text-lg font-bold tracking-wide sm:text-xl">
+                Product Features
+              </h2>
 
-            <ul className="mt-8 space-y-3">
-              {product.features.map((feature, index) => (
-                <li
-                  key={`${product.id}-feature-${feature.id}-${index}`}
-                  className="flex gap-3"
-                >
-                  <span className="text-green-600">✔</span>
+              {features.length > 0 ? (
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+                  {features.map((feature, index) => {
+                    const FeatureIcon = getFeatureIcon(feature.key);
 
-                  <div>
-                    <b>{feature.key}</b> : {feature.value}
-                  </div>
-                </li>
-              ))}
-            </ul>
+                    return (
+                      <div
+                        key={`${product.id}-feature-${feature.id}-${index}`}
+                        className="flex min-w-0 items-start gap-2 rounded-lg border border-gray-200 bg-white p-2.5 transition-all hover:border-blue-300 hover:shadow-sm dark:border-zinc-600 dark:bg-zinc-800 sm:gap-3 sm:p-3"
+                      >
+                        <div className="flex shrink-0 items-center justify-center rounded-md bg-blue-50 p-2 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                          <FeatureIcon
+                            size={18}
+                            strokeWidth={2}
+                            className="sm:h-5 sm:w-5"
+                          />
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="break-words text-[10px] font-medium leading-4 text-gray-500 dark:text-gray-400 sm:text-xs">
+                            {feature.key}
+                          </p>
+
+                          <p className="mt-0.5 break-words text-xs font-semibold leading-5 text-gray-800 dark:text-gray-100 sm:text-sm">
+                            {feature.value}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Product features are not currently available.
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
         {/* FIXED RATE */}
-        <p className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-2.5 text-base font-semibold text-purple-700 backdrop-blur-sm dark:text-purple-300">
-          <MdOutlineAutoAwesome className="animate-pulse text-xl text-purple-600 dark:text-purple-400" />
+        <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-purple-400/30 bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-3 py-3 text-center text-xs font-semibold backdrop-blur-sm dark:text-purple-300 sm:gap-3 sm:rounded-full sm:px-5 sm:py-2.5 sm:text-base">
+          <MdOutlineAutoAwesome className="animate-pulse text-lg text-purple-600 dark:text-purple-400 sm:text-xl" />
 
-          <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent">
             Fixed Rate. No Bargaining.
           </span>
 
-          <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent">
             कीमत तय है। मोलभाव नहीं होगा।
           </span>
         </p>
 
         {/* PRODUCT INFORMATION TABS */}
-        <section className="mt-6 w-full">
-
+        <section className="mt-3 w-full sm:mt-6">
           {/* TAB NAVIGATION */}
           <div
             role="tablist"
             aria-label="Product information"
-            className="flex w-full items-stretch overflow-x-auto border-b-[6px] border-gray-200 scrollbar-hide dark:border-zinc-700"
+            className="flex w-full items-stretch overflow-x-auto border-b-2 border-gray-200 scrollbar-hide dark:border-zinc-700 sm:border-b-4"
           >
             {tabs.map((tab) => (
               <button
@@ -300,16 +371,12 @@ export default function ProductDetail({
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={handleTabKeyDown}
                 className={`
-                  relative -mb-[6px] flex-1 shrink-0
-                  whitespace-nowrap border-b-[6px]
-                  px-5 py-5 text-center
-                  text-[clamp(18px,3.5vw,44px)]
-                  font-semibold transition-colors duration-300
-                  focus-visible:outline-2
-                  focus-visible:outline-offset-[-4px]
+                  relative -mb-0.5 shrink-0 whitespace-nowrap border-b-2
+                  px-4 py-3 text-sm font-semibold transition-colors duration-300
+                  focus-visible:outline-2 focus-visible:outline-offset-[-4px]
                   focus-visible:outline-blue-700
-                  max-md:flex-none max-md:px-6 max-md:py-4
-                  max-md:text-xl max-sm:px-5 max-sm:text-lg
+                  sm:-mb-1 sm:border-b-4 sm:px-6 sm:py-4 sm:text-base
+                  lg:flex-1 lg:text-lg
                   ${
                     activeTab === tab.id
                       ? "border-[#1d3f9c] text-[#e3262e]"
@@ -323,8 +390,7 @@ export default function ProductDetail({
           </div>
 
           {/* TAB CONTENT */}
-          <div className="mt-8 min-h-[180px]">
-
+          <div className="mt-5 min-h-[180px] sm:mt-8">
             {/* DESCRIPTION TAB */}
             <div
               id="description-panel"
@@ -333,35 +399,14 @@ export default function ProductDetail({
               hidden={activeTab !== "description"}
               tabIndex={0}
             >
-              <div className="space-y-5 px-2 md:px-4">
-
-                <h2 className="text-2xl font-bold text-stone-800 dark:text-white">
+              <div className="space-y-4 px-1 sm:space-y-5 sm:px-4">
+                <h2 className="text-lg font-bold text-stone-800 dark:text-white sm:text-2xl">
                   {product.name} - Description
                 </h2>
 
-                <p className="whitespace-pre-line leading-8 text-stone-700 dark:text-gray-300">
+                <p className="whitespace-pre-line text-sm leading-7 text-stone-700 dark:text-gray-300 sm:text-base sm:leading-8">
                   {product.desc || product.smallDesc}
                 </p>
-
-                <h3 className="text-xl font-bold text-stone-800 dark:text-white">
-                  Key Features
-                </h3>
-
-                <ul className="space-y-3">
-                  {product.features.map((feature, index) => (
-                    <li
-                      key={`${product.id}-description-${index}`}
-                      className="flex gap-3 text-stone-700 dark:text-gray-300"
-                    >
-                      <span className="text-green-600">✔</span>
-
-                      <span>
-                        <b>{feature.key}:</b> {feature.value}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
               </div>
             </div>
 
@@ -373,79 +418,40 @@ export default function ProductDetail({
               hidden={activeTab !== "specifications"}
               tabIndex={0}
             >
-              <div className="space-y-6 px-2 md:px-4">
-
-                <h2 className="text-2xl font-bold text-stone-800 dark:text-white">
+              <div className="space-y-5 px-1 sm:space-y-6 sm:px-4">
+                <h2 className="text-lg font-bold text-stone-800 dark:text-white sm:text-2xl">
                   Technical Specifications of {product.name}
                 </h2>
 
-                {/* GENERAL SPECIFICATIONS */}
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
-                    <thead>
-                      <tr className="bg-gray-100 dark:bg-zinc-800">
-                        <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
-                          Feature
-                        </th>
-
-                        <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
-                          Value
-                        </th>
-                      </tr>
-                    </thead>
-
-                    <tbody>
-                      {product.features.map((item, index) => (
-                        <tr
-                          key={`${product.id}-spec-${index}`}
-                          className="transition-colors hover:bg-gray-50 dark:hover:bg-zinc-800"
-                        >
-                          <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
-                            {item.key}
-                          </td>
-
-                          <td className="border border-gray-300 p-3 dark:border-zinc-600">
-                            {item.value}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* DETAILED TECHNICAL SPECIFICATIONS */}
                 {product.specsTable &&
-                  product.specsTable.length > 0 && (
-                    <div>
-                      <h3 className="mb-4 text-xl font-bold text-stone-800 dark:text-white">
-                        Detailed Technical Specifications
-                      </h3>
+                product.specsTable.length > 0 ? (
+                  <div className="overflow-hidden rounded-lg border border-gray-300 dark:border-zinc-600">
+                    <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                      <tbody>
+                        {product.specsTable.map(
+                          (row: SpecsRow, index: number) => (
+                            <tr
+                              key={`${product.id}-technical-${index}`}
+                              className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50 dark:border-zinc-600 dark:hover:bg-zinc-800"
+                            >
+                              <th className="w-[42%] bg-gray-100 px-3 py-3 font-semibold text-stone-800 dark:bg-zinc-800 dark:text-gray-200 sm:w-1/3 sm:px-4 sm:py-3">
+                                {row.label}
+                              </th>
 
-                      <div className="overflow-x-auto">
-                        <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
-                          <tbody>
-                            {product.specsTable.map(
-                              (row: SpecsRow, index: number) => (
-                                <tr
-                                  key={`${product.id}-technical-${index}`}
-                                  className="border-b border-gray-300 dark:border-zinc-600"
-                                >
-                                  <td className="w-1/3 border border-gray-300 bg-gray-100 p-3 font-semibold text-stone-800 dark:border-zinc-600 dark:bg-zinc-800 dark:text-gray-200">
-                                    {row.label}
-                                  </td>
-
-                                  <td className="border border-gray-300 p-3 text-stone-700 dark:border-zinc-600 dark:text-gray-300">
-                                    {row.value}
-                                  </td>
-                                </tr>
-                              )
-                            )}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-
+                              <td className="break-words px-3 py-3 text-stone-700 dark:text-gray-300 sm:px-4">
+                                {row.value}
+                              </td>
+                            </tr>
+                          )
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="rounded-lg border border-dashed border-gray-300 p-4 text-sm text-gray-500 dark:border-zinc-600 dark:text-gray-400">
+                    Technical specifications are not currently available for this product.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -457,54 +463,50 @@ export default function ProductDetail({
               hidden={activeTab !== "applications"}
               tabIndex={0}
             >
-              <div className="space-y-5 px-2 md:px-4">
-
-                <h2 className="text-2xl font-bold text-stone-800 dark:text-white">
+              <div className="space-y-4 px-1 sm:space-y-5 sm:px-4">
+                <h2 className="text-lg font-bold text-stone-800 dark:text-white sm:text-2xl">
                   Applications of {product.name}
                 </h2>
 
                 {applications ? (
                   Array.isArray(applications) ? (
-                    <ul className="space-y-3">
-                      {applications.map(
-                        (application, index) => (
-                          <li
-                            key={`${product.id}-application-${index}`}
-                            className="flex gap-3 text-stone-700 dark:text-gray-300"
-                          >
-                            <span className="text-green-600">
-                              ✔
-                            </span>
+                    <ul className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+                      {applications.map((application, index) => (
+                        <li
+                          key={`${product.id}-application-${index}`}
+                          className="flex items-start gap-2 rounded-lg border border-gray-200 p-3 text-sm text-stone-700 dark:border-zinc-600 dark:text-gray-300 sm:text-base"
+                        >
+                          <CheckCircle2
+                            size={18}
+                            className="mt-0.5 shrink-0 text-green-600"
+                          />
 
-                            <span>{application}</span>
-                          </li>
-                        )
-                      )}
+                          <span>{application}</span>
+                        </li>
+                      ))}
                     </ul>
                   ) : (
-                    <p className="whitespace-pre-line leading-8 text-stone-700 dark:text-gray-300">
+                    <p className="whitespace-pre-line text-sm leading-7 text-stone-700 dark:text-gray-300 sm:text-base sm:leading-8">
                       {applications}
                     </p>
                   )
                 ) : (
-                  <p className="text-stone-600 dark:text-gray-400">
+                  <p className="text-sm text-stone-600 dark:text-gray-400">
                     Application details are not currently available for this product.
                   </p>
                 )}
-
               </div>
             </div>
-
           </div>
         </section>
 
         {/* ACTION BUTTONS */}
-        <div className="flex w-full flex-wrap justify-center gap-4 px-2 md:justify-end md:px-20">
+        <div className="flex w-full flex-wrap justify-center gap-3 px-2 md:justify-end md:px-10 lg:px-20">
           {product.moreDetails && (
             <button
               type="button"
               onClick={handleTechnicalDetails}
-              className="inline-flex w-48 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
+              className="inline-flex w-44 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:w-48 sm:text-base"
             >
               <CgDetailsMore className="text-xl" />
               Technical Details
@@ -514,7 +516,7 @@ export default function ProductDetail({
           <button
             type="button"
             onClick={handleBuyNow}
-            className="inline-flex w-48 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 font-semibold text-black transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
+            className="inline-flex w-44 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm font-semibold text-black transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700 sm:w-48 sm:text-base"
           >
             <RiMoneyRupeeCircleLine className="text-xl" />
             Buy Now
@@ -523,18 +525,18 @@ export default function ProductDetail({
       </section>
 
       {/* FAQ */}
-      <section className="mt-10 rounded-xl border border-gray-200 bg-linear-to-r from-blue-50 via-purple-50 to-cyan-50 p-6 dark:border-zinc-700 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 md:p-8">
-        <h2 className="mb-6 text-2xl font-bold">
+      <section className="mt-8 rounded-xl border border-gray-200 bg-gradient-to-r from-blue-50 via-purple-50 to-cyan-50 p-4 dark:border-zinc-700 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 sm:mt-10 sm:p-6 md:p-8">
+        <h2 className="mb-5 text-xl font-bold sm:mb-6 sm:text-2xl">
           Frequently Asked Questions
         </h2>
 
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           <div>
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-base font-semibold sm:text-lg">
               What is {product.name}?
             </h3>
 
-            <p>
+            <p className="mt-1 text-sm leading-7 text-gray-700 dark:text-gray-300 sm:text-base">
               {product.name} is designed to improve dairy operations
               by providing reliable performance, accurate results,
               and easy operation.
@@ -542,11 +544,11 @@ export default function ProductDetail({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-base font-semibold sm:text-lg">
               Why should I choose {product.name}?
             </h3>
 
-            <p>
+            <p className="mt-1 text-sm leading-7 text-gray-700 dark:text-gray-300 sm:text-base">
               {product.name} offers high accuracy, durable construction,
               low maintenance, and is suitable for dairy farms, milk
               collection centres, and cooperative societies.
@@ -554,11 +556,11 @@ export default function ProductDetail({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-base font-semibold sm:text-lg">
               Is {product.name} suitable for commercial use?
             </h3>
 
-            <p>
+            <p className="mt-1 text-sm leading-7 text-gray-700 dark:text-gray-300 sm:text-base">
               Yes, {product.name} is ideal for commercial dairy
               applications and can be used in milk collection centres,
               dairy plants, and private dairies.
@@ -566,11 +568,11 @@ export default function ProductDetail({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">
+            <h3 className="text-base font-semibold sm:text-lg">
               Do you provide installation and support for {product.name}?
             </h3>
 
-            <p>
+            <p className="mt-1 text-sm leading-7 text-gray-700 dark:text-gray-300 sm:text-base">
               Yes, we provide installation guidance, technical support,
               and after-sales service for {product.name}.
             </p>
@@ -580,7 +582,7 @@ export default function ProductDetail({
 
       {/* PREVIOUS / NEXT */}
       <nav
-        className="mt-10 w-full"
+        className="mt-8 w-full sm:mt-10"
         aria-label="Product navigation"
       >
         <div className="flex w-full items-center justify-between">
@@ -607,7 +609,7 @@ export default function ProductDetail({
           )}
         </div>
 
-        <div className="mt-2 flex justify-between text-xs text-gray-600 dark:text-gray-400">
+        <div className="mt-2 flex justify-between gap-4 text-xs text-gray-600 dark:text-gray-400">
           <div className="max-w-[45%] truncate">
             {prevProduct?.name}
           </div>
