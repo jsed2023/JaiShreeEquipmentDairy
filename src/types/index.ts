@@ -101,6 +101,7 @@ export interface Products {
   moreDetails?: string;
   updatedAt?: string;
   specsTable?: SpecsTable;
+  applications?: string | string[];
 }
 
 
