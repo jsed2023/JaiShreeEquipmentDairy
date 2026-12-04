@@ -89,6 +89,63 @@ updatedAt: "2026-07-09",
         value: "₹ 15,000",
       },
     ],
+specsTable: [
+  {
+    label: "Product Name",
+    value: "Automatic Milk Collection System",
+  },
+  {
+    label: "Application",
+    value: "Milk Collection Centres and Dairy Farms",
+  },
+  {
+    label: "Operation",
+    value: "Automatic",
+  },
+  {
+    label: "Display",
+    value: "Digital Display",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC",
+  },
+  {
+    label: "Material",
+    value: "Industrial Grade Material",
+  },
+  {
+    label: "Installation",
+    value: "Easy Installation",
+  },
+  {
+    label: "Maintenance",
+    value: "Low Maintenance",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage: "Milk collection and data processing",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Daily milk management",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Member milk records management",
+  },
+  {
+    name: "Dairy Plants",
+    usage: "Milk data processing",
+  },
+  {
+    name: "Private Dairies",
+    usage: "Milk collection and record keeping",
+  },
+],
+
     desc: "We retail a complete system for the Automatic Milk Collection Data Processor Unit under the brand name Dairy Khata DPU. This system captures data from both the weighing scale and the milk analyzer device and transfers it to a digital display and printer. The generated receipt contains important milk information such as FAT, SNF, CLR, Quantity, Rate, and Amount, and it also maintains a ledger for customers. The Dairy Khata DPU model comes with built-in features, including multiple language support.",
     keywords:
       "Dpu For Milk Collection, Automatic Milk Collection Data Processor Unit, DPU Milk Collection Unit (Dairy Khata), DPU, Jai Shree Equipment Dairy, Automatic Milk Collection Unit, Milk Collection Data Processor Unit, DPU Milk Collection System, Dairy Khata DPU Machine, Milk Billing Machine for Dairy, Milk Data Processor, Automatic Milk Collection System, Dairy Automation Equipment, Milk Procurement System, Milk Collection Unit in Sri Ganganagar, DPU Machine in Rajasthan, Buy DPU Milk Collection Unit, Milk Collection Machine Price",
@@ -121,128 +178,62 @@ updatedAt: "2026-07-09",
   ),
 
   features: [
-    {
-      id: "1A",
-      key: "Brand",
-      value: "Dairy Khata",
-    },
-    {
-      id: "1B",
-      key: "Product Name",
-      value: "Milk Billing Machine",
-    },
-    {
-      id: "1C",
-      key: "Model Type",
-      value: "Customized Fixed Design",
-    },
-    {
-      id: "1D",
-      key: "Display Type",
-      value: "28x12 (S) LCD Yellow Green",
-    },
-    {
-      id: "1E",
-      key: "Processor",
-      value: "High-Speed Embedded Processor",
-    },
-    {
-      id: "1F",
-      key: "Power Supply",
-      value: "12V, 3A AC Adapter",
-    },
-    {
-      id: "1G",
-      key: "Battery Backup",
-      value: "Inbuilt Power Backup Support",
-    },
-    {
-      id: "1H",
-      key: "Usage/Application",
-      value: "Milk Data Processing & Billing",
-    },
-    {
-      id: "1I",
-      key: "Machine Body Material",
-      value: "MS (Mild Steel)",
-    },
-    {
-      id: "1J",
-      key: "Phase",
-      value: "Single Phase",
-    },
-    {
-      id: "1K",
-      key: "Storage Capacity",
-      value: "500 Milk Members with 5 Years Backup Memory",
-    },
-    {
-      id: "1L",
-      key: "Milk Collection Support",
-      value: "Morning & Evening Collection Entry",
-    },
-    {
-      id: "1M",
-      key: "Fat & SNF Calculation",
-      value: "Automatic Calculation System",
-    },
-    {
-      id: "1N",
-      key: "Billing Type",
-      value: "Daily, Weekly & Monthly Billing",
-    },
-    {
-      id: "1O",
-      key: "Data Backup",
-      value: "Secure Long-Term Data Storage",
-    },
-    {
-      id: "1P",
-      key: "Connectivity",
-      value: "Printer & Computer Supported",
-    },
-    {
-      id: "1Q",
-      key: "Printer Support",
-      value: "Thermal Receipt Printer Compatible",
-    },
-    {
-      id: "1R",
-      key: "Operation Type",
-      value: "Automatic Billing System",
-    },
-    {
-      id: "1S",
-      key: "User Interface",
-      value: "Easy Menu Navigation",
-    },
-    {
-      id: "1T",
-      key: "Language Support",
-      value: "Hindi & English",
-    },
-    {
-      id: "1U",
-      key: "Installation Support",
-      value: "Available",
-    },
-    {
-      id: "1V",
-      key: "Warranty",
-      value: "1 Year Service Support",
-    },
-    {
-      id: "1W",
-      key: "Country of Origin",
-      value: "Made in India",
-    },
-    {
-      id: "1X",
-      key: "Price",
-      value: "₹15,000",
-    },
-  ],
+  { id: "1A", key: "Brand", value: "Dairy Khata" },
+  { id: "1B", key: "Product Name", value: "Milk Billing Machine" },
+  { id: "1C", key: "Model Type", value: "Customized Fixed Design" },
+  { id: "1D", key: "Automatic Billing", value: "Daily Milk Billing System" },
+  { id: "1E", key: "Milk Collection", value: "Morning & Evening Entry" },
+  { id: "1F", key: "FAT & SNF", value: "Automatic Calculation" },
+  { id: "1G", key: "Member Management", value: "Up to 500 Milk Members" },
+  { id: "1H", key: "Billing Reports", value: "Daily, Weekly & Monthly Records" },
+  { id: "1I", key: "Data Backup", value: "Long-Term Data Storage" },
+  { id: "1J", key: "Printer Connectivity", value: "Thermal Receipt Printing Support" },
+  { id: "1K", key: "Computer Connectivity", value: "Computer Supported" },
+  { id: "1L", key: "Language", value: "Hindi & English" },
+  { id: "1M", key: "User Interface", value: "Easy Menu Navigation" },
+],
 
+specsTable: [
+  { label: "Display Type", value: "28x12 (S) LCD Yellow Green" },
+  { label: "Processor", value: "High-Speed Embedded Processor" },
+  { label: "Power Supply", value: "12V, 3A AC Adapter" },
+  { label: "Battery Backup", value: "Inbuilt Power Backup Support" },
+  { label: "Machine Body", value: "MS (Mild Steel)" },
+  { label: "Operating Phase", value: "Single Phase" },
+  { label: "Storage Capacity", value: "500 Milk Members" },
+  { label: "Backup Memory", value: "5 Years" },
+  { label: "Printer Type", value: "Thermal Receipt Printer Compatible" },
+  { label: "Installation", value: "Available" },
+  { label: "Warranty", value: "1 Year Service Support" },
+  { label: "Country of Origin", value: "India" },
+  { label: "Price", value: "₹15,000" },
+],
+applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Recording milk received from local milk producers",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Managing milk procurement and supplier accounts",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Maintaining daily milk purchase and payment records",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Managing milk collection records from farm animals",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage: "Organizing milk purchasing and collection data",
+  },
+  {
+    name: "Rural Dairy Businesses",
+    usage: "Handling milk transactions and customer records",
+  },
+],
   desc:
     "DPU Milk Collection Unit Machine by Dairy Khata is an advanced automatic milk collection and billing system designed for dairy societies and milk collection centers. The machine captures data directly from milk analyzers and weighing scales to generate accurate billing receipts with FAT, SNF, CLR, quantity, rate, and amount details. It supports thermal printers, computer connectivity, Hindi & English languages, and secure long-term data storage. This milk billing machine is ideal for dairy farms, village milk collection centers, and dairy cooperatives across India.",
 
@@ -266,82 +257,50 @@ updatedAt: "2026-07-09",
     price: "3,500",
     moreDetails: undefined,
     features: [
-      {
-        id: "2A",
-        key: "Usage/Application",
-        value: "Milk Stirrer ",
-      },
-      {
-        id: "2B",
-        key: "Brand",
-        value: "KREI",
-      },
-      {
-        id: "2C",
-        key: "DC Power Supply",
-        value: "12V DC, 5A",
-      },
-      {
-        id: "2D",
-        key: "AC Power Supply",
-        value: `220/230 Volts, 50 Hz`,
-      },
-      {
-        id: "2E",
-        key: "Input Frequency",
-        value: "45Hz to 60Hz",
-      },
-      {
-        id: "2F",
-        key: "Frequency",
-        value: "20-25 Khz variable",
-      },
-      {
-        id: "2G",
-        key: "Temperature",
-        value: `From 5°C to 70°C`,
-      },
-      {
-        id: "2H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "2I",
-        key: "Machine Body Material",
-        value: "MS",
-      },
-      {
-        id: "2J",
-        key: "Time",
-        value: "1-99 Sec selectable",
-      },
-      {
-        id: "2K",
-        key: "Design Type",
-        value: "Dot matrix display",
-      },
-      {
-        id: "2L",
-        key: "Function",
-        value: "Air remove from fresh milk before testing",
-      },
-      {
-        id: "2M",
-        key: "Country of Origin",
-        value: `Made in India`,
-      },
-      {
-        id: "2N",
-        key: "Weight",
-        value: "3kg",
-      },
-      {
-        id: "2O",
-        key: "Price",
-        value: "₹ 3,500",
-      },
-    ],
+  { id: "2A", key: "Usage/Application", value: "Milk Stirrer" },
+  { id: "2B", key: "Brand", value: "KREI" },
+  { id: "2C", key: "Milk Air Removal", value: "Removes Air from Fresh Milk Before Testing" },
+  { id: "2D", key: "Operating Temperature", value: "5°C to 70°C" },
+  { id: "2E", key: "Adjustable Time", value: "1–99 Seconds" },
+  { id: "2F", key: "Frequency Control", value: "20–25 kHz Variable" },
+  { id: "2G", key: "Display Type", value: "Dot Matrix Display" },
+  { id: "2H", key: "Machine Body", value: "MS Construction" },
+  { id: "2I", key: "Country of Origin", value: "Made in India" },
+],
+specsTable: [
+  { label: "DC Power Supply", value: "12V DC, 5A" },
+  { label: "AC Power Supply", value: "220/230 Volts, 50 Hz" },
+  { label: "Input Frequency", value: "45Hz to 60Hz" },
+  { label: "Operating Frequency", value: "20–25 kHz Variable" },
+  { label: "Temperature Range", value: "5°C to 70°C" },
+  { label: "Phase", value: "Single Phase" },
+  { label: "Timer Setting", value: "1–99 Seconds Selectable" },
+  { label: "Body Material", value: "Mild Steel (MS)" },
+  { label: "Weight", value: "3 kg" },
+  { label: "Price", value: "₹3,500" },
+],
+applications: [
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Preparing fresh milk samples before testing",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage: "Removing trapped air from fresh milk before milk analysis",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Preparing collected milk samples for quality testing",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Supporting milk sample preparation during collection",
+  },
+  {
+    name: "Dairy Processing Units",
+    usage: "Preparing milk samples for routine quality checks",
+  },
+],
     desc: "Ultrasonic Milk Stirrer is used to stir the milk sample to remove the air bubbles from the sample to get accurate readings. Its careful design and its optimal design ensured to be used in the dusty environment.",
     keywords:
       "Ultrasonic milk stirrer, Digital milk stirrer, improved milk quality, ultrasonic vibration, high frequency vibration, best ultrasonic milk stirrer, best ultrasonic milk stirrer in Sri Ganganagar, top rated milk stirrer, high quality ultrasonic milk stirrer, high quality ultrasonic milk stirrer in Rajasthan",
@@ -363,77 +322,48 @@ updatedAt: "2026-07-09",
     price: "2,800",
     moreDetails: undefined,
     features: [
-      {
-        id: "2A",
-        key: "Usage/Application",
-        value: "Milk Stirrer ",
-      },
-      {
-        id: "2B",
-        key: "Brand",
-        value: "KREI",
-      },
-      {
-        id: "2C",
-        key: "DC Power Supply",
-        value: "12V DC, 5A",
-      },
-      {
-        id: "2D",
-        key: "AC Power Supply",
-        value: `220/230 Volts, 50 Hz`,
-      },
-      {
-        id: "2E",
-        key: "Input Frequency",
-        value: "45Hz to 60Hz",
-      },
-      {
-        id: "2F",
-        key: "Frequency",
-        value: "20-25 Khz variable",
-      },
-      {
-        id: "2G",
-        key: "Temperature",
-        value: `From 5°C to 70°C`,
-      },
-      {
-        id: "2H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "2I",
-        key: "Machine Body Material",
-        value: "MS",
-      },
-      {
-        id: "2J",
-        key: "Time",
-        value: "1-99 Sec selectable",
-      },
-      {
-        id: "2L",
-        key: "Function",
-        value: "Air remove from fresh milk before testing",
-      },
-      {
-        id: "2M",
-        key: "Country of Origin",
-        value: `Made in India`,
-      },
-      {
-        id: "2N",
-        key: "Weight",
-        value: "3kg",
-      },
-      {
-        id: "2O",
-        key: "Price",
-        value: "₹ 2,800",
-      },
-    ],
+  { id: "2A", key: "Usage/Application", value: "Milk Stirrer" },
+  { id: "2B", key: "Brand", value: "KREI" },
+  { id: "2C", key: "Milk Air Removal", value: "Removes Air from Fresh Milk Before Testing" },
+  { id: "2D", key: "Temperature Range", value: "5°C to 70°C" },
+  { id: "2E", key: "Adjustable Time", value: "1–99 Seconds Selectable" },
+  { id: "2F", key: "Operating Frequency", value: "20–25 kHz Variable" },
+  { id: "2G", key: "Country of Origin", value: "Made in India" },
+],
+specsTable: [
+  { label: "DC Power Supply", value: "12V DC, 5A" },
+  { label: "AC Power Supply", value: "220/230 Volts, 50 Hz" },
+  { label: "Input Frequency", value: "45Hz to 60Hz" },
+  { label: "Operating Frequency", value: "20–25 kHz Variable" },
+  { label: "Temperature", value: "5°C to 70°C" },
+  { label: "Phase", value: "Single" },
+  { label: "Machine Body Material", value: "MS" },
+  { label: "Timer", value: "1–99 Seconds Selectable" },
+  { label: "Weight", value: "3 kg" },
+  { label: "Price", value: "₹2,800" },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage: "Removing trapped air from fresh milk before testing",
+  },
+  {
+    name: "Dairy Testing Laboratories",
+    usage: "Preparing milk samples for quality analysis",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Preparing fresh milk samples before testing",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Supporting milk sample preparation during collection",
+  },
+  {
+    name: "Milk Processing Units",
+    usage: "Preparing milk samples for routine quality checks",
+  },
+],
     desc: "Ultrasonic Milk Stirrer is used to stir the milk sample to remove the air bubbles from the sample to get accurate readings. Its careful design and its optimal design ensured to be used in the dusty environment.",
     keywords:
       "Ultrasonic milk stirrer, milk stirrer, improved milk quality, ultrasonic vibration, high frequency vibration, best ultrasonic milk stirrer, best ultrasonic milk stirrer in Sri Ganganagar, top rated milk stirrer, high quality ultrasonic milk stirrer, high quality ultrasonic milk stirrer in Rajasthan",
@@ -456,67 +386,46 @@ updatedAt: "2026-07-09",
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
     features: [
-      {
-        id: "3A",
-        key: "Capacity",
-        value: "90 sample/hour",
-      },
-      {
-        id: "3B",
-        key: "Brand",
-        value: "Ekomilk",
-      },
-      {
-        id: "3C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "3D",
-        key: "Display",
-        value: `16x2 (S) LCD Yellow Green`,
-      },
-      {
-        id: "3E",
-        key: "Power Supply",
-        value: "220V AC / 12V DC",
-      },
-      {
-        id: "3F",
-        key: "Country of Origin",
-        value: `Made in Bulgaria`,
-      },
-      {
-        id: "3G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "3H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "3I",
-        key: "Machine Body Material",
-        value: "Plastic",
-      },
-      {
-        id: "3J",
-        key: "Dimensions",
-        value: "90 X 300 X 250 mm",
-      },
-      {
-        id: "3K",
-        key: "Weight",
-        value: "3kg",
-      },
-      {
-        id: "3L",
-        key: "Price",
-        value: "₹ 37,500",
-      },
-    ],
+  { id: "3A", key: "Brand", value: "Ekomilk" },
+  { id: "3B", key: "Equipment Type", value: "Fat Testing Machine" },
+  { id: "3C", key: "Testing Capacity", value: "90 Samples per Hour" },
+  { id: "3D", key: "Display Type", value: "16x2 (S) LCD Yellow Green" },
+  { id: "3E", key: "Testing Application", value: "Laboratory Milk Testing" },
+  { id: "3F", key: "Country of Origin", value: "Made in Bulgaria" },
+],
+specsTable: [
+  { label: "Testing Capacity", value: "90 Samples/Hour" },
+  { label: "Display", value: "16x2 (S) LCD Yellow Green" },
+  { label: "Power Supply", value: "220V AC / 12V DC" },
+  { label: "Phase", value: "Single Phase" },
+  { label: "Machine Body Material", value: "Plastic" },
+  { label: "Dimensions (L × W × H)", value: "90 × 300 × 250 mm" },
+  { label: "Weight", value: "3 kg" },
+  { label: "Price", value: "₹37,500" },
+  { label: "Country of Origin", value: "Bulgaria" },
+],
+applications: [
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Testing milk samples for fat content",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage: "Checking milk quality during procurement",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Milk quality assessment for supplier records",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Monitoring milk fat content",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage: "Routine milk quality testing",
+  },
+],
     desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
     keywords:
   "Milk Analyzer, Milk Analyzer Machine, Milk Testing Machine, Milk Analyser, Milk Analyser Machine, Milk Quality Analyzer, Milk Quality Testing Machine, Milk Analysis Instrument, Milk Testing Equipment, Milk Testing Laboratory, Milk Quality Control, Milk Fat Tester, Milk Fat Analyzer, Milk Protein Tester, Milk Protein Analyzer, Milk SNF Tester, Milk SNF Analyzer, Milk Density Meter, Milk Somatic Cell Counter, Automatic Milk Analyzer, Automatic Milk Testing Machine, Portable Milk Analyzer, Laboratory Milk Analyzer, Digital Milk Analyzer, Infrared Milk Analyzer, Ultrasonic Milk Analyzer, Rapid Milk Analyzer, Accurate Milk Analyzer, Reliable Milk Analyzer, Dairy Analyzer, Dairy Milk Testing Machine, Dairy Testing Equipment, Milk Adulteration Testing Machine, Milk Composition Analyzer, Milk Quality Testing Equipment, Milk Fat Testing Machine, Milk Testing Device, Milk Testing Instrument, North India Dairy Equipment, Rajasthan Dairy Equipment, Dairy Equipment Supplier Rajasthan, Milk Analyzer Supplier Rajasthan, Milk Analyzer Dealer Rajasthan, improve milk quality, reduce milk wastage, ensure fair milk pricing, accurate milk testing, fast milk testing, milk quality monitoring, dairy quality control, milk collection center equipment, dairy farm equipment, milk procurement equipment, Jai Shree Equipment Dairy, reliable dairy solutions, Milk Analyzer in Rajasthan, Milk Analyzer Machine in Rajasthan, Milk Testing Machine in Rajasthan, Milk Analyzer Machine in Sri Ganganagar, Milk Testing Machine in Sri Ganganagar, Milk Analyzer in Sri Ganganagar, Milk Analyzer Machine in Hanumangarh, Milk Testing Machine in Hanumangarh, Milk Analyzer in Hanumangarh, Milk Analyzer Machine in Anupgarh, Milk Testing Machine in Anupgarh, Milk Analyzer in Anupgarh, Milk Analyzer Machine in North India, best milk analyzer machine in Sri Ganganagar, accurate milk analyzer machine in Hanumangarh, reliable milk analyzer machine in Anupgarh, how to choose a milk analyzer machine, benefits of using a milk analyzer machine, how to maintain a milk analyzer machine, where to buy a milk analyzer machine in Rajasthan, top milk analyzer machine brands in India, latest milk analyzer machine technology, Eko Milk Analyzer, Eko Milk Machine, Eco Milk Analyzer, Eco Milk Machine, Eko Milk, Eco Milk, Eko Milk Analyzer Machine, Eco Milk Analyzer Machine, Eko Milk Testing Machine, milk analyzer for dairy, milk analyzer for milk collection center",
@@ -538,36 +447,48 @@ updatedAt: "2026-07-09",
 
   price: "4,500",
     features: [
-      {
-        id: "4A",
-        key: "Capacity",
-        value: "300kg",
-      },
-      {
-        id: "4B",
-        key: "Brand",
-        value: "JSED",
-      },
-{ id: "4C", key: "Technology", value: "Load Cell Based" },
-      {
-        id: "4D",
-        key: "Equipment Type",
-        value: "Platform Weighing Scale",
-      },
-      { id: "4E", key: "Type", value: "Platform Weighing Machine (AMCS Compatible)" },
-      { id: "4F", key: "Output", value: "Direct DPU Connection (Analog / RS232 Optional)" },
-    { id: "4G", key: "Display", value: "Not Required (Optional Indicator Supported)" },
-    { id: "4H", key: "Body Material", value: "Stainless Steel" },
-    { id: "4I", key: "Dimensions", value: "400 x 400 mm" },
-    { id: "4J", key: "Accuracy", value: "±10–50 gm" },
-    { id: "4K", key: "Application", value: "Milk Collection Centers / Dairy Farms" },
-    { id: "4L", key: "Country of Origin", value: "Made in India" },    
-      {
-        id: "4M",
-        key: "Price",
-        value: "₹ 4,500",
-      },
-    ],
+  { id: "4A", key: "Brand", value: "JSED" },
+  { id: "4B", key: "Equipment Type", value: "Platform Weighing Scale" },
+  { id: "4C", key: "Weighing Technology", value: "Load Cell Based" },
+  { id: "4D", key: "AMCS Compatibility", value: "Compatible with Automatic Milk Collection System" },
+  { id: "4E", key: "DPU Connectivity", value: "Direct DPU Connection" },
+  { id: "4F", key: "Output Options", value: "Analog / RS232 Optional" },
+  { id: "4G", key: "Display Option", value: "Optional Indicator Supported" },
+  { id: "4H", key: "Country of Origin", value: "Made in India" },
+],
+specsTable: [
+  { label: "Weighing Capacity", value: "300 kg" },
+  { label: "Technology", value: "Load Cell Based" },
+  { label: "Platform Dimensions", value: "400 × 400 mm" },
+  { label: "Accuracy", value: "±10–50 gm" },
+  { label: "Body Material", value: "Stainless Steel" },
+  { label: "Output", value: "Analog / RS232 Optional" },
+  { label: "Display", value: "Optional Indicator Supported" },
+  { label: "DPU Connection", value: "Direct Connection" },
+  { label: "Price", value: "₹4,500" },
+],
+applications: [
+  {
+    name: "Automatic Milk Collection Centres",
+    usage: "Weighing incoming milk containers during collection",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Measuring milk quantity collected from farm animals",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Recording milk weight for producer transactions",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage: "Weighing milk received from suppliers",
+  },
+  {
+    name: "Private Dairy Businesses",
+    usage: "Managing milk weighing during daily procurement",
+  },
+],
     desc: "This load cell-based dairy weighing machine is specially designed for Automatic Milk Collection Systems (AMCS). It directly transfers weight data to the Data Processing Unit (DPU), enabling accurate and real-time milk measurement without requiring a display unit. Built with a durable stainless steel platform, this weighing machine ensures long-lasting performance in dairy farms and milk collection centers.",
     keywords:
       "weight machine, weight machine for dairy, digital weight machine, electronic weight machine, weighing machine, weighing scale, dairy weighing scale, dairy weighing machine, milk collection weighing machine, platform weighing machine, 300kg weighing scale, load cell weighing scale, weighing scale with DPU, automatic milk collection system weighing scale, dairy automation equipment, milk collection equipment, weighing machine Rajasthan, weighing machine Sri Ganganagar, weighing machine Bikaner, weighing machine Hanumangarh, weighing machine Anupgarh, amcs weighing scale, dairy weighing machine, milk collection weighing machine, weighing machine for dairy, load cell weighing scale, weighing scale with dpu connection, platform weighing machine 300kg, dairy automation weighing machine, milk collection system equipment, weighing machine Rajasthan, weighing machine Sri Ganganagar, weighing machine Bikaner, weighing machine Hanumangarh, weighing machine Anupgarh, weight machine for dairy use,Weingh Scale, Weingh scale machine Sri Ganganagar, Weingh scale machine Bikaner, Weingh scale machine Hanumangarh, Weingh scale machine Anupgarh, Weingh scale Sri Ganganagar, Weingh scale Bikaner, Weingh scale Hanumangarh, Weingh scale Anupgarh, Weingh machine Sri Ganganagar, Weingh machine Bikaner, Weingh machine Hanumangarh, Weingh machine Anupgarh, scale machine Sri Ganganagar, scale machine Bikaner, scale machine Hanumangarh, scale machine Anupgarh, Weingh scale machine, Weingh scale, Weingh machine, scale machine, digital scale, electronic scale",
@@ -648,7 +569,37 @@ updatedAt: "2026-07-09",
     { label: "Training", value: "Installation" },
     { label: "Guarantee", value: "1 Years" },
     { label: "Unit Weight", value: "5 – 15 kg" }
-  ]
+  ],
+  applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Testing milk FAT, SNF, density and added water during milk procurement",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Analyzing milk quality and calculating producer payments",
+  },
+  {
+    name: "Bulk Milk Cooling (BMC) Points",
+    usage: "Checking milk quality before bulk milk storage and cooling",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Monitoring milk quality and testing daily milk samples",
+  },
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Analyzing FAT, SNF, protein, lactose and other milk quality parameters",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage: "Performing routine milk quality checks during procurement and processing",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Testing milk quality and calculating rates using FAT/SNF or FAT/CLR",
+  },
+],
 },
 {
   id: 8,
@@ -721,8 +672,39 @@ updatedAt: "2026-07-09",
     { label: "Reports", value: "Daily, Member-wise, Payment, Bonus, USB Export" },
     { label: "Training", value: "Installation" },
     { label: "Guarantee", value: "1 Years" },
-    { label: "Unit Weight", value: "5 – 15 kg" },]
+    { label: "Unit Weight", value: "5 – 15 kg" },],
+    applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Testing milk FAT, SNF, density and added water during milk procurement",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Analyzing milk quality and calculating producer payments",
+  },
+  {
+    name: "Bulk Milk Cooling (BMC) Points",
+    usage: "Checking milk quality before bulk milk storage and cooling",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Monitoring milk quality and testing daily milk samples",
+  },
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Analyzing FAT, SNF, protein, lactose and other milk quality parameters",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage: "Performing routine milk quality checks during procurement and processing",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Testing milk quality and calculating rates using FAT/SNF or FAT/CLR",
+  },
+],
 },
+
 {
   id: 9,
   name: "Milk Analyzer And Dpu ",
@@ -794,7 +776,37 @@ updatedAt: "2026-07-09",
     { label: "Reports", value: "Daily, Member-wise, Payment, Bonus, USB Export" },
     { label: "Training", value: "Installation " },
     { label: "Guarantee", value: "1 Years" },
-    { label: "Unit Weight", value: "5 – 10 kg" },]
+    { label: "Unit Weight", value: "5 – 10 kg" },],
+    applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Milk quality testing, FAT/SNF analysis and automatic farmer billing",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Managing milk procurement, member records and payment calculations",
+  },
+  {
+    name: "Bulk Milk Cooling (BMC) Points",
+    usage: "Checking milk quality before bulk storage and cooling",
+  },
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Analyzing FAT, SNF, density and added water in milk samples",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Testing milk quality and maintaining daily milk records",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Measuring milk quality and calculating payments using rate charts",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage: "Performing milk quality checks and maintaining procurement reports",
+  },
+],
 },
 {
   id: 10,
@@ -861,7 +873,37 @@ updatedAt: "2026-07-09",
     { label: "Additional Feature", value: "Inbuilt Milk Stirrer for uniform mixing" },
     { label: "Training", value: "Installation Support" },
     { label: "Guarantee", value: "1 Year" },
-    { label: "Unit Weight", value: "5 – 18 kg" }]
+    { label: "Unit Weight", value: "5 – 18 kg" }],
+    applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Testing FAT, SNF, density and added water with uniform milk sample mixing",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Analyzing milk quality for procurement and producer payment calculations",
+  },
+  {
+    name: "Dairy Booths",
+    usage: "Preparing and testing milk samples during daily collection operations",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Checking milk quality and preparing samples with the inbuilt stirrer",
+  },
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Analyzing milk composition, including FAT, SNF, density and added water",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage: "Performing routine milk quality analysis before processing",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Testing milk samples and maintaining quality records during procurement",
+  },
+],
 },
 {
   id: 11,
@@ -924,7 +966,37 @@ updatedAt: "2026-07-09",
     { label: "Calibration", value: "Auto-calibration, cleaning cycle, self-check" },
     { label: "Additional Feature", value: "Inbuilt Milk Stirrer for uniform mixing" },
     { label: "Guarantee", value: "1 Year" },
-    { label: "Unit Weight", value: "5 – 18 kg" }]
+    { label: "Unit Weight", value: "5 – 18 kg" }],
+    applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Testing FAT, SNF, density and added water with uniform milk sample mixing",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Analyzing milk quality for procurement and producer payment calculations",
+  },
+  {
+    name: "Dairy Booths",
+    usage: "Preparing and testing milk samples during daily collection operations",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Checking milk quality and preparing samples with the inbuilt stirrer",
+  },
+  {
+    name: "Milk Testing Laboratories",
+    usage: "Analyzing milk composition, including FAT, SNF, density and added water",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage: "Performing routine milk quality analysis before processing",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Testing milk samples and maintaining quality records during procurement",
+  },
+],
 },
 {
   id: 12,
@@ -945,25 +1017,48 @@ updatedAt: "2026-07-09",
 
   price: "4,500",
 
-  features: [
-    { id: "12A", key: "Capacity", value: "300 kg" },
-    { id: "12B", key: "Technology", value: "Load Cell Based" },
-    { id: "12C", key: "Type", value: "Platform Weighing Machine" },
-    { id: "12D", key: "Usage", value: "Milk Collection / Dairy Use" },
-
-    { id: "12E", key: "Data Output", value: "Direct DPU Connection" },
-    { id: "12F", key: "Communication Interface", value: "RS232 / Analog Signal" },
-    { id: "12G", key: "Data Transfer", value: "Real-Time Weight Data Transmission" },
-
-    { id: "12H", key: "Display", value: "Optional (Works Without Display)" },
-    { id: "12I", key: "Body Material", value: "Stainless Steel" },
-    { id: "12J", key: "Platform Size", value: "400 x 400 mm" },
-    { id: "12K", key: "Accuracy", value: "±10–50 g" },
-    { id: "12L", key: "Power Requirement", value: "DPU Controlled / Low Power" },
-    { id: "12M", key: "Country of Origin", value: "Made in India" },
-    { id: "12N", key: "Price", value: "₹ 4,500" }
-  ],
-
+features: [
+  { id: "12A", key: "Technology", value: "Load Cell Based" },
+  { id: "12B", key: "Equipment Type", value: "Platform Weighing Machine" },
+  { id: "12C", key: "DPU Integration", value: "Direct DPU Connection" },
+  { id: "12D", key: "Communication", value: "RS232 / Analog Signal" },
+  { id: "12E", key: "Data Transmission", value: "Real-Time Weight Data Transmission" },
+  { id: "12F", key: "Display Option", value: "Optional – Works Without Display" },
+  { id: "12G", key: "Dairy Compatibility", value: "Designed for Milk Collection Systems" },
+  { id: "12H", key: "Country of Origin", value: "Made in India" },
+],
+specsTable: [
+  { label: "Weighing Capacity", value: "300 kg" },
+  { label: "Platform Size", value: "400 × 400 mm" },
+  { label: "Accuracy", value: "±10–50 g" },
+  { label: "Body Material", value: "Stainless Steel" },
+  { label: "Power Requirement", value: "DPU Controlled / Low Power" },
+  { label: "Data Output", value: "RS232 / Analog Signal" },
+  { label: "Display", value: "Optional" },
+  { label: "Price", value: "₹4,500" },
+],
+applications: [
+  {
+    name: "Automatic Milk Collection Centres",
+    usage: "Weighing milk received from farmers and transferring weight data to the DPU",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Recording farmer-wise milk weight during procurement",
+  },
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Measuring milk quantity during morning and evening collection",
+  },
+  {
+    name: "Bulk Milk Cooling Centres",
+    usage: "Weighing milk containers before bulk milk storage",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Measuring collected milk quantity for dairy records",
+  },
+],
   desc: `This dairy weighing machine is specially designed for milk collection centers and dairy farms using Automatic Milk Collection Systems (AMCS). It is built with advanced load cell technology to ensure highly accurate weight measurement and directly transfers data to the Data Processing Unit (DPU) for real-time processing.
 
 The machine supports real-time data transmission to the DPU, ensuring accurate and automated milk collection without manual entry. It helps eliminate manual errors and improves efficiency in daily milk collection operations.
@@ -1002,189 +1097,71 @@ This milk collection weighing machine is a reliable and durable solution for far
     "https://res.cloudinary.com/dddhtbuzs/image/upload/v1729601210/Technical%20Detaits%20DPU.png"
   ),
 
-  features: [
-    {
-      id: "13A",
-      key: "Brand",
-      value: "Dairy Khata",
-    },
-    {
-      id: "13B",
-      key: "Product Name",
-      value: "Dairy Khata DPU Machine",
-    },
-    {
-      id: "13C",
-      key: "Product Type",
-      value: "Automatic Milk Collection Data Processor Unit",
-    },
-    {
-      id: "13D",
-      key: "Machine Type",
-      value: "Automatic Milk Collection System",
-    },
-    {
-      id: "13E",
-      key: "Application",
-      value: "Milk Collection & Dairy Billing",
-    },
-    {
-      id: "13F",
-      key: "Equipment Type",
-      value: "Milk Billing Machine",
-    },
-    {
-      id: "13G",
-      key: "Technology",
-      value: "Digital Dairy Automation Technology",
-    },
-    {
-      id: "13H",
-      key: "Display Type",
-      value: "28x12 (S) LCD Yellow Green Display",
-    },
-    {
-      id: "13I",
-      key: "Display Visibility",
-      value: "High Brightness Digital Display",
-    },
-    {
-      id: "13J",
-      key: "Printer Support",
-      value: "Thermal Printer Supported",
-    },
-    {
-      id: "13K",
-      key: "Milk Analyzer Connectivity",
-      value: "Supported",
-    },
-    {
-      id: "13L",
-      key: "Weighing Scale Connectivity",
-      value: "Supported",
-    },
-    {
-      id: "13M",
-      key: "Data Processing",
-      value: "Automatic Milk Data Processing",
-    },
-    {
-      id: "13N",
-      key: "Milk Slip Printing",
-      value: "Instant Milk Receipt Printing",
-    },
-    {
-      id: "13O",
-      key: "Milk Receipt Details",
-      value: "FAT, SNF, CLR, Quantity, Rate & Amount",
-    },
-    {
-      id: "13P",
-      key: "Member Capacity",
-      value: "500 Milk Members Storage",
-    },
-    {
-      id: "13Q",
-      key: "Data Backup",
-      value: "5 Year Data Memory Backup",
-    },
-    {
-      id: "13R",
-      key: "Software Support",
-      value: "Dairy Khata Milk Collection Software",
-    },
-    {
-      id: "13S",
-      key: "Language Support",
-      value: "Hindi, English & Multiple Language Support",
-    },
-    {
-      id: "13T",
-      key: "Body Material",
-      value: "Heavy Duty MS Body",
-    },
-    {
-      id: "13U",
-      key: "Power Supply",
-      value: "12V, 3A Power Adapter",
-    },
-    {
-      id: "13V",
-      key: "Phase",
-      value: "Single Phase",
-    },
-    {
-      id: "13W",
-      key: "Automation",
-      value: "Fully Automatic Milk Collection",
-    },
-    {
-      id: "13X",
-      key: "Operation",
-      value: "Easy & User Friendly Operation",
-    },
-    {
-      id: "13Y",
-      key: "Accuracy",
-      value: "High Accuracy Milk Billing System",
-    },
-    {
-      id: "13Z",
-      key: "Connectivity",
-      value: "USB Data Transfer Supported",
-    },
-    {
-      id: "13AA",
-      key: "Data Management",
-      value: "Customer Ledger & Milk Record Management",
-    },
-    {
-      id: "13AB",
-      key: "Milk Testing",
-      value: "FAT, SNF & CLR Milk Analysis",
-    },
-    {
-      id: "13AC",
-      key: "Suitable For",
-      value: "Dairy Farm, Dairy Society & Milk Collection Center",
-    },
-    {
-      id: "13AD",
-      key: "Installation",
-      value: "Easy Installation & Setup",
-    },
-    {
-      id: "13AE",
-      key: "Maintenance",
-      value: "Low Maintenance Dairy Machine",
-    },
-    {
-      id: "13AF",
-      key: "Customization",
-      value: "Customized Software & Slip Format Available",
-    },
-    {
-      id: "13AG",
-      key: "Country of Origin",
-      value: "Made in India",
-    },
-    {
-      id: "13AH",
-      key: "Popular In",
-      value: "Sri Ganganagar, Hanumangarh, Bikaner, Suratgarh & Rajasthan",
-    },
-    {
-      id: "13AI",
-      key: "Industry",
-      value: "Dairy Industry Automation Equipment",
-    },
-    {
-      id: "13AJ",
-      key: "Price",
-      value: "₹ 14,500",
-    },
-  ],
-
+features: [
+  { id: "13A", key: "Brand", value: "Dairy Khata" },
+  { id: "13B", key: "Product Name", value: "Dairy Khata DPU Machine" },
+  { id: "13C", key: "Product Type", value: "Automatic Milk Collection Data Processor Unit" },
+  { id: "13D", key: "Milk Collection Automation", value: "Fully Automatic Milk Collection" },
+  { id: "13E", key: "Milk Data Processing", value: "Automatic Milk Data Processing" },
+  { id: "13F", key: "Milk Analyzer Connectivity", value: "Supported" },
+  { id: "13G", key: "Weighing Scale Connectivity", value: "Supported" },
+  { id: "13H", key: "Instant Receipt Printing", value: "Thermal Printer Supported" },
+  { id: "13I", key: "Receipt Information", value: "FAT, SNF, CLR, Quantity, Rate & Amount" },
+  { id: "13J", key: "Member Management", value: "500 Milk Members Storage" },
+  { id: "13K", key: "Data Backup", value: "5 Year Data Memory Backup" },
+  { id: "13L", key: "Software", value: "Dairy Khata Milk Collection Software" },
+  { id: "13M", key: "Language Support", value: "Hindi, English & Multiple Languages" },
+  { id: "13N", key: "Data Management", value: "Customer Ledger & Milk Record Management" },
+  { id: "13O", key: "Customization", value: "Customized Software & Slip Format Available" },
+  { id: "13P", key: "Operation", value: "Easy & User-Friendly Operation" },
+],
+specsTable: [
+  { label: "Display Type", value: "28x12 (S) LCD Yellow Green Display" },
+  { label: "Display Visibility", value: "High Brightness Digital Display" },
+  { label: "Body Material", value: "Heavy Duty MS Body" },
+  { label: "Power Supply", value: "12V, 3A Power Adapter" },
+  { label: "Operating Phase", value: "Single Phase" },
+  { label: "Member Storage Capacity", value: "500 Milk Members" },
+  { label: "Memory Backup", value: "5 Years" },
+  { label: "Printer Compatibility", value: "Thermal Printer" },
+  { label: "Data Transfer", value: "USB Supported" },
+  { label: "Milk Testing Parameters", value: "FAT, SNF & CLR" },
+  { label: "Milk Receipt Details", value: "Quantity, Rate & Amount" },
+  { label: "Installation", value: "Easy Installation & Setup" },
+  { label: "Maintenance", value: "Low Maintenance" },
+  { label: "Country of Origin", value: "Made in India" },
+  { label: "Price", value: "₹14,500" },
+],
+applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Managing daily farmer-wise milk collection, testing and billing",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Maintaining member records, milk procurement and payment accounts",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Processing milk quantity, FAT/SNF readings and automatic receipts",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Recording daily milk production, collection and billing details",
+  },
+  {
+    name: "Bulk Milk Cooling Centres",
+    usage: "Recording incoming milk quantity and maintaining procurement data",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage: "Managing supplier-wise milk collection and transaction records",
+  },
+  {
+    name: "Rural Dairy Businesses",
+    usage: "Handling milk billing, customer ledgers and daily collection reports",
+  },
+],
   desc:
     "Dairy Khata DPU Machine is a modern Automatic Milk Collection System designed for dairy farms, dairy cooperative societies, milk collection centers, and milk procurement businesses. This advanced milk billing machine automatically collects milk data from the weighing scale and milk analyzer machine, then instantly processes and displays the information on the digital display and thermal printer.\n\nThe Dairy Khata DPU Machine prints complete milk receipts with FAT, SNF, CLR, Quantity, Rate, Amount, and customer details. It also stores milk collection records securely with support for up to 500 milk members and long-term data backup.\n\nThis milk collection data processor unit supports multi-language operation, automatic milk billing, USB data transfer, customer ledger management, customized slip printing, and easy dairy software handling. Its strong MS body design and accurate milk testing system make it one of the best dairy automation machines available in Rajasthan.\n\nDairy Khata DPU Machine is widely used in Sri Ganganagar, Hanumangarh, Bikaner, Suratgarh, Raisinghnagar, Anupgarh, Padampur, and nearby dairy areas for efficient milk collection and dairy billing operations.",
 
@@ -1219,192 +1196,73 @@ This milk collection weighing machine is a reliable and durable solution for far
   ),
 
   features: [
-    {
-      id: "14A",
-      key: "Brand",
-      value: "Dairy Khata",
-    },
-    {
-      id: "14B",
-      key: "Product Name",
-      value: "DPU for Milk Collection",
-    },
-    {
-      id: "14C",
-      key: "Product Type",
-      value: "Milk Collection Data Processor Unit",
-    },
-    {
-      id: "14D",
-      key: "Machine Type",
-      value: "Automatic Milk Collection System",
-    },
-    {
-      id: "14E",
-      key: "Application",
-      value: "Milk Collection & Dairy Billing",
-    },
-    {
-      id: "14F",
-      key: "Equipment Type",
-      value: "Automatic Milk Billing Machine",
-    },
-    {
-      id: "14G",
-      key: "Technology",
-      value: "Digital Dairy Automation Technology",
-    },
-    {
-      id: "14H",
-      key: "Display Type",
-      value: "28x12 (S) LCD Yellow Green Display",
-    },
-    {
-      id: "14I",
-      key: "Display Visibility",
-      value: "High Brightness Digital Display",
-    },
-    {
-      id: "14J",
-      key: "Printer Support",
-      value: "Thermal Receipt Printer Supported",
-    },
-    {
-      id: "14K",
-      key: "Milk Analyzer Connectivity",
-      value: "Supported",
-    },
-    {
-      id: "14L",
-      key: "Weighing Scale Connectivity",
-      value: "Supported",
-    },
-    {
-      id: "14M",
-      key: "Milk Data Processing",
-      value: "Fully Automatic",
-    },
-    {
-      id: "14N",
-      key: "Milk Receipt Printing",
-      value: "Instant Thermal Slip Printing",
-    },
-    {
-      id: "14O",
-      key: "Receipt Details",
-      value: "FAT, SNF, CLR, Quantity, Rate & Amount",
-    },
-    {
-      id: "14P",
-      key: "Member Capacity",
-      value: "500 Milk Members",
-    },
-    {
-      id: "14Q",
-      key: "Data Backup",
-      value: "5 Years Secure Data Memory",
-    },
-    {
-      id: "14R",
-      key: "Software Support",
-      value: "Dairy Khata Milk Collection Software",
-    },
-    {
-      id: "14S",
-      key: "Language Support",
-      value: "Hindi, English & Multiple Language Support",
-    },
-    {
-      id: "14T",
-      key: "Body Material",
-      value: "Heavy Duty MS Body",
-    },
-    {
-      id: "14U",
-      key: "Power Supply",
-      value: "12V, 3A Power Adapter",
-    },
-    {
-      id: "14V",
-      key: "Phase",
-      value: "Single Phase",
-    },
-    {
-      id: "14W",
-      key: "Automation",
-      value: "Fully Automatic Milk Collection & Billing",
-    },
-    {
-      id: "14X",
-      key: "Operation",
-      value: "Easy & User Friendly Interface",
-    },
-    {
-      id: "14Y",
-      key: "Accuracy",
-      value: "High Accuracy Milk Billing System",
-    },
-    {
-      id: "14Z",
-      key: "Connectivity",
-      value: "USB Data Transfer Supported",
-    },
-    {
-      id: "14AA",
-      key: "Data Management",
-      value: "Customer Ledger & Milk Record Management",
-    },
-    {
-      id: "14AB",
-      key: "Milk Testing Parameters",
-      value: "FAT, SNF & CLR",
-    },
-    {
-      id: "14AC",
-      key: "Suitable For",
-      value: "Dairy Farm, Dairy Society, Milk Collection Center & Milk Cooperative",
-    },
-    {
-      id: "14AD",
-      key: "Installation",
-      value: "Easy Installation & Quick Setup",
-    },
-    {
-      id: "14AE",
-      key: "Maintenance",
-      value: "Low Maintenance Required",
-    },
-    {
-      id: "14AF",
-      key: "Customization",
-      value: "Custom Software & Milk Slip Format Available",
-    },
-    {
-      id: "14AG",
-      key: "Country of Origin",
-      value: "Made in India",
-    },
-    {
-      id: "14AH",
-      key: "Popular Locations",
-      value: "Sri Ganganagar, Hanumangarh, Bikaner, Suratgarh, Raisinghnagar, Anupgarh, Padampur & Rajasthan",
-    },
-    {
-      id: "14AI",
-      key: "Industry",
-      value: "Dairy Industry Automation Equipment",
-    },
-    {
-      id: "14AJ",
-      key: "Warranty",
-      value: "1 Year Service Support",
-    },
-    {
-      id: "14AK",
-      key: "Price",
-      value: "₹ 14,500",
-    },
+  { id: "14A", key: "Brand", value: "Dairy Khata" },
+  { id: "14B", key: "Product Name", value: "DPU for Milk Collection" },
+  { id: "14C", key: "Product Type", value: "Milk Collection Data Processor Unit" },
+  { id: "14D", key: "Technology", value: "Digital Dairy Automation Technology" },
+  { id: "14E", key: "Automatic Processing", value: "Fully Automatic Milk Data Processing" },
+  { id: "14F", key: "Milk Analyzer Integration", value: "Supported" },
+  { id: "14G", key: "Weighing Scale Integration", value: "Supported" },
+  { id: "14H", key: "Automatic Billing", value: "Milk Collection & Billing Automation" },
+  { id: "14I", key: "Receipt Printing", value: "Instant Thermal Slip Printing" },
+  { id: "14J", key: "Receipt Information", value: "FAT, SNF, CLR, Quantity, Rate & Amount" },
+  { id: "14K", key: "Member Management", value: "500 Milk Members" },
+  { id: "14L", key: "Data Backup", value: "5 Years Secure Data Memory" },
+  { id: "14M", key: "Software", value: "Dairy Khata Milk Collection Software" },
+  { id: "14N", key: "Language Support", value: "Hindi, English & Multiple Languages" },
+  { id: "14O", key: "Data Management", value: "Customer Ledger & Milk Record Management" },
+  { id: "14P", key: "Customization", value: "Custom Software & Milk Slip Format Available" },
+  { id: "14Q", key: "Connectivity", value: "USB Data Transfer Supported" },
+  { id: "14R", key: "Country of Origin", value: "Made in India" },
 ],
+specsTable: [
+  { label: "Display Type", value: "28x12 (S) LCD Yellow Green Display" },
+  { label: "Display Visibility", value: "High Brightness Digital Display" },
+  { label: "Printer Support", value: "Thermal Receipt Printer" },
+  { label: "Body Material", value: "Heavy Duty MS Body" },
+  { label: "Power Supply", value: "12V, 3A Power Adapter" },
+  { label: "Operating Phase", value: "Single Phase" },
+  { label: "Member Capacity", value: "500 Milk Members" },
+  { label: "Data Memory", value: "5 Years" },
+  { label: "Milk Testing Parameters", value: "FAT, SNF & CLR" },
+  { label: "Receipt Parameters", value: "Quantity, Rate & Amount" },
+  { label: "Data Transfer", value: "USB Supported" },
+  { label: "Installation", value: "Easy Installation & Quick Setup" },
+  { label: "Maintenance", value: "Low Maintenance Required" },
+  { label: "Warranty", value: "1 Year Service Support" },
+  { label: "Price", value: "₹14,500" },
+],
+applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage: "Recording farmer-wise milk quantity, FAT/SNF readings and payment details",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage: "Managing member accounts, milk procurement and payment records",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage: "Automating milk testing, billing and thermal receipt generation",
+  },
+  {
+    name: "Dairy Farms",
+    usage: "Maintaining daily milk collection and production records",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage: "Managing supplier-wise milk quantity, quality and transaction data",
+  },
+  {
+    name: "Bulk Milk Cooling Centres",
+    usage: "Recording incoming milk collection and maintaining procurement data",
+  },
+  {
+    name: "Rural Dairy Businesses",
+    usage: "Handling milk billing, customer ledgers and collection reports",
+  },
+],
+
 desc: `
 DPU for Milk Collection by Dairy Khata is an advanced digital milk collection and billing machine designed to simplify milk procurement for dairy societies, milk collection centers, dairy farms, and cooperative unions. The system automatically collects milk quantity from the weighing scale and milk quality data from the milk analyzer, then instantly calculates FAT, SNF, CLR, milk quantity, rate, and total payment without manual calculations.
 
@@ -1449,194 +1307,187 @@ keywords:
   ),
 
   features: [
-    {
-      id: "15A",
-      key: "Brand",
-      value: "Dairy Khata",
-    },
-    {
-      id: "15B",
-      key: "Product Name",
-      value: "Data Processor Unit for Milk Collection",
-    },
-    {
-      id: "15C",
-      key: "Product Type",
-      value: "Automatic Milk Collection Data Processor Unit",
-    },
-    {
-      id: "15D",
-      key: "Machine Type",
-      value: "Automatic Milk Collection System",
-    },
-    {
-      id: "15E",
-      key: "Application",
-      value: "Milk Collection & Dairy Billing",
-    },
-    {
-      id: "15F",
-      key: "Equipment Type",
-      value: "Automatic Milk Billing Machine",
-    },
-    {
-      id: "15G",
-      key: "Technology",
-      value: "Digital Dairy Automation Technology",
-    },
-    {
-      id: "15H",
-      key: "Display Type",
-      value: "28x12 (S) LCD Yellow Green Display",
-    },
-    {
-      id: "15I",
-      key: "Display Visibility",
-      value: "High Brightness Digital Display",
-    },
-    {
-      id: "15J",
-      key: "Printer Support",
-      value: "Thermal Receipt Printer Supported",
-    },
-    {
-      id: "15K",
-      key: "Milk Analyzer Connectivity",
-      value: "Supported",
-    },
-    {
-      id: "15L",
-      key: "Weighing Scale Connectivity",
-      value: "Supported",
-    },
-    {
-      id: "15M",
-      key: "Milk Data Processing",
-      value: "Fully Automatic",
-    },
-    {
-      id: "15N",
-      key: "Receipt Printing",
-      value: "Instant Thermal Slip Printing",
-    },
-    {
-      id: "15O",
-      key: "Receipt Details",
-      value: "FAT, SNF, CLR, Quantity, Rate & Amount",
-    },
-    {
-      id: "15P",
-      key: "Member Capacity",
-      value: "500 Milk Members",
-    },
-    {
-      id: "15Q",
-      key: "Data Backup",
-      value: "5 Years Secure Data Memory",
-    },
-    {
-      id: "15R",
-      key: "Software Support",
-      value: "Dairy Khata Milk Collection Software",
-    },
-    {
-      id: "15S",
-      key: "Language Support",
-      value: "Hindi, English & Multiple Language Support",
-    },
-    {
-      id: "15T",
-      key: "Body Material",
-      value: "Heavy Duty MS Body",
-    },
-    {
-      id: "15U",
-      key: "Power Supply",
-      value: "12V, 3A Power Adapter",
-    },
-    {
-      id: "15V",
-      key: "Phase",
-      value: "Single Phase",
-    },
-    {
-      id: "15W",
-      key: "Automation",
-      value: "Fully Automatic Milk Collection & Billing",
-    },
-    {
-      id: "15X",
-      key: "Operation",
-      value: "Easy & User Friendly Interface",
-    },
-    {
-      id: "15Y",
-      key: "Accuracy",
-      value: "High Accuracy Milk Billing System",
-    },
-    {
-      id: "15Z",
-      key: "Connectivity",
-      value: "USB Data Transfer Supported",
-    },
-    {
-      id: "15AA",
-      key: "Data Management",
-      value: "Customer Ledger & Milk Record Management",
-    },
-    {
-      id: "15AB",
-      key: "Milk Testing Parameters",
-      value: "FAT, SNF & CLR",
-    },
-    {
-      id: "15AC",
-      key: "Suitable For",
-      value:
-        "Dairy Farm, Dairy Society, Milk Collection Center & Milk Cooperative",
-    },
-    {
-      id: "15AD",
-      key: "Installation",
-      value: "Easy Installation & Quick Setup",
-    },
-    {
-      id: "15AE",
-      key: "Maintenance",
-      value: "Low Maintenance Required",
-    },
-    {
-      id: "15AF",
-      key: "Customization",
-      value: "Custom Software & Milk Slip Format Available",
-    },
-    {
-      id: "15AG",
-      key: "Country of Origin",
-      value: "Made in India",
-    },
-    {
-      id: "15AH",
-      key: "Popular Locations",
-      value:
-        "Sri Ganganagar, Hanumangarh, Bikaner, Suratgarh, Raisinghnagar, Anupgarh, Padampur & Rajasthan",
-    },
-    {
-      id: "15AI",
-      key: "Industry",
-      value: "Dairy Industry Automation Equipment",
-    },
-    {
-      id: "15AJ",
-      key: "Warranty",
-      value: "1 Year Service Support",
-    },
-    {
-      id: "15AK",
-      key: "Price",
-      value: "₹ 14,500",
-    },
-  ],
+  {
+    id: "15A",
+    key: "Brand",
+    value: "Dairy Khata",
+  },
+  {
+    id: "15B",
+    key: "Product Name",
+    value: "Data Processor Unit for Milk Collection",
+  },
+  {
+    id: "15C",
+    key: "Product Type",
+    value: "Automatic Milk Collection Data Processor Unit",
+  },
+  {
+    id: "15D",
+    key: "Technology",
+    value: "Digital Dairy Automation Technology",
+  },
+  {
+    id: "15E",
+    key: "Milk Analyzer Integration",
+    value: "Supports Milk Analyzer Connectivity",
+  },
+  {
+    id: "15F",
+    key: "Weighing Scale Integration",
+    value: "Supports Electronic Weighing Scale Connectivity",
+  },
+  {
+    id: "15G",
+    key: "Automatic Data Processing",
+    value: "Fully Automatic Milk Data Processing",
+  },
+  {
+    id: "15H",
+    key: "Billing Function",
+    value: "Automated Milk Collection and Billing",
+  },
+  {
+    id: "15I",
+    key: "Receipt Printing",
+    value: "Instant Thermal Milk Receipt Printing",
+  },
+  {
+    id: "15J",
+    key: "Receipt Information",
+    value: "FAT, SNF, CLR, Quantity, Rate and Amount",
+  },
+  {
+    id: "15K",
+    key: "Member Management",
+    value: "Farmer and Customer Record Management",
+  },
+  {
+    id: "15L",
+    key: "Data Management",
+    value: "Customer Ledger and Milk Collection Records",
+  },
+  {
+    id: "15M",
+    key: "Software Support",
+    value: "Dairy Khata Milk Collection Software",
+  },
+  {
+    id: "15N",
+    key: "Language Support",
+    value: "Hindi, English and Multiple Languages",
+  },
+  {
+    id: "15O",
+    key: "User Interface",
+    value: "Easy-to-Use Operating Interface",
+  },
+  {
+    id: "15P",
+    key: "Customization",
+    value: "Custom Software and Milk Slip Format Available",
+  },
+  {
+    id: "15Q",
+    key: "Data Transfer",
+    value: "USB Data Transfer Support",
+  },
+],
+specsTable: [
+  {
+    label: "Display Type",
+    value: "28x12 (S) LCD Yellow Green Display",
+  },
+  {
+    label: "Display Visibility",
+    value: "High Brightness Digital Display",
+  },
+  {
+    label: "Printer Support",
+    value: "Thermal Receipt Printer",
+  },
+  {
+    label: "Member Capacity",
+    value: "500 Milk Members",
+  },
+  {
+    label: "Data Backup",
+    value: "5 Years Secure Data Memory",
+  },
+  {
+    label: "Body Material",
+    value: "Heavy Duty MS Body",
+  },
+  {
+    label: "Power Supply",
+    value: "12V, 3A Power Adapter",
+  },
+  {
+    label: "Operating Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Milk Testing Parameters",
+    value: "FAT, SNF and CLR",
+  },
+  {
+    label: "Installation",
+    value: "Easy Installation and Quick Setup",
+  },
+  {
+    label: "Maintenance",
+    value: "Low Maintenance",
+  },
+  {
+    label: "Warranty",
+    value: "1 Year Service Support",
+  },
+  {
+    label: "Country of Origin",
+    value: "Made in India",
+  },
+  {
+    label: "Price",
+    value: "₹14,500",
+  },
+],
+applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage:
+      "Recording farmer-wise milk quantity, quality readings and payment details during daily milk collection",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Managing milk procurement, member accounts and producer payment records",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage:
+      "Automating milk testing, billing and thermal receipt generation",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Maintaining daily milk collection records and farmer-wise transaction details",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage:
+      "Recording supplier-wise milk quantity, quality parameters and procurement transactions",
+  },
+  {
+    name: "Bulk Milk Cooling Centres",
+    usage:
+      "Maintaining incoming milk collection and procurement records before bulk storage",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Managing member-wise milk collection, billing and payment information",
+  },
+],
   desc: `
 Data Processor Unit for Milk Collection by Dairy Khata is a professional automatic milk collection and billing machine designed for dairy societies, village milk collection centers, dairy farms, milk procurement businesses, and cooperative unions. It automatically collects milk quantity from the weighing scale and milk quality information from the milk analyzer, then processes the data instantly to generate accurate milk billing without manual calculations.
 
@@ -1701,220 +1552,225 @@ features: [
   },
   {
     id: "16C",
-    key: "Machine Type",
-    value: "Automatic Milk Collection & Billing System",
-  },
-  {
-    id: "16D",
     key: "Application",
     value: "LactoTrack Milk Collection System",
   },
   {
-    id: "16E",
-    key: "Application Type",
-    value: "Android-Based Dairy Collection & Management Application",
-  },
-  {
-    id: "16F",
+    id: "16D",
     key: "Operating System",
     value: "Android Based",
   },
   {
-    id: "16G",
+    id: "16E",
     key: "Milk Collection",
-    value: "Automatic Milk Collection",
+    value: "Automatic Milk Collection Management",
   },
   {
-    id: "16H",
+    id: "16F",
     key: "Milk Weighing",
     value: "Digital Milk Weight Recording",
   },
   {
+    id: "16G",
+    key: "Milk Quality Recording",
+    value: "FAT and SNF Data Recording",
+  },
+  {
+    id: "16H",
+    key: "Device Integration",
+    value: "Compatible Milk Analyzer and Digital Weighing Scale",
+  },
+  {
     id: "16I",
-    key: "Weighing Scale",
-    value: "Digital Electronic Weighing Scale Supported",
+    key: "Milk Type Support",
+    value: "Cow, Buffalo and Mixed Milk",
   },
   {
     id: "16J",
-    key: "Milk Quality",
-    value: "Milk Quality Data Recording",
+    key: "Farmer Management",
+    value: "Farmer Code and Farmer Record Management",
   },
   {
     id: "16K",
-    key: "Milk Analyzer",
-    value: "Compatible Milk Analyzer Supported",
+    key: "Multi-Centre Management",
+    value: "Multiple Milk Collection Centre Management",
   },
   {
     id: "16L",
-    key: "Milk Testing Parameters",
-    value: "FAT & SNF Supported",
-  },
-  {
-    id: "16M",
-    key: "Milk Type",
-    value: "Cow, Buffalo & Mixed Milk",
-  },
-  {
-    id: "16N",
-    key: "Farmer Management",
-    value: "Farmer Code & Farmer Records",
-  },
-  {
-    id: "16O",
-    key: "Collection Centers",
-    value: "Multiple Milk Collection Center Management",
-  },
-  {
-    id: "16P",
-    key: "Rate Charts",
+    key: "Rate Chart Management",
     value: "Milk Rate Chart Management",
   },
   {
-    id: "16Q",
-    key: "Milk Billing",
-    value: "Automatic Milk Billing",
+    id: "16M",
+    key: "Automatic Billing",
+    value: "Automated Milk Billing and Payment Calculation",
   },
   {
-    id: "16R",
-    key: "Payment Bills",
+    id: "16N",
+    key: "Payment Management",
     value: "Milk Payment Bill Management",
   },
   {
-    id: "16S",
+    id: "16O",
     key: "Receipt Printing",
-    value: "Collection Receipt Printing Supported",
+    value: "Milk Collection Receipt Printing Support",
   },
   {
-    id: "16T",
+    id: "16P",
     key: "Collection Reports",
     value: "Daily Milk Collection Reports",
   },
   {
-    id: "16U",
-    key: "Shift Reports",
-    value: "Morning & Evening Shift Reports",
+    id: "16Q",
+    key: "Shift Management",
+    value: "Morning and Evening Shift Records",
   },
   {
-    id: "16V",
-    key: "Shift Timing",
-    value: "Morning 06:00–14:00 & Evening 16:00–23:00",
-  },
-  {
-    id: "16W",
+    id: "16R",
     key: "Inventory Management",
-    value: "Inventory Management",
+    value: "Inventory and Stock Management",
   },
   {
-    id: "16X",
+    id: "16S",
     key: "Product Management",
-    value: "Product Categories & Product Items",
+    value: "Product Categories and Item Management",
   },
   {
-    id: "16Y",
+    id: "16T",
     key: "Purchase Management",
-    value: "Purchase Records Management",
+    value: "Purchase Record Management",
   },
   {
-    id: "16Z",
+    id: "16U",
     key: "Sales Management",
     value: "Sales History Management",
   },
   {
-    id: "16AA",
+    id: "16V",
     key: "Dispatch Management",
     value: "Dispatch History Management",
   },
   {
+    id: "16W",
+    key: "Business Reports",
+    value: "Collection and Business Reports",
+  },
+  {
+    id: "16X",
+    key: "Admin Reports",
+    value: "Admin-Level Reporting",
+  },
+  {
+    id: "16Y",
+    key: "System Settings",
+    value: "Configurable System Settings",
+  },
+  {
+    id: "16Z",
+    key: "Data Management",
+    value: "Digital Farmer, Collection and Dairy Records",
+  },
+  {
+    id: "16AA",
+    key: "User Interface",
+    value: "Easy-to-Use Android Interface",
+  },
+  {
     id: "16AB",
-    key: "Reports",
-    value: "Collection & Business Reports",
+    key: "Language Support",
+    value: "Hindi, English and Multiple Languages",
   },
   {
     id: "16AC",
-    key: "Admin Reports",
-    value: "Admin-Level Reports",
+    key: "Customization",
+    value: "Custom Application and Milk Slip Format Available",
+  },
+],
+specsTable: [
+  {
+    label: "Application Name",
+    value: "LactoTrack",
   },
   {
-    id: "16AD",
-    key: "Settings",
-    value: "System Settings Management",
+    label: "Application Platform",
+    value: "Android",
   },
   {
-    id: "16AE",
-    key: "Data Management",
-    value: "Digital Farmer, Collection & Dairy Records",
+    label: "Supported Weighing Device",
+    value: "Digital Electronic Weighing Scale",
   },
   {
-    id: "16AF",
-    key: "Interface",
-    value: "Easy & User-Friendly Android Interface",
+    label: "Milk Analyzer Compatibility",
+    value: "Compatible Milk Analyzer Supported",
   },
   {
-    id: "16AG",
-    key: "Automation",
-    value: "Automatic Milk Collection & Billing",
+    label: "Milk Testing Parameters",
+    value: "FAT and SNF",
   },
   {
-    id: "16AH",
-    key: "Performance",
-    value: "Fast & Organized Milk Collection Process",
+    label: "Supported Milk Types",
+    value: "Cow, Buffalo and Mixed Milk",
   },
   {
-    id: "16AI",
-    key: "Language Support",
-    value: "Hindi, English & Multiple Language Support",
+    label: "Collection Shift Timing",
+    value: "Morning: 06:00–14:00, Evening: 16:00–23:00",
   },
   {
-    id: "16AJ",
-    key: "Connectivity",
-    value: "Milk Analyzer & Weighing Scale Connectivity",
+    label: "Installation",
+    value: "Easy Installation and Quick Setup",
   },
   {
-    id: "16AK",
-    key: "Suitable For",
-    value:
-      "Dairy Cooperatives, Milk Collection Centers, Village Dairy Societies & Private Dairy Farms",
-  },
-  {
-    id: "16AL",
-    key: "Installation",
-    value: "Easy Installation & Quick Setup",
-  },
-  {
-    id: "16AM",
-    key: "Maintenance",
+    label: "Maintenance",
     value: "Low Maintenance Required",
   },
   {
-    id: "16AN",
-    key: "Customization",
-    value: "Custom Application & Milk Slip Format Available",
-  },
-  {
-    id: "16AO",
-    key: "Country of Origin",
-    value: "Made in India",
-  },
-  {
-    id: "16AP",
-    key: "Industry",
-    value: "Dairy Industry Automation Equipment",
-  },
-  {
-    id: "16AQ",
-    key: "Popular Locations",
-    value:
-      "Sri Ganganagar, Hanumangarh, Bikaner, Suratgarh, Raisinghnagar, Anupgarh, Padampur & Rajasthan",
-  },
-  {
-    id: "16AR",
-    key: "Warranty",
+    label: "Warranty",
     value: "1 Year Service Support",
   },
   {
-    id: "16AS",
-    key: "Price",
-    value: "₹ 46,000",
+    label: "Country of Origin",
+    value: "Made in India",
+  },
+  {
+    label: "Price",
+    value: "₹46,000",
+  },
+],
+applications: [
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Managing farmer-wise milk procurement, quality records, billing and payment calculations",
+  },
+  {
+    name: "Village Milk Collection Centres",
+    usage:
+      "Recording daily milk weight, FAT/SNF readings and collection transactions",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage:
+      "Automating milk collection, rate calculation, receipt printing and farmer records",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Maintaining milk collection records and monitoring cow and buffalo milk data",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage:
+      "Managing supplier records, milk quality information and procurement reports",
+  },
+  {
+    name: "Multi-Branch Dairy Businesses",
+    usage:
+      "Managing multiple collection centres, inventory, purchases, sales and dispatch records",
+  },
+  {
+    name: "Milk Processing Businesses",
+    usage:
+      "Maintaining milk procurement records and monitoring incoming milk quality data",
   },
 ],
 
@@ -1983,247 +1839,266 @@ keywords:
   price: "12,000",
 
   features: [
-    {
-      id: "17A",
-      key: "Product Name",
-      value: "LactoTrack AMCS – All-in-One Dairy Automation Platform"
-    },
-    {
-      id: "17B",
-      key: "Product Type",
-      value: "Complete Dairy Automation System"
-    },
-    {
-      id: "17C",
-      key: "Machine Type",
-      value: "Electronic Milk Weighing Scale with Built-in Thermal Printer"
-    },
-    {
-      id: "17D",
-      key: "Application",
-      value: "LactoTrack Dairy Management Mobile Application"
-    },
-    {
-      id: "17E",
-      key: "Application Type",
-      value: "Mobile Application and Web-Based Dairy Management Software"
-    },
-    {
-      id: "17F",
-      key: "Operating System",
-      value: "Android and Web Browser"
-    },
-    {
-      id: "17G",
-      key: "Milk Collection",
-      value: "Farmer-Wise Daily Milk Collection Management"
-    },
-    {
-      id: "17H",
-      key: "Milk Weighing",
-      value: "Electronic Milk Weighing Integration"
-    },
-    {
-      id: "17I",
-      key: "Weighing Scale",
-      value: "Electronic Milk Weighing Scale with Digital Display"
-    },
-    {
-      id: "17J",
-      key: "Thermal Printer",
-      value: "Built-in Thermal Printer for Milk Collection Receipts"
-    },
-    {
-      id: "17K",
-      key: "Milk Quality",
-      value: "Milk Quality Testing and Analyzer Data Management"
-    },
-    {
-      id: "17L",
-      key: "Milk Analyzer",
-      value: "Configurable Multi-Brand Milk Analyzer Integration"
-    },
-    {
-      id: "17M",
-      key: "Supported Milk Analyzer Brands",
-      value: "Ekomilk, Advance, Lactoscan, Essae and Other Compatible Models"
-    },
-    {
-      id: "17N",
-      key: "Analyzer Integration",
-      value: "Configurable Automatic Transfer of Milk Testing Readings, Subject to Model and Communication Interface Compatibility"
-    },
-    {
-      id: "17O",
-      key: "Milk Testing Parameters",
-      value: "FAT, SNF, CLR, Density and Other Parameters Supported by the Connected Analyzer"
-    },
-    {
-      id: "17P",
-      key: "Milk Type",
-      value: "Cow Milk, Buffalo Milk and Other Configured Milk Categories"
-    },
-    {
-      id: "17Q",
-      key: "Farmer Management",
-      value: "Farmer Registration, Profile and Account Management"
-    },
-    {
-      id: "17R",
-      key: "Collection Centers",
-      value: "Multiple Milk Collection Center Management"
-    },
-    {
-      id: "17S",
-      key: "Rate Charts",
-      value: "Configurable Milk Rate Charts Based on FAT, SNF and Other Defined Parameters"
-    },
-    {
-      id: "17T",
-      key: "Milk Billing",
-      value: "Automatic Farmer-Wise Milk Billing"
-    },
-    {
-      id: "17U",
-      key: "Payment Bills",
-      value: "Farmer Payment Statements and Billing Records"
-    },
-    {
-      id: "17V",
-      key: "Receipt Printing",
-      value: "Milk Collection Receipt Printing Through Compatible Thermal Printer"
-    },
-    {
-      id: "17W",
-      key: "Collection Reports",
-      value: "Daily, Weekly and Monthly Milk Collection Reports"
-    },
-    {
-      id: "17X",
-      key: "Shift Reports",
-      value: "Morning and Evening Shift Collection Reports"
-    },
-    {
-      id: "17Y",
-      key: "Shift Timing",
-      value: "Configurable Morning and Evening Milk Collection Shifts"
-    },
-    {
-      id: "17Z",
-      key: "Inventory Management",
-      value: "Dairy Inventory and Stock Management"
-    },
-    {
-      id: "17AA",
-      key: "Product Management",
-      value: "Dairy Product Management"
-    },
-    {
-      id: "17AB",
-      key: "Purchase Management",
-      value: "Purchase and Supplier Management"
-    },
-    {
-      id: "17AC",
-      key: "Sales Management",
-      value: "Dairy Sales and Transaction Management"
-    },
-    {
-      id: "17AD",
-      key: "Dispatch Management",
-      value: "Milk Dispatch and Delivery Records"
-    },
-    {
-      id: "17AE",
-      key: "Reports",
-      value: "Collection, Billing, Payment, Quality and Business Reports"
-    },
-    {
-      id: "17AF",
-      key: "Admin Reports",
-      value: "Centralized Dairy Administration and Performance Reports"
-    },
-    {
-      id: "17AG",
-      key: "Settings",
-      value: "Configurable Dairy, Farmer, Rate and Machine Settings"
-    },
-    {
-      id: "17AH",
-      key: "Data Management",
-      value: "Centralized Dairy Data and Record Management"
-    },
-    {
-      id: "17AI",
-      key: "Interface",
-      value: "User-Friendly Mobile and Web Interface"
-    },
-    {
-      id: "17AJ",
-      key: "Automation",
-      value: "Automated Milk Collection, Quality Data Entry, Billing and Reporting"
-    },
-    {
-      id: "17AK",
-      key: "Performance",
-      value: "Designed for Efficient Daily Dairy Operations"
-    },
-    {
-      id: "17AL",
-      key: "Language Support",
-      value: "Language Configuration as Supported by the Application"
-    },
-    {
-      id: "17AM",
-      key: "Connectivity",
-      value: "Connectivity Depends on Supported Scale, Analyzer and Device Interfaces"
-    },
-    {
-      id: "17AN",
-      key: "Suitable For",
-      value: "Milk Collection Centers, Dairy Societies, Milk Cooperatives and Dairy Businesses"
-    },
-    {
-      id: "17AO",
-      key: "Installation",
-      value: "Application Setup and Supported Device Configuration"
-    },
-    {
-      id: "17AP",
-      key: "Maintenance",
-      value: "Software Support and Device Maintenance as per Service Terms"
-    },
-    {
-      id: "17AQ",
-      key: "Customization",
-      value: "Configurable Dairy Workflows, Rate Charts and Reports"
-    },
-    {
-      id: "17AR",
-      key: "Country of Origin",
-      value: "India"
-    },
-    {
-      id: "17AS",
-      key: "Industry",
-      value: "Dairy and Milk Collection Automation"
-    },
-    {
-      id: "17AT",
-      key: "Popular Locations",
-      value: "India and Other Dairy-Producing Regions"
-    },
-    {
-      id: "17AU",
-      key: "Warranty",
-      value: "As Per Applicable Product and Service Terms"
-    },
-    {
-      id: "17AV",
-      key: "Price",
-      value: "₹12,000"
-    }
-  ],
+  {
+    id: "17A",
+    key: "Product Name",
+    value: "LactoTrack AMCS – All-in-One Dairy Automation Platform",
+  },
+  {
+    id: "17B",
+    key: "Product Type",
+    value: "Complete Dairy Automation System",
+  },
+  {
+    id: "17C",
+    key: "Application",
+    value: "LactoTrack Dairy Management Application",
+  },
+  {
+    id: "17D",
+    key: "Platform Support",
+    value: "Mobile Application and Web-Based Dairy Management Software",
+  },
+  {
+    id: "17E",
+    key: "Milk Collection Management",
+    value: "Farmer-Wise Daily Milk Collection Management",
+  },
+  {
+    id: "17F",
+    key: "Milk Weighing Integration",
+    value: "Electronic Milk Weighing Scale Integration",
+  },
+  {
+    id: "17G",
+    key: "Thermal Printing",
+    value: "Built-in Thermal Printer for Milk Collection Receipts",
+  },
+  {
+    id: "17H",
+    key: "Milk Quality Management",
+    value: "Milk Quality Testing and Analyzer Data Management",
+  },
+  {
+    id: "17I",
+    key: "Analyzer Compatibility",
+    value: "Configurable Multi-Brand Milk Analyzer Integration",
+  },
+  {
+    id: "17J",
+    key: "Supported Analyzer Brands",
+    value: "Ekomilk, Advance, Lactoscan, Essae and Other Compatible Models",
+  },
+  {
+    id: "17K",
+    key: "Analyzer Data Transfer",
+    value: "Automatic Transfer of Testing Readings Subject to Model and Interface Compatibility",
+  },
+  {
+    id: "17L",
+    key: "Milk Categories",
+    value: "Cow Milk, Buffalo Milk and Configured Milk Categories",
+  },
+  {
+    id: "17M",
+    key: "Farmer Management",
+    value: "Farmer Registration, Profiles and Account Management",
+  },
+  {
+    id: "17N",
+    key: "Multi-Centre Management",
+    value: "Multiple Milk Collection Centre Management",
+  },
+  {
+    id: "17O",
+    key: "Rate Chart Management",
+    value: "Configurable Rate Charts Based on FAT, SNF and Defined Parameters",
+  },
+  {
+    id: "17P",
+    key: "Automatic Billing",
+    value: "Automatic Farmer-Wise Milk Billing",
+  },
+  {
+    id: "17Q",
+    key: "Payment Management",
+    value: "Farmer Payment Statements and Billing Records",
+  },
+  {
+    id: "17R",
+    key: "Collection Reports",
+    value: "Daily, Weekly and Monthly Milk Collection Reports",
+  },
+  {
+    id: "17S",
+    key: "Shift Management",
+    value: "Morning and Evening Shift Collection Reports",
+  },
+  {
+    id: "17T",
+    key: "Inventory Management",
+    value: "Dairy Inventory and Stock Management",
+  },
+  {
+    id: "17U",
+    key: "Product Management",
+    value: "Dairy Product and Category Management",
+  },
+  {
+    id: "17V",
+    key: "Purchase Management",
+    value: "Purchase and Supplier Management",
+  },
+  {
+    id: "17W",
+    key: "Sales Management",
+    value: "Dairy Sales and Transaction Management",
+  },
+  {
+    id: "17X",
+    key: "Dispatch Management",
+    value: "Milk Dispatch and Delivery Record Management",
+  },
+  {
+    id: "17Y",
+    key: "Business Reporting",
+    value: "Collection, Billing, Payment, Quality and Business Reports",
+  },
+  {
+    id: "17Z",
+    key: "Administration",
+    value: "Centralized Dairy Administration and Performance Reports",
+  },
+  {
+    id: "17AA",
+    key: "System Configuration",
+    value: "Configurable Dairy, Farmer, Rate and Machine Settings",
+  },
+  {
+    id: "17AB",
+    key: "Data Management",
+    value: "Centralized Dairy Data and Record Management",
+  },
+  {
+    id: "17AC",
+    key: "User Interface",
+    value: "User-Friendly Mobile and Web Interface",
+  },
+  {
+    id: "17AD",
+    key: "Automation",
+    value: "Automated Milk Collection, Quality Data Entry, Billing and Reporting",
+  },
+  {
+    id: "17AE",
+    key: "Customization",
+    value: "Configurable Dairy Workflows, Rate Charts and Reports",
+  },
+],
+specsTable: [
+  {
+    label: "Machine Type",
+    value: "Electronic Milk Weighing Scale with Built-in Thermal Printer",
+  },
+  {
+    label: "Operating Platform",
+    value: "Android and Web Browser",
+  },
+  {
+    label: "Weighing Scale",
+    value: "Electronic Milk Weighing Scale with Digital Display",
+  },
+  {
+    label: "Printer Type",
+    value: "Built-in Thermal Printer",
+  },
+  {
+    label: "Milk Analyzer Integration",
+    value: "Configurable Multi-Brand Compatibility",
+  },
+  {
+    label: "Supported Analyzer Brands",
+    value: "Ekomilk, Advance, Lactoscan, Essae and Compatible Models",
+  },
+  {
+    label: "Milk Testing Parameters",
+    value: "FAT, SNF, CLR, Density and Other Analyzer-Supported Parameters",
+  },
+  {
+    label: "Milk Categories",
+    value: "Cow, Buffalo and Configured Milk Categories",
+  },
+  {
+    label: "Collection Shifts",
+    value: "Configurable Morning and Evening Shifts",
+  },
+  {
+    label: "Connectivity",
+    value: "Depends on Supported Scale, Analyzer and Device Interfaces",
+  },
+  {
+    label: "Installation",
+    value: "Application Setup and Supported Device Configuration",
+  },
+  {
+    label: "Maintenance",
+    value: "Software Support and Device Maintenance as per Service Terms",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Warranty",
+    value: "As per Applicable Product and Service Terms",
+  },
+  {
+    label: "Price",
+    value: "₹12,000",
+  },
+],
+applications: [
+  {
+    name: "Village Milk Collection Centres",
+    usage:
+      "Recording farmer-wise milk weight, quality readings, billing and collection receipts",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Managing farmer accounts, milk procurement, rate charts and payment statements",
+  },
+  {
+    name: "Private Milk Collection Centres",
+    usage:
+      "Automating milk weighing, analyzer data entry, billing and receipt printing",
+  },
+  {
+    name: "Multi-Branch Dairy Businesses",
+    usage:
+      "Managing multiple collection centres and monitoring centralized dairy operations",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Maintaining milk collection records and monitoring milk quality data",
+  },
+  {
+    name: "Milk Procurement Units",
+    usage:
+      "Managing supplier-wise milk quantity, quality readings and procurement reports",
+  },
+  {
+    name: "Milk Processing Businesses",
+    usage:
+      "Maintaining incoming milk quality, procurement and dispatch records",
+  },
+  {
+    name: "Dairy Product Businesses",
+    usage:
+      "Managing dairy product inventory, purchases, sales and stock transactions",
+  },
+],
 
 desc: `
 LactoTrack AMCS – All-in-One Dairy Automation Platform

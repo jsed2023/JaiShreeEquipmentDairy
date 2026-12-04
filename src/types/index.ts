@@ -64,8 +64,6 @@ export interface Features {
   id: string;
   key: string;
   value: string;
-  icon?: LucideIcon;
-}
 }
 
 // =========================
@@ -79,12 +77,13 @@ export type ProductCategory =
   | "automatic-milk-collection-system"
   | "milk-analyzer-machines";
 
+
+  export type SpecsTable = SpecsRow[];
+
 export interface SpecsRow {
   label: string;
   value: string;
 }
-
-export type SpecsTable = SpecsRow[];
 
 export interface Products {
   id: number;
@@ -103,7 +102,10 @@ export interface Products {
   moreDetails?: string;
   updatedAt?: string;
   specsTable?: SpecsTable;
-  applications?: string | string[];
+  applications?: {
+  name: string;
+  usage: string;
+}[];
 }
 
 
