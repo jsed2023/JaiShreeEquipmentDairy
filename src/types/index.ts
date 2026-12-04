@@ -64,6 +64,8 @@ export interface Features {
   id: string;
   key: string;
   value: string;
+  icon?: LucideIcon;
+}
 }
 
 // =========================
