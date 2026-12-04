@@ -12,6 +12,8 @@ import BuyNowModal from "@/components/buyNowModal";
 
 import { automaticMilkCollectionSystem } from "@/config/products";
 
+type ProductTab = "description" | "specifications" | "applications";
+
 interface ProductDetailProps {
   productSlug: string;
 }
@@ -20,6 +22,9 @@ export default function ProductDetail({
   productSlug,
 }: ProductDetailProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const [activeTab, setActiveTab] =
+    useState<ProductTab>("specifications");
 
   const [modalData, setModalData] = useState<ModalData>({
     modalType: "BN",
@@ -56,6 +61,13 @@ export default function ProductDetail({
       </section>
     );
   }
+
+  // Optional product applications
+  const applications = (
+    product as typeof product & {
+      applications?: string | string[];
+    }
+  ).applications;
 
   // Previous and next products
   const currentIndex = automaticMilkCollectionSystem.findIndex(
@@ -112,6 +124,70 @@ export default function ProductDetail({
   const nextUrl = nextProduct
     ? `/automatic-milk-collection-system/${nextProduct.url}`
     : undefined;
+
+  // Product tabs
+  const tabs: {
+    id: ProductTab;
+    label: string;
+  }[] = [
+    {
+      id: "description",
+      label: "Description",
+    },
+    {
+      id: "specifications",
+      label: "Technical Specifications",
+    },
+    {
+      id: "applications",
+      label: "Applications",
+    },
+  ];
+
+  // Keyboard navigation between tabs
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>
+  ) => {
+    const currentTabIndex = tabs.findIndex(
+      (tab) => tab.id === activeTab
+    );
+
+    let nextIndex = currentTabIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (currentTabIndex + 1) % tabs.length;
+        break;
+
+      case "ArrowLeft":
+        nextIndex =
+          (currentTabIndex - 1 + tabs.length) % tabs.length;
+        break;
+
+      case "Home":
+        nextIndex = 0;
+        break;
+
+      case "End":
+        nextIndex = tabs.length - 1;
+        break;
+
+      default:
+        return;
+    }
+
+    event.preventDefault();
+
+    const nextTab = tabs[nextIndex];
+
+    setActiveTab(nextTab.id);
+
+    event.currentTarget.parentElement
+      ?.querySelector<HTMLButtonElement>(
+        `#${nextTab.id}-tab`
+      )
+      ?.focus();
+  };
 
   return (
     <div className="mb-10">
@@ -203,76 +279,224 @@ export default function ProductDetail({
           </span>
         </p>
 
-        {/* SPECIFICATIONS */}
-        <div>
-          <h2 className="mb-4 mt-10 text-2xl font-bold">
-            Specifications
-          </h2>
+        {/* PRODUCT INFORMATION TABS */}
+        <section className="mt-6 w-full">
 
-          <div className="overflow-x-auto">
-            <table className="w-full border">
-              <thead>
-                <tr>
-                  <th className="border p-3">Feature</th>
-                  <th className="border p-3">Value</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {product.features.map((item, index) => (
-                  <tr
-                    key={`${product.id}-spec-${item.id}-${index}`}
-                  >
-                    <td className="border p-3">
-                      {item.key}
-                    </td>
-
-                    <td className="border p-3">
-                      {item.value}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* TAB NAVIGATION */}
+          <div
+            role="tablist"
+            aria-label="Product information"
+            className="flex w-full items-stretch overflow-x-auto border-b-[6px] border-gray-200 scrollbar-hide dark:border-zinc-700"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                id={`${tab.id}-tab`}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                aria-controls={`${tab.id}-panel`}
+                tabIndex={activeTab === tab.id ? 0 : -1}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={handleTabKeyDown}
+                className={`
+                  relative -mb-[6px] flex-1 shrink-0
+                  whitespace-nowrap border-b-[6px]
+                  px-5 py-5 text-center
+                  text-[clamp(18px,3.5vw,44px)]
+                  font-semibold transition-colors duration-300
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-[-4px]
+                  focus-visible:outline-blue-700
+                  max-md:flex-none max-md:px-6 max-md:py-4
+                  max-md:text-xl max-sm:px-5 max-sm:text-lg
+                  ${
+                    activeTab === tab.id
+                      ? "border-[#1d3f9c] text-[#e3262e]"
+                      : "border-transparent text-[#606d7e] hover:text-[#e3262e]"
+                  }
+                `}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
-        </div>
 
-        {/* DESCRIPTION */}
-        <p className="text-stone-700 dark:text-gray-400 max-sm:px-2">
-          {product.desc}
-        </p>
+          {/* TAB CONTENT */}
+          <div className="mt-8 min-h-[180px]">
 
-        {/* TECHNICAL SPECIFICATIONS */}
-        {product.specsTable && product.specsTable.length > 0 && (
-          <div className="px-2 md:px-10">
-            <h2 className="mb-3 font-bold tracking-widest underline">
-              Technical Specifications
-            </h2>
+            {/* DESCRIPTION TAB */}
+            <div
+              id="description-panel"
+              role="tabpanel"
+              aria-labelledby="description-tab"
+              hidden={activeTab !== "description"}
+              tabIndex={0}
+            >
+              <div className="space-y-5 px-2 md:px-4">
 
-            <div className="overflow-x-auto">
-              <table className="w-full border border-gray-400 dark:border-gray-500">
-                <tbody>
-                  {product.specsTable.map(
-                    (row: SpecsRow, index: number) => (
-                      <tr
-                        key={`${product.id}-technical-${index}`}
-                        className="border-b border-gray-400 dark:border-gray-600"
-                      >
-                        <td className="w-1/3 bg-gray-200 p-2 font-semibold text-stone-800 dark:bg-[#333] dark:text-gray-300">
-                          {row.label}
-                        </td>
+                <h2 className="text-2xl font-bold text-stone-800 dark:text-white">
+                  {product.name} - Description
+                </h2>
 
-                        <td className="p-2 text-stone-700 dark:text-gray-300">
-                          {row.value}
-                        </td>
-                      </tr>
-                    )
-                  )}
-                </tbody>
-              </table>
+                <p className="whitespace-pre-line leading-8 text-stone-700 dark:text-gray-300">
+                  {product.desc || product.smallDesc}
+                </p>
+
+                <h3 className="text-xl font-bold text-stone-800 dark:text-white">
+                  Key Features
+                </h3>
+
+                <ul className="space-y-3">
+                  {product.features.map((feature, index) => (
+                    <li
+                      key={`${product.id}-description-${index}`}
+                      className="flex gap-3 text-stone-700 dark:text-gray-300"
+                    >
+                      <span className="text-green-600">✔</span>
+
+                      <span>
+                        <b>{feature.key}:</b> {feature.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+              </div>
             </div>
+
+            {/* TECHNICAL SPECIFICATIONS TAB */}
+            <div
+              id="specifications-panel"
+              role="tabpanel"
+              aria-labelledby="specifications-tab"
+              hidden={activeTab !== "specifications"}
+              tabIndex={0}
+            >
+              <div className="space-y-6 px-2 md:px-4">
+
+                <h2 className="text-2xl font-bold text-stone-800 dark:text-white">
+                  Technical Specifications of {product.name}
+                </h2>
+
+                {/* GENERAL SPECIFICATIONS */}
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                    <thead>
+                      <tr className="bg-gray-100 dark:bg-zinc-800">
+                        <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                          Feature
+                        </th>
+
+                        <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                          Value
+                        </th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {product.features.map((item, index) => (
+                        <tr
+                          key={`${product.id}-spec-${index}`}
+                          className="transition-colors hover:bg-gray-50 dark:hover:bg-zinc-800"
+                        >
+                          <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                            {item.key}
+                          </td>
+
+                          <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                            {item.value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* DETAILED TECHNICAL SPECIFICATIONS */}
+                {product.specsTable &&
+                  product.specsTable.length > 0 && (
+                    <div>
+                      <h3 className="mb-4 text-xl font-bold text-stone-800 dark:text-white">
+                        Detailed Technical Specifications
+                      </h3>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                          <tbody>
+                            {product.specsTable.map(
+                              (row: SpecsRow, index: number) => (
+                                <tr
+                                  key={`${product.id}-technical-${index}`}
+                                  className="border-b border-gray-300 dark:border-zinc-600"
+                                >
+                                  <td className="w-1/3 border border-gray-300 bg-gray-100 p-3 font-semibold text-stone-800 dark:border-zinc-600 dark:bg-zinc-800 dark:text-gray-200">
+                                    {row.label}
+                                  </td>
+
+                                  <td className="border border-gray-300 p-3 text-stone-700 dark:border-zinc-600 dark:text-gray-300">
+                                    {row.value}
+                                  </td>
+                                </tr>
+                              )
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+              </div>
+            </div>
+
+            {/* APPLICATIONS TAB */}
+            <div
+              id="applications-panel"
+              role="tabpanel"
+              aria-labelledby="applications-tab"
+              hidden={activeTab !== "applications"}
+              tabIndex={0}
+            >
+              <div className="space-y-5 px-2 md:px-4">
+
+                <h2 className="text-2xl font-bold text-stone-800 dark:text-white">
+                  Applications of {product.name}
+                </h2>
+
+                {applications ? (
+                  Array.isArray(applications) ? (
+                    <ul className="space-y-3">
+                      {applications.map(
+                        (application, index) => (
+                          <li
+                            key={`${product.id}-application-${index}`}
+                            className="flex gap-3 text-stone-700 dark:text-gray-300"
+                          >
+                            <span className="text-green-600">
+                              ✔
+                            </span>
+
+                            <span>{application}</span>
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  ) : (
+                    <p className="whitespace-pre-line leading-8 text-stone-700 dark:text-gray-300">
+                      {applications}
+                    </p>
+                  )
+                ) : (
+                  <p className="text-stone-600 dark:text-gray-400">
+                    Application details are not currently available for this product.
+                  </p>
+                )}
+
+              </div>
+            </div>
+
           </div>
-        )}
+        </section>
 
         {/* ACTION BUTTONS */}
         <div className="flex w-full flex-wrap justify-center gap-4 px-2 md:justify-end md:px-20">
