@@ -1,4 +1,5 @@
-import type { APIRoute } from "astro";
+
+import type { APIRoute } from "astro";
 
 import {
   MilkTestingEquipment,
@@ -11,27 +12,11 @@ import { rajasthanLocations } from "@/lib/rajasthan-locations";
 import { spareParts } from "@/config/spareparts";
 
 const BASE_URL = "https://jaishreeequipmentdairy.co.in";
-const STATIC_LAST_MODIFIED = "2026-07-09";
-
-type SitemapItem = {
-  url?: string;
-  slug?: string;
-  name?: string;
-  updatedAt?: string | Date;
-};
 
 type SitemapEntry = {
   url: string;
-  lastModified?: Date;
+  lastModified: Date;
 };
-
-function parseDate(value?: string | Date): Date | undefined {
-  if (!value) return undefined;
-
-  const date = value instanceof Date ? value : new Date(value);
-
-  return Number.isNaN(date.getTime()) ? undefined : date;
-}
 
 function cleanSegment(value: unknown): string {
   if (typeof value !== "string") return "";
@@ -61,10 +46,10 @@ export const GET: APIRoute = () => {
   const entries: SitemapEntry[] = [];
   const addedUrls = new Set<string>();
 
-  const addUrl = (
-    path: string,
-    lastModified?: string | Date,
-  ): void => {
+  // AUTOMATIC CURRENT DATE AND TIME
+  const CURRENT_DATE_TIME = new Date();
+
+  const addUrl = (path: string): void => {
     if (!path) return;
 
     const url = buildUrl(path);
@@ -73,18 +58,14 @@ export const GET: APIRoute = () => {
 
     addedUrls.add(url);
 
-    const entry: SitemapEntry = { url };
-    const parsedDate = parseDate(lastModified);
-
-    if (parsedDate) {
-      entry.lastModified = parsedDate;
-    }
-
-    entries.push(entry);
+    entries.push({
+      url,
+      lastModified: CURRENT_DATE_TIME,
+    });
   };
 
   // HOME PAGE
-  addUrl(" ", STATIC_LAST_MODIFIED);
+  addUrl("/");
 
   // STATIC PAGES
   const staticPages = [
@@ -96,9 +77,10 @@ export const GET: APIRoute = () => {
     "/locations",
     "/categories",
     "/milestones",
+    "/milk-rate-chart",
   ];
 
-  staticPages.forEach((path) => addUrl(path, STATIC_LAST_MODIFIED));
+  staticPages.forEach(addUrl);
 
   // MAIN CATEGORY PAGES
   const categoryPages = [
@@ -107,49 +89,51 @@ export const GET: APIRoute = () => {
     "/milk-analyzer-machines",
     "/milk-testing-machine-spare-parts",
     "/automatic-milk-collection-system",
-    "/milk-rate-chart",
+    
   ];
 
-  categoryPages.forEach((path) => addUrl(path, STATIC_LAST_MODIFIED));
+  categoryPages.forEach(addUrl);
 
   // AUTOMATIC MILK COLLECTION SYSTEM
-  (automaticMilkCollectionSystem as SitemapItem[]).forEach((product) => {
+  automaticMilkCollectionSystem.forEach((product) => {
     const slug = cleanSegment(product?.url);
+
     if (!slug) return;
 
-    addUrl(
-      `/automatic-milk-collection-system/${slug}`,
-      product.updatedAt,
-    );
+    addUrl(`/automatic-milk-collection-system/${slug}`);
   });
 
   // DAIRY EQUIPMENT
-  (creamSeparatorMachine as SitemapItem[]).forEach((product) => {
+  creamSeparatorMachine.forEach((product) => {
     const slug = cleanSegment(product?.url);
+
     if (!slug) return;
 
-    addUrl(`/dairy-equipment/${slug}`, product.updatedAt);
+    addUrl(`/dairy-equipment/${slug}`);
   });
 
   // MILK TESTING EQUIPMENT
-  (MilkTestingEquipment as SitemapItem[]).forEach((product) => {
+  MilkTestingEquipment.forEach((product) => {
     const slug = cleanSegment(product?.url);
+
     if (!slug) return;
 
-    addUrl(`/milk-testing-equipment/${slug}`, product.updatedAt);
+    addUrl(`/milk-testing-equipment/${slug}`);
   });
 
   // MILK ANALYZER MACHINES
-  (MilkAnalyzerMachines as SitemapItem[]).forEach((product) => {
+  MilkAnalyzerMachines.forEach((product) => {
     const slug = cleanSegment(product?.url);
+
     if (!slug) return;
 
-    addUrl(`/milk-analyzer-machines/${slug}`, product.updatedAt);
+    addUrl(`/milk-analyzer-machines/${slug}`);
   });
 
   // SPARE PARTS
   spareParts.forEach((product) => {
-    const name = typeof product?.name === "string" ? product.name : "";
+    const name =
+      typeof product?.name === "string" ? product.name : "";
 
     const slug = name
       .toLowerCase()
@@ -159,29 +143,24 @@ export const GET: APIRoute = () => {
 
     if (!slug) return;
 
-    addUrl(
-      `/milk-testing-machine-spare-parts/${slug}`,
-      "2026-10-14",
-    );
+    addUrl(`/milk-testing-machine-spare-parts/${slug}`);
   });
 
   // RAJASTHAN LOCATION PAGES
   rajasthanLocations.forEach((location) => {
     const slug = cleanSegment(location?.slug);
+
     if (!slug) return;
 
-    addUrl(`/milk-analyzer-${slug}`, location.updatedAt);
+    addUrl(`/milk-analyzer-${slug}`);
   });
 
   // GENERATE XML
   const xmlUrls = entries
     .map((entry) => {
-      const lastmod = entry.lastModified
-        ? `\n    <lastmod>${entry.lastModified.toISOString()}</lastmod>`
-        : "";
-
       return `  <url>
-    <loc>${escapeXml(entry.url)}</loc>${lastmod}
+    <loc>${escapeXml(entry.url)}</loc>
+    <lastmod>${entry.lastModified.toISOString()}</lastmod>
   </url>`;
     })
     .join("\n");
