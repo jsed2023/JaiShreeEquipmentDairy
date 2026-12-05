@@ -48,15 +48,18 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
     class="pointer-events-none absolute -bottom-20 right-0 h-40 w-40 rounded-full bg-teal-400/5 blur-3xl"
   ></div>
 
+  <!-- Main Container -->
   <div
-    class="relative mx-auto w-full max-w-7xl px-2 py-6 sm:px-5 sm:py-9 lg:px-8 lg:py-10"
+    class="relative mx-auto w-full max-w-7xl px-2 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-7"
   >
-    <!-- Always 4 Columns -->
+    <!-- Footer Grid -->
     <div
-      class="grid w-full grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 sm:gap-y-10 lg:grid-cols-4 lg:gap-8"
+      class="grid w-full grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 lg:gap-6"
     >
       <!-- Brand -->
-      <div class="min-w-0 space-y-2 sm:space-y-4">
+      <div class="min-w-0 space-y-1.5 sm:space-y-3">
+
+        <!-- Logo -->
         <a
           href="/"
           class="group flex min-h-12 min-w-0 items-center gap-1 sm:gap-2"
@@ -192,7 +195,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
       <!-- Quick Links -->
       <div class="min-w-0">
         <h3
-          class="mb-2 text-[10px] font-semibold leading-tight text-white sm:mb-4 sm:text-base lg:text-lg"
+          class="mb-1.5 text-[10px] font-semibold leading-tight text-white sm:mb-3 sm:text-base lg:text-lg"
         >
           Quick Links
           <span
@@ -200,7 +203,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
           ></span>
         </h3>
 
-        <ul class="space-y-1 sm:space-y-2">
+        <ul class="space-y-0 sm:space-y-1">
           {
             quickLinks.map((link) => (
               <li>
@@ -223,7 +226,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
       <!-- Products -->
       <div class="min-w-0">
         <h3
-          class="mb-2 text-[10px] font-semibold leading-tight text-white sm:mb-4 sm:text-base lg:text-lg"
+          class="mb-1.5 text-[10px] font-semibold leading-tight text-white sm:mb-3 sm:text-base lg:text-lg"
         >
           Our Products
           <span
@@ -231,7 +234,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
           ></span>
         </h3>
 
-        <ul class="space-y-1 sm:space-y-2">
+        <ul class="space-y-0 sm:space-y-1">
           {
             products.map((product) => (
               <li>
@@ -254,7 +257,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
       <!-- Contact Information -->
       <div class="min-w-0">
         <h3
-          class="mb-2 text-[10px] font-semibold leading-tight text-white sm:mb-4 sm:text-base lg:text-lg"
+          class="mb-1.5 text-[10px] font-semibold leading-tight text-white sm:mb-3 sm:text-base lg:text-lg"
         >
           Contact Info
           <span
@@ -263,7 +266,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
         </h3>
 
         <ul
-          class="space-y-2 text-[9px] leading-relaxed text-slate-300 sm:space-y-4 sm:text-xs lg:text-sm"
+          class="space-y-1 text-[9px] leading-relaxed text-slate-300 sm:space-y-2 sm:text-xs lg:text-sm"
         >
           <!-- Address -->
           <li class="flex min-w-0 items-start gap-1 sm:gap-2">
@@ -347,7 +350,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
 
     <!-- Copyright -->
     <div
-      class="mt-6 border-t border-cyan-900/40 pt-4 text-center sm:mt-10 sm:pt-5"
+      class="mt-4 border-t border-cyan-900/40 pt-3 text-center sm:mt-6 sm:pt-4"
     >
       <p class="text-[10px] leading-relaxed text-slate-300 sm:text-sm">
         © {currentYear}
@@ -366,7 +369,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
 
       <!-- Automatic Website Version -->
       <p
-        class="mx-auto mt-4 w-fit border-b border-slate-600 pb-2 text-sm leading-relaxed text-slate-300 sm:text-base"
+        class="mx-auto mt-3 w-fit border-b border-slate-600 pb-1.5 text-sm leading-relaxed text-slate-300 sm:mt-3 sm:text-base"
       >
         Website Version:
         <span class="font-semibold text-cyan-300">{websiteVersion}</span>
@@ -376,7 +379,7 @@ const websiteVersion = `v${__BUILD_VERSION__}`;
 
   <!-- Developer Credit -->
   <div
-    class="relative border-t border-cyan-900/40 bg-[#001214] px-2 py-2 text-center sm:px-4 sm:py-3"
+    class="relative border-t border-cyan-900/40 bg-[#001214] px-2 py-1 sm:px-4 sm:py-1.5"
   >
     <p class="text-[10px] leading-relaxed text-slate-300 sm:text-sm">
       Designed &amp; Developed by
