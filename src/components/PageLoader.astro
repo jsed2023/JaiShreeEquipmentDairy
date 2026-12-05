@@ -3,11 +3,7 @@
 import JSEDLoader from "./JSEDLoader.astro";
 ---
 
-<div
-  class="page-loader-overlay"
-  id="page-loader"
-  aria-hidden="true"
->
+<div class="page-loader-overlay" id="page-loader" aria-hidden="true">
   <JSEDLoader />
 </div>
 
@@ -21,13 +17,11 @@ import JSEDLoader from "./JSEDLoader.astro";
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
+    background: white;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition:
-      opacity 200ms ease,
-      visibility 200ms ease;
+    transition: opacity 300ms ease, visibility 300ms ease;
   }
 
   .page-loader-overlay.is-visible {
@@ -47,68 +41,35 @@ import JSEDLoader from "./JSEDLoader.astro";
   let showTimer: ReturnType<typeof setTimeout> | undefined;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const SHOW_DELAY = 100;
-  const HIDE_DELAY = 120;
-
-  const getLoader = () =>
-    document.querySelector<HTMLElement>("#page-loader");
-
-  const clearTimers = () => {
-    if (showTimer) {
-      clearTimeout(showTimer);
-      showTimer = undefined;
-    }
-
-    if (hideTimer) {
-      clearTimeout(hideTimer);
-      hideTimer = undefined;
-    }
-  };
-
   const showLoader = () => {
-    clearTimers();
-
-    const loader = getLoader();
+    const loader = document.querySelector<HTMLElement>("#page-loader");
     if (!loader) return;
 
+    if (showTimer) clearTimeout(showTimer);
+    if (hideTimer) clearTimeout(hideTimer);
+
     loader.classList.add("is-visible");
-    loader.setAttribute("aria-hidden", "false");
   };
 
   const hideLoader = () => {
-    clearTimers();
-
-    const loader = getLoader();
+    const loader = document.querySelector<HTMLElement>("#page-loader");
     if (!loader) return;
 
-    loader.classList.remove("is-visible");
-    loader.setAttribute("aria-hidden", "true");
-  };
-
-  const startLoader = () => {
-    clearTimers();
-
-    showTimer = setTimeout(() => {
-      showLoader();
-    }, SHOW_DELAY);
-  };
-
-  const finishLoader = () => {
-    if (showTimer) {
-      clearTimeout(showTimer);
-      showTimer = undefined;
-    }
+    if (showTimer) clearTimeout(showTimer);
+    if (hideTimer) clearTimeout(hideTimer);
 
     hideTimer = setTimeout(() => {
-      hideLoader();
-    }, HIDE_DELAY);
+      loader.classList.remove("is-visible");
+    }, 120);
   };
 
   // Initial page load
-  startLoader();
-  finishLoader();
+  showTimer = setTimeout(() => {
+    showLoader();
+    hideTimer = setTimeout(hideLoader, 240);
+  }, 60);
 
-  // Astro View Transitions
-  document.addEventListener("astro:before-preparation", startLoader);
-  document.addEventListener("astro:page-load", finishLoader);
+  // Astro navigation
+  document.addEventListener("astro:before-preparation", showLoader);
+  document.addEventListener("astro:page-load", hideLoader);
 </script>
