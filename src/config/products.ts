@@ -2141,57 +2141,89 @@ export const creamSeparatorMachine: Products[] = [
     price: "7,500",
     moreDetails: undefined,
     features: [
-      {
-        id: "1A",
-        key: "Type",
-        value: "Hand Operated",
-      },
-      {
-        id: "1B",
-        key: "Capacity",
-        value: "60 LPH",
-      },
-      {
-        id: "1C",
-        key: "Tank Capacity",
-        value: "8 Ltr",
-      },
-      {
-        id: "1D",
-        key: "Number of Discs",
-        value: "10-12",
-      },
-      {
-        id: "1E",
-        key: "Machine Body Material",
-        value: "SS",
-      },
-      {
-        id: "1F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "1G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "1H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "1I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "1F",
-        key: "Price",
-        value: "₹ 7,500",
-      },
-    ],
+  {
+    id: "1A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "1B",
+    key: "Operation Type",
+    value: "Hand Operated",
+  },
+  {
+    id: "1C",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "1D",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Operations",
+  },
+  {
+    id: "1E",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Processing Capacity",
+    value: "60 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "8 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "10–12",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel (SS)",
+  },
+  {
+    label: "Operation",
+    value: "Hand Operated",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Price",
+    value: "₹7,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Plants",
+    usage:
+      "Separating cream from milk during routine dairy processing operations",
+  },
+  {
+    name: "Small Dairy Farms",
+    usage:
+      "Processing freshly collected milk for cream and skimmed milk separation",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Carrying out small-scale milk cream separation where required",
+  },
+  {
+    name: "Local Milk Processing Units",
+    usage:
+      "Separating milk cream for local dairy product preparation",
+  },
+  {
+    name: "Small Dairy Businesses",
+    usage:
+      "Supporting basic cream separation requirements in small-scale dairy operations",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       "Paras 7 UT HO 60 LPH cream separator, Paras hand operated milk cream separator, 60 LPH milk cream separator price, buy Paras 60 LPH cream separator, purchase hand operated cream separator, manual milk separator machine price, small dairy cream separator, stainless steel milk separator, Paras milk separator dealer, Paras cream separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, milk separator supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy ",
@@ -2213,58 +2245,84 @@ export const creamSeparatorMachine: Products[] = [
     ],
     price: "14,500",
     moreDetails: undefined,
-    features: [
-      {
-        id: "2A",
-        key: "Type",
-        value: "ELECTRIC",
-      },
-      {
-        id: "2B",
-        key: "Capacity",
-        value: "60 LPH",
-      },
-      {
-        id: "2C",
-        key: "Number of Discs",
-        value: "10-12",
-      },
-      {
-        id: "2D",
-        key: "Tank Capacity",
-        value: "8 Ltr",
-      },
-      {
-        id: "2E",
-        key: "Machine Body Material",
-        value: "SS",
-      },
-      {
-        id: "2F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "2G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "2H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "2I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "2F",
-        key: "Price",
-        value: "₹ 14,500",
-      },
-    ],
+features: [
+  {
+    id: "2A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "2B",
+    key: "Product Type",
+    value: "Electric Cream Separator Machine",
+  },
+  {
+    id: "2C",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "2D",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "2E",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Electric",
+  },
+  {
+    label: "Processing Capacity",
+    value: "60 LPH",
+  },
+  {
+    label: "Number of Discs",
+    value: "10–12",
+  },
+  {
+    label: "Tank Capacity",
+    value: "8 Ltr",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel (SS)",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹14,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Plants",
+    usage:
+      "Used for separating cream from milk during dairy processing operations.",
+  },
+  {
+    name: "Commercial Dairy Units",
+    usage:
+      "Suitable for cream separation in commercial milk processing activities.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Used for separating cream from milk during milk processing.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras 7 UT AE 60 LPH cream separator, Paras electric milk cream separator, 60 LPH electric cream separator price, buy Paras electric cream separator, purchase 60 LPH milk separator, electric milk separator machine price, small electric dairy separator, stainless steel electric cream separator, Paras milk separator dealer, Paras cream separator supplier, Paras cream separator distributor, buy electric cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, cream separator supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",  },
@@ -2285,57 +2343,93 @@ export const creamSeparatorMachine: Products[] = [
     price: "13,000",
     moreDetails: undefined,
     features: [
-      {
-        id: "3A",
-        key: "Type",
-        value: "Hand Operated",
-      },
-      {
-        id: "3B",
-        key: "Capacity",
-        value: "90 LPH",
-      },
-      {
-        id: "3C",
-        key: "Tank Capacity",
-        value: "12 Ltr",
-      },
-      {
-        id: "3D",
-        key: "Number of Discs",
-        value: "14-16 ",
-      },
-      {
-        id: "3E",
-        key: "Machine Body Material",
-        value: "SS",
-      },
-      {
-        id: "3F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "3G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "3H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "3I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "3F",
-        key: "Price",
-        value: "₹ 13,000",
-      },
-    ],
+  {
+    id: "3A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "3B",
+    key: "Product Type",
+    value: "Hand Operated Cream Separator Machine",
+  },
+  {
+    id: "3C",
+    key: "Operation Type",
+    value: "Manual",
+  },
+  {
+    id: "3D",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "3E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "3F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Hand Operated",
+  },
+  {
+    label: "Processing Capacity",
+    value: "90 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "12 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "14–16",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel (SS)",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹13,000",
+  },
+],
+applications: [
+  {
+    name: "Dairy Plants",
+    usage:
+      "Used for separating cream from milk during dairy processing operations.",
+  },
+  {
+    name: "Commercial Dairy Units",
+    usage:
+      "Suitable for cream separation in commercial milk processing activities.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Used for separating cream from milk during milk processing.",
+  },
+  {
+    name: "Small Dairy Farms",
+    usage:
+      "Can be used for on-site milk cream separation in dairy farming operations.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras 8 HO 90 LPH cream separator, Paras hand operated cream separator, 90 LPH milk separator price, buy Paras 90 LPH milk separator, purchase manual milk cream separator, manual milk separator machine price, hand operated dairy separator, stainless steel milk cream separator, Paras cream separator dealer, Paras milk separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator supplier in Hanumangarh, dairy machinery dealer in Anupgarh, milk processing equipment Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
@@ -2355,58 +2449,99 @@ export const creamSeparatorMachine: Products[] = [
     ],
     price: "16,500",
     moreDetails: undefined,
-    features: [
-      {
-        id: "4A",
-        key: "Type",
-        value: "Electric",
-      },
-      {
-        id: "4B",
-        key: "Capacity",
-        value: "90 LPH",
-      },
-      {
-        id: "4C",
-        key: "Tank Capacity",
-        value: "10 Ltr",
-      },
-      {
-        id: "4D",
-        key: "Number of Discs",
-        value: "14-16",
-      },
-      {
-        id: "4E",
-        key: "Machine Body Material",
-        value: "SS",
-      },
-      {
-        id: "4F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "4G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "4H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "4I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "4F",
-        key: "Price",
-        value: "₹ 16,500",
-      },
-    ],
+features: [
+  {
+    id: "4A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "4B",
+    key: "Product Type",
+    value: "Electric Cream Separator Machine",
+  },
+  {
+    id: "4C",
+    key: "Operation Type",
+    value: "Electric",
+  },
+  {
+    id: "4D",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "4E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "4F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Electric",
+  },
+  {
+    label: "Processing Capacity",
+    value: "90 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "10 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "14–16",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel (SS)",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹16,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Plants",
+    usage:
+      "Used for separating cream from milk during regular dairy processing operations.",
+  },
+  {
+    name: "Commercial Dairy Units",
+    usage:
+      "Suitable for cream separation in commercial milk processing activities.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Used for separating cream from milk before further milk processing.",
+  },
+  {
+    name: "Small and Medium Dairy Farms",
+    usage:
+      "Can be used for on-site cream separation as part of dairy farm operations.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Can support cream separation where milk processing facilities are available.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras 8 AE 90 LPH cream separator, Paras electric cream separator machine, 90 LPH electric milk separator price, buy Paras 90 LPH cream separator, purchase electric milk cream separator, electric dairy cream separator, commercial milk separator machine price, stainless steel electric milk separator, Paras cream separator price, Paras milk separator dealer, milk separator supplier, Paras cream separator distributor, buy cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, dairy machinery supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
@@ -2427,58 +2562,104 @@ export const creamSeparatorMachine: Products[] = [
     ],
     price: "29,500",
     moreDetails: undefined,
-    features: [
-      {
-        id: "5A",
-        key: "Type",
-        value: "DUAL Electric AND Hand Operated ",
-      },
-      {
-        id: "5B",
-        key: "Capacity",
-        value: "165LPH",
-      },
-      {
-        id: "5C",
-        key: "Tank Capacity",
-        value: "22 Ltr",
-      },
-      {
-        id: "5D",
-        key: "Number of Discs",
-        value: "20-22",
-      },
-      {
-        id: "5E",
-        key: "Machine Body Material",
-        value: "SS",
-      },
-      {
-        id: "5F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "5G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "5H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "5I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "1F",
-        key: "Price",
-        value: "₹ 29,500",
-      },
-    ],
+features: [
+  {
+    id: "5A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "5B",
+    key: "Product Type",
+    value: "Dual Electric and Hand Operated Cream Separator Machine",
+  },
+  {
+    id: "5C",
+    key: "Operation Mode",
+    value: "Dual Operation – Electric and Manual",
+  },
+  {
+    id: "5D",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "5E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "5F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Dual Electric and Hand Operated",
+  },
+  {
+    label: "Processing Capacity",
+    value: "165 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "22 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "20–22",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel (SS)",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹29,500",
+  },
+],
+applications: [
+  {
+    name: "Commercial Dairy Plants",
+    usage:
+      "Used for separating cream from milk during regular commercial dairy processing operations.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Suitable for cream separation before further milk processing and handling.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Can be used for separating cream from freshly collected milk at dairy farms.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Can support cream separation activities at collection centres equipped for milk processing.",
+  },
+  {
+    name: "Cooperative Dairy Units",
+    usage:
+      "Suitable for cream separation as part of cooperative dairy processing operations.",
+  },
+  {
+    name: "Small and Medium Dairy Businesses",
+    usage:
+      "Can be used for routine cream separation in small and medium-scale dairy businesses.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       "Paras 9 DUAL 165 LPH cream separator, Paras dual operated milk separator, electric and hand operated cream separator, 165 LPH milk separator price, buy Paras dual cream separator, purchase dual operation milk separator, dual operation dairy separator machine, commercial milk cream separator, stainless steel milk separator, Paras cream separator dealer, Paras milk separator supplier, Paras dual cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
@@ -2500,57 +2681,103 @@ export const creamSeparatorMachine: Products[] = [
     price: "28,500",
     moreDetails: undefined,
     features: [
-      {
-        id: "6A",
-        key: "Type",
-        value: "Electric",
-      },
-      {
-        id: "6B",
-        key: "Capacity",
-        value: "165LPH",
-      },
-      {
-        id: "6C",
-        key: "Tank Capacity",
-        value: "25 Ltr",
-      },
-      {
-        id: "6D",
-        key: "Number of Discs",
-        value: "20-22",
-      },
-      {
-        id: "6E",
-        key: "Machine Body Material",
-        value: "SS",
-      },
-      {
-        id: "6F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "6G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "6H",
-        key: "Automation Grade",
-        value: "Automatic",
-      },
-      {
-        id: "6I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "6F",
-        key: "Price",
-        value: "₹ 28,500",
-      },
-    ],
+  {
+    id: "6A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "6B",
+    key: "Product Type",
+    value: "Electric Cream Separator Machine",
+  },
+  {
+    id: "6C",
+    key: "Operation Mode",
+    value: "Electric Operation",
+  },
+  {
+    id: "6D",
+    key: "Automation Grade",
+    value: "Automatic",
+  },
+  {
+    id: "6E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "6F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Electric",
+  },
+  {
+    label: "Processing Capacity",
+    value: "165 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "25 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "20–22",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel (SS)",
+  },
+  {
+    label: "Automation Grade",
+    value: "Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹28,500",
+  },
+],
+applications: [
+  {
+    name: "Commercial Dairy Plants",
+    usage:
+      "Used for separating cream from milk during regular dairy processing operations.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Suitable for cream separation before further milk processing and handling.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Can be used for separating cream from freshly collected milk at dairy farms.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Can support cream separation activities at centres equipped with milk processing facilities.",
+  },
+  {
+    name: "Cooperative Dairy Units",
+    usage:
+      "Used for cream separation as part of cooperative dairy processing operations.",
+  },
+  {
+    name: "Commercial Milk Processing Units",
+    usage:
+      "Suitable for routine cream separation in commercial milk processing businesses.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras 9 AE 165 LPH cream separator, Paras electric milk cream separator 165 LPH, 165 LPH electric cream separator price, buy Paras 165 LPH milk separator, purchase electric cream separator, commercial electric milk separator machine, automatic dairy cream separator, stainless steel milk processing machine, Paras cream separator price, Paras milk separator supplier, Paras milk separator dealer, Paras electric cream separator distributor, buy cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, dairy machinery supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
@@ -2572,57 +2799,103 @@ export const creamSeparatorMachine: Products[] = [
     price: "31,500",
     moreDetails: undefined,
     features: [
-      {
-        id: "7A",
-        key: "Type",
-        value: "ELECTRIC",
-      },
-      {
-        id: "7B",
-        key: "Capacity",
-        value: "165LPH",
-      },
-      {
-        id: "7C",
-        key: "Tank Capacity",
-        value: " 25 Ltr",
-      },
-      {
-        id: "7D",
-        key: "Number of Discs",
-        value: " 22-24",
-      },
-      {
-        id: "7E",
-        key: "Machine Body Material",
-        value: "Stainless Steel",
-      },
-      {
-        id: "7F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "7G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "7H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "7I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "7J",
-        key: "price",
-        value: "₹ 31,500",
-      },
-    ],
+  {
+    id: "7A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "7B",
+    key: "Product Type",
+    value: "Electric Cream Separator Machine",
+  },
+  {
+    id: "7C",
+    key: "Operation Mode",
+    value: "Electric Operation",
+  },
+  {
+    id: "7D",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "7E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "7F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Electric",
+  },
+  {
+    label: "Processing Capacity",
+    value: "165 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "25 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "22–24",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹31,500",
+  },
+],
+applications: [
+  {
+    name: "Commercial Dairy Plants",
+    usage:
+      "Used for separating cream from milk during regular dairy processing operations.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Suitable for cream separation before further milk processing and handling.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Can be used for separating cream from collected milk at dairy farms.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Can support cream separation at collection centres equipped with milk processing facilities.",
+  },
+  {
+    name: "Cooperative Dairy Units",
+    usage:
+      "Can be used for cream separation as part of cooperative dairy processing operations.",
+  },
+  {
+    name: "Commercial Milk Processing Units",
+    usage:
+      "Suitable for routine cream separation in commercial milk processing businesses.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras AED 165 LPH milk cream separator, Paras AED electric cream separator, 165 LPH stainless steel milk separator, Paras AED cream separator price, buy Paras AED 165 LPH machine, purchase Paras electric cream separator, electric dairy cream separator machine, semi automatic milk separator, commercial dairy processing equipment, Paras milk separator dealer, Paras cream separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, dairy equipment Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
@@ -2643,57 +2916,103 @@ export const creamSeparatorMachine: Products[] = [
     price: "45,000",
     moreDetails: undefined,
     features: [
-      {
-        id: "7A",
-        key: "Type",
-        value: "ELECTRIC",
-      },
-      {
-        id: "7B",
-        key: "Capacity",
-        value: "300LPH",
-      },
-      {
-        id: "7C",
-        key: "Tank Capacity",
-        value: " 40 Ltr",
-      },
-      {
-        id: "7D",
-        key: "Number of Discs",
-        value: " 30",
-      },
-      {
-        id: "7E",
-        key: "Machine Body Material",
-        value: "Stainless Steel",
-      },
-      {
-        id: "7F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "7G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "7H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "7I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "7J",
-        key: "price",
-        value: "₹ 45,000",
-      },
-    ],
+  {
+    id: "7A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "7B",
+    key: "Product Type",
+    value: "Electric Cream Separator Machine",
+  },
+  {
+    id: "7C",
+    key: "Operation Mode",
+    value: "Electric Operation",
+  },
+  {
+    id: "7D",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "7E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "7F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Electric",
+  },
+  {
+    label: "Processing Capacity",
+    value: "300 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "40 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "30",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹45,000",
+  },
+],
+applications: [
+  {
+    name: "Commercial Dairy Plants",
+    usage:
+      "Used for separating cream from milk during commercial dairy processing operations.",
+  },
+  {
+    name: "Milk Processing Centres",
+    usage:
+      "Suitable for cream separation before further milk processing and handling.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Can be used for separating cream from collected milk at dairy farms.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Can support cream separation at collection centres equipped with milk processing facilities.",
+  },
+  {
+    name: "Cooperative Dairy Units",
+    usage:
+      "Can be used for cream separation as part of cooperative dairy processing operations.",
+  },
+  {
+    name: "Commercial Milk Processing Units",
+    usage:
+      "Suitable for routine cream separation in commercial milk processing businesses.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras 11 AE 300 LPH cream separator, Paras 300 LPH electric milk separator, 300 LPH cream separator machine price, buy Paras 300 LPH milk cream separator, purchase industrial milk separator, industrial electric milk separator, commercial dairy cream separator machine, high capacity milk separator, stainless steel dairy separator, Paras 300 LPH machine dealer, Paras cream separator supplier, Paras milk separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, industrial dairy machinery Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
@@ -2714,63 +3033,285 @@ export const creamSeparatorMachine: Products[] = [
     price: "65,000",
     moreDetails: undefined,
     features: [
-      {
-        id: "7A",
-        key: "Type",
-        value: "ELECTRIC",
-      },
-      {
-        id: "7B",
-        key: "Capacity",
-        value: "600 LPH",
-      },
-      {
-        id: "7C",
-        key: "Tank Capacity",
-        value: " 45 Ltr",
-      },
-      {
-        id: "7D",
-        key: "Number of Discs",
-        value: " 38-40",
-      },
-      {
-        id: "7E",
-        key: "Machine Body Material",
-        value: "Stainless Steel",
-      },
-      {
-        id: "7F",
-        key: "Brand",
-        value: "Paras",
-      },
-      {
-        id: "7G",
-        key: "Usage/Application",
-        value: "Dairy Plant",
-      },
-      {
-        id: "7H",
-        key: "Automation Grade",
-        value: "Semi Automatic",
-      },
-      {
-        id: "7I",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "7J",
-        key: "price",
-        value: "₹ 65,000",
-      },
-    ],
+  {
+    id: "7A",
+    key: "Brand",
+    value: "Paras",
+  },
+  {
+    id: "7B",
+    key: "Product Type",
+    value: "Electric Cream Separator Machine",
+  },
+  {
+    id: "7C",
+    key: "Operation Mode",
+    value: "Electric Operation",
+  },
+  {
+    id: "7D",
+    key: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    id: "7E",
+    key: "Equipment Usage",
+    value: "Cream Separation in Dairy Plants",
+  },
+  {
+    id: "7F",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Operation Type",
+    value: "Electric",
+  },
+  {
+    label: "Processing Capacity",
+    value: "600 LPH",
+  },
+  {
+    label: "Tank Capacity",
+    value: "45 Ltr",
+  },
+  {
+    label: "Number of Discs",
+    value: "38–40",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    label: "Automation Grade",
+    value: "Semi Automatic",
+  },
+  {
+    label: "Usage/Application",
+    value: "Dairy Plant",
+  },
+  {
+    label: "Price",
+    value: "₹65,000",
+  },
+],
+
+applications: [
+  {
+    name: "Commercial Dairy Plants",
+    usage:
+      "Used for separating cream from milk during commercial dairy processing operations.",
+  },
+  {
+    name: "Large Milk Processing Centres",
+    usage:
+      "Suitable for cream separation in milk processing facilities handling higher milk volumes.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Can be used for separating cream from collected milk as part of dairy farm operations.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Can support cream separation at collection centres equipped with suitable processing facilities.",
+  },
+  {
+    name: "Cooperative Dairy Units",
+    usage:
+      "Can be used for cream separation in cooperative milk processing operations.",
+  },
+  {
+    name: "Industrial Milk Processing Units",
+    usage:
+      "Suitable for cream separation as part of larger milk processing workflows.",
+  },
+],
     desc: "Experience efficient milk processing with  JAI SHREE EQUIPMENT DAIRY, your premier destination for high-quality Milk Cream Separators in Sri ganganagar. As esteemed Milk Cream Separator DISTRIBUTOR in Sri ganganagar, we specialize in crafting state-of-the-art machines designed to separate milk into cream and skim milk components. Our range of milk cream separators in Sri ganganagar is meticulously designed to meet the highest standards of functionality, durability, and performance. Whether you're managing a dairy farm, milk processing facility, or any business in Sri ganganagar, our milk cream separators cater to the diverse needs of businesses, delivering reliable and high-performance solutions for your milk processing requirements.",
     keywords:
       " Paras AE 600 LPH milk cream separator, Paras 600 LPH electric cream separator, 600 LPH milk separator machine price, Paras AE 600 LPH machine price, buy Paras 600 LPH cream separator, purchase industrial milk cream separator, industrial milk cream separator machine, high capacity electric milk separator, commercial dairy processing machine, stainless steel industrial cream separator, Paras milk separator dealer, Paras cream separator supplier, Paras 600 LPH cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, industrial dairy equipment Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
     },
-];
 
+{
+  id: 10,
+  name: "Paras Gold Hand Operated Milk Cream Separator GR 7",
+  url: "paras-gold-hand-operated-milk-cream-separator",
+  updatedAt: "2026-12-05",
+  category: "dairy-equipment",
+
+  smallDesc:
+    "The Paras Gold GR 7 Hand-Operated Milk Cream Separator is a manual milk separation machine with a processing capacity of 60 LPH. Designed for operation without electricity, it separates milk into cream and skimmed milk. Suitable for dairy farms, milk collection centres, sweet shops, bakeries, and small-scale dairy operations.",
+
+  images: [
+    {
+      src: cld(
+        "https://res.cloudinary.com/dddhtbuzs/image/upload/v1796465579/Paras_Gold_GR_7_Hand_Operated_Milk_Cream_Separator.webp"
+      ),
+      alt: "Paras Gold GR 7 Hand Operated Milk Cream Separator",
+    },
+  ],
+
+  price: "7,800",
+  moreDetails: undefined,
+
+  features: [
+    {
+      id: "10A",
+      key: "Brand",
+      value: "Paras Gold",
+    },
+    {
+      id: "10B",
+      key: "Product Type",
+      value: "Hand Operated Milk Cream Separator",
+    },
+    {
+      id: "10C",
+      key: "Model",
+      value: "GR 7 UT HO",
+    },
+    {
+      id: "10D",
+      key: "Operation Mode",
+      value: "Manual Hand-Crank Operation",
+    },
+    {
+      id: "10E",
+      key: "Power Requirement",
+      value: "No Electricity Required",
+    },
+    {
+      id: "10F",
+      key: "Separation Technology",
+      value: "Centrifugal Milk Cream Separation",
+    },
+    {
+      id: "10G",
+      key: "Cream Adjustment",
+      value: "Adjustable Cream Thickness",
+    },
+    {
+      id: "10H",
+      key: "Cleaning",
+      value: "Detachable Milk-Contact Components",
+    },
+    {
+      id: "10I",
+      key: "Equipment Usage",
+      value: "Milk Cream and Skimmed Milk Separation",
+    },
+    {
+      id: "10J",
+      key: "Country of Origin",
+      value: "Made in India",
+    },
+  ],
+
+  specsTable: [
+    {
+      label: "Model",
+      value: "GR 7 UT HO",
+    },
+    {
+      label: "Operation Type",
+      value: "Manual Hand-Crank Drive",
+    },
+    {
+      label: "Processing Capacity",
+      value: "60 LPH",
+    },
+    {
+      label: "Receiving Tank Capacity",
+      value: "8 Liters",
+    },
+    {
+      label: "Number of Discs",
+      value: "10–12 Conical Discs",
+    },
+    {
+      label: "Base and Gear Housing Material",
+      value: "Cast Iron with Gold Finish",
+    },
+    {
+      label: "Separating Bowl and Spouts",
+      value: "Food-Grade Stainless Steel (SS) or Mild Steel (MS)",
+    },
+    {
+      label: "Top Milk Tank Material",
+      value: "Stainless Steel or Spun Aluminum",
+    },
+    {
+      label: "Net Weight",
+      value: "Approximately 10–13 kg",
+    },
+    {
+      label: "Bearing System",
+      value: "Single Ball-Bearing Drive Mechanism",
+    },
+    {
+      label: "Power Requirement",
+      value: "No Electricity Required",
+    },
+    {
+      label: "Price",
+      value: "₹7,800",
+    },
+  ],
+
+  applications: [
+    {
+      name: "Dairy Farms",
+      usage:
+        "Separating cream from freshly collected cow, buffalo, or goat milk directly at dairy farms.",
+    },
+    {
+      name: "Milk Collection Centres",
+      usage:
+        "Processing collected milk to separate cream and skimmed milk using manual operation.",
+    },
+    {
+      name: "Sweet Shops and Halwai Businesses",
+      usage:
+        "Separating fresh cream for preparing malai, makkhan, and traditional dairy-based sweets.",
+    },
+    {
+      name: "Bakeries",
+      usage:
+        "Producing fresh cream for use in cakes, pastries, and other bakery preparations.",
+    },
+    {
+      name: "Ghee Production Units",
+      usage:
+        "Separating cream from milk as an initial step in traditional butter and ghee preparation.",
+    },
+    {
+      name: "Household Dairy Operations",
+      usage:
+        "Separating cream from milk to retain it for butter preparation while obtaining skimmed milk for household use.",
+    },
+    {
+      name: "Small-Scale Dairies",
+      usage:
+        "Preparing low-fat skimmed milk for daily consumption, curd, and paneer while retaining cream for butter making.",
+    },
+    {
+      name: "Local Milk Processing Units",
+      usage:
+        "Carrying out manual cream separation for small-scale dairy product preparation.",
+    },
+  ],
+
+  desc:
+    "JAI SHREE EQUIPMENT DAIRY offers the Paras Gold GR 7 UT HO Hand-Operated Milk Cream Separator for dairy farms, milk collection centres, sweet shops, bakeries, and small-scale milk processing businesses. With a manual hand-crank mechanism, this machine operates without electricity and separates milk into cream and skimmed milk through centrifugal separation. Its adjustable cream setting helps regulate cream thickness according to processing requirements. The machine is suitable for preparing fresh malai and cream for butter and traditional ghee production. It also helps households and small dairy operators obtain skimmed milk for daily consumption, curd, and paneer while retaining cream for further use. Contact JAI SHREE EQUIPMENT DAIRY for product availability, pricing, and delivery information in Sri Ganganagar and nearby Rajasthan locations.",
+
+  keywords:
+    "Paras Gold GR 7 UT HO cream separator, Paras Gold hand operated milk cream separator, GR 7 60 LPH cream separator, Paras manual cream separator, hand operated milk separator price, 60 LPH milk cream separator, manual milk cream separator without electricity, gold finish cream separator, stainless steel milk separator, adjustable cream separator machine, dairy farm cream separator, milk collection centre equipment, cream separator for sweet shops, malai making machine, cream separator for bakery, milk separator for ghee production, household milk cream separator, skimmed milk preparation machine, Paras cream separator dealer, Paras milk separator supplier, milk cream separator Sri Ganganagar, dairy equipment supplier Rajasthan, Jai Shree Equipment Dairy",
+},
+];
 export const MilkTestingEquipment: Products[] = [
   {
     id: 1,
