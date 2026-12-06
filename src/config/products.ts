@@ -4729,105 +4729,165 @@ export const MilkAnalyzerMachines: Products[] = [
   moreDetails: cld(
     "https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
 
-  features: [
-    {
-      id: "1A",
-      key: "Technology",
-      value: "Ultrasonic Milk Analyzer",
-    },
-    {
-      id: "1B",
-      key: "Brand",
-      value: "Ekomilk",
-    },
-    {
-      id: "1C",
-      key: "Measuring Cycle",
-      value: "Less than 40 Seconds",
-    },
-    {
-      id: "1D",
-      key: "Capacity",
-      value: "65–70 Measurements per Hour",
-    },
-    {
-      id: "1E",
-      key: "Milk Parameters",
-      value:
-        "Fat, SNF, Density, Added Water, Protein, Freezing Point, pH, Temperature, Conductivity, Lactose, Titratable Acidity & Milk Cream",
-    },
-    {
-      id: "1F",
-      key: "Power Supply",
-      value: "220V/110V AC or 12V DC",
-    },
-    {
-      id: "1G",
-      key: "Interfaces",
-      value: "USB & RS-232",
-    },
-    {
-      id: "1H",
-      key: "Printer Support",
-      value: "Serial Thermal Printer",
-    },
-    {
-      id: "1I",
-      key: "Memory",
-      value: "Stores up to 120 Measurements",
-    },
-    {
-      id: "1J",
-      key: "Milk Data Program",
-      value: "Supports Milk Data Collection & PC Transfer",
-    },
-    {
-      id: "1K",
-      key: "Accuracy Adjustment",
-      value: "User Adjustable Calibration",
-    },
-    {
-      id: "1L",
-      key: "Chemical Requirement",
-      value: "No Acid or Other Chemicals Required",
-    },
-    {
-      id: "1M",
-      key: "Milk Quantity",
-      value: "Very Small Sample Required",
-    },
-    {
-      id: "1N",
-      key: "Power Consumption",
-      value: "Low Power Consumption",
-    },
-    {
-      id: "1O",
-      key: "Operation",
-      value: "Simple, Reliable & Fully Automated",
-    },
-    {
-      id: "1P",
-      key: "Application",
-      value: "Dairy Farms, Milk Collection Centres, Dairy Laboratories & Dairy Processing Plants",
-    },
-    {
-      id: "1Q",
-      key: "Country of Origin",
-      value: "Made in Bulgaria",
-    },
-    {
-      id: "1R",
-      key: "Warranty",
-      value: "1 Year",
-    },
-    {
-      id: "1S",
-      key: "Price",
-      value: "₹35,500",
-    },
-  ],
-
+features: [
+  {
+    id: "1A",
+    key: "Technology",
+    value: "Ultrasonic Milk Analyzer",
+  },
+  {
+    id: "1B",
+    key: "Brand",
+    value: "Ekomilk",
+  },
+  {
+    id: "1C",
+    key: "Product Type",
+    value: "Automatic Milk Analyzer",
+  },
+  {
+    id: "1D",
+    key: "Operation",
+    value: "Simple, Reliable & Fully Automated",
+  },
+  {
+    id: "1E",
+    key: "Milk Parameters",
+    value:
+      "Fat, SNF, Density, Added Water, Protein, Freezing Point, pH, Temperature, Conductivity, Lactose, Titratable Acidity & Milk Cream",
+  },
+  {
+    id: "1F",
+    key: "Interfaces",
+    value: "USB & RS-232",
+  },
+  {
+    id: "1G",
+    key: "Printer Support",
+    value: "Serial Thermal Printer",
+  },
+  {
+    id: "1H",
+    key: "Milk Data Program",
+    value: "Supports Milk Data Collection & PC Transfer",
+  },
+  {
+    id: "1I",
+    key: "Accuracy Adjustment",
+    value: "User Adjustable Calibration",
+  },
+  {
+    id: "1J",
+    key: "Chemical Requirement",
+    value: "No Acid or Other Chemicals Required",
+  },
+  {
+    id: "1K",
+    key: "Milk Sample Requirement",
+    value: "Very Small Milk Sample Required",
+  },
+  {
+    id: "1L",
+    key: "Power Consumption",
+    value: "Low Power Consumption",
+  },
+  {
+    id: "1M",
+    key: "Country of Origin",
+    value: "Made in Bulgaria",
+  },
+],
+specsTable: [
+  {
+    label: "Technology",
+    value: "Ultrasonic",
+  },
+  {
+    label: "Measuring Cycle",
+    value: "Less than 40 Seconds",
+  },
+  {
+    label: "Testing Capacity",
+    value: "65–70 Measurements Per Hour",
+  },
+  {
+    label: "Milk Parameters",
+    value:
+      "Fat, SNF, Density, Added Water, Protein, Freezing Point, pH, Temperature, Conductivity, Lactose, Titratable Acidity & Milk Cream",
+  },
+  {
+    label: "Power Supply",
+    value: "220V/110V AC or 12V DC",
+  },
+  {
+    label: "Interfaces",
+    value: "USB & RS-232",
+  },
+  {
+    label: "Printer Support",
+    value: "Serial Thermal Printer",
+  },
+  {
+    label: "Memory Capacity",
+    value: "Up to 120 Measurements",
+  },
+  {
+    label: "Calibration",
+    value: "User Adjustable",
+  },
+  {
+    label: "Chemical Requirement",
+    value: "No Acid or Other Chemicals Required",
+  },
+  {
+    label: "Milk Sample Requirement",
+    value: "Very Small Sample Required",
+  },
+  {
+    label: "Warranty",
+    value: "1 Year",
+  },
+  {
+    label: "Country of Origin",
+    value: "Bulgaria",
+  },
+  {
+    label: "Price",
+    value: "₹35,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Farms",
+    usage:
+      "Used for analyzing milk quality and measuring important milk parameters such as fat, SNF, protein and density.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for testing milk samples during collection and checking milk quality before procurement.",
+  },
+  {
+    name: "Dairy Laboratories",
+    usage:
+      "Used for routine milk sample analysis and monitoring multiple milk quality parameters.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Helps monitor milk composition and maintain quality control during dairy processing operations.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for milk quality testing and measurement at cooperative milk collection facilities.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Helps evaluate milk composition during procurement and milk quality assessment.",
+  },
+],
   desc:
     "Ekomilk ULTRA is a robust, reliable and automated ultrasonic milk analyzer developed for rapid and accurate milk quality testing. It measures Fat, Solids Not Fat (SNF), Density, Added Water, Protein, Freezing Point, pH, Temperature, Conductivity, Lactose, Titratable Acidity and Milk Cream in less than 40 seconds. The analyzer operates without acids or chemicals, making testing economical and environmentally friendly. It requires only a small milk sample, offers low power consumption, user-adjustable calibration, USB and RS-232 connectivity, serial thermal printer support and data storage for up to 120 measurements with Milk Data software compatibility. Ekomilk ULTRA is an ideal choice for dairy farms, milk collection centres, dairy laboratories, milk chilling centres and dairy processing plants requiring reliable and consistent milk quality analysis.",
 
@@ -4835,7 +4895,7 @@ export const MilkAnalyzerMachines: Products[] = [
     "Ekomilk ULTRA, Ekomilk ULTRA Milk Analyzer, Ultrasonic Milk Analyzer, Milk Analyzer Machine, Milk Testing Machine, Automatic Milk Analyzer, Dairy Milk Analyzer, FAT Testing Machine, SNF Testing Machine, Protein Milk Analyzer, Lactose Analyzer, Density Milk Analyzer, Conductivity Analyzer, Freezing Point Analyzer, pH Milk Analyzer, Milk Quality Analyzer, Dairy Equipment India, Milk Collection Centre Equipment, Dairy Laboratory Equipment, Buy Ekomilk ULTRA, Ekomilk ULTRA Price India, Best Milk Analyzer in India, Milk Analyzer Rajasthan, Milk Analyzer Sri Ganganagar,Ekomilk ultra",
 },
   {
-    id: 1,
+    id: 2,
     name: "Ekomilk Ultra Analyzer",
     url: "ekomilk-ultra-analyzer",
     updatedAt: "2026-07-11",
@@ -4852,73 +4912,128 @@ export const MilkAnalyzerMachines: Products[] = [
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
     features: [
-      {
-        id: "1A",
-        key: "Capacity",
-        value: "90 sample/hour",
-      },
-      {
-        id: "1B",
-        key: "Brand",
-        value: "Ekomilk Ultra mb ",
-      },
-      {
-        id: "1C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "1D",
-        key: "Display",
-        value: `16x2 (S) LCD Yellow Green`,
-      },
-      {
-        id: "1E",
-        key: "Power Supply",
-        value: "220V AC / 12V DC",
-      },
-      {
-        id: "1F",
-        key: "Country of Origin",
-        value: "Made in Bulgaria",
-      },
-      {
-        id: "1G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "1H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "1I",
-        key: "Machine Body Material",
-        value: "Plastic",
-      },
-      {
-        id: "1J",
-        key: "Dimensions",
-        value: "90 X 300 X 250 mm",
-      },
-      {
-        id: "1K",
-        key: "Weight",
-        value: "3kg",
-      },
-      {
-        id: "1L",
-        key: "Price",
-        value: "₹ 35,500",
-      },
-    ],
+  {
+    id: "2A",
+    key: "Brand",
+    value: "Ekomilk Ultra MB",
+  },
+  {
+    id: "2B",
+    key: "Product Type",
+    value: "Milk Fat Testing Machine",
+  },
+  {
+    id: "2C",
+    key: "Equipment Type",
+    value: "Fat Testing",
+  },
+  {
+    id: "2D",
+    key: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    id: "2E",
+    key: "Display Type",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    id: "2F",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "2G",
+    key: "Phase",
+    value: "Single Phase",
+  },
+  {
+    id: "2H",
+    key: "Usage/Application",
+    value: "Laboratory Milk Testing",
+  },
+  {
+    id: "2I",
+    key: "Country of Origin",
+    value: "Made in Bulgaria",
+  },
+],
+specsTable: [
+  {
+    label: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    label: "Display",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Plastic",
+  },
+  {
+    label: "Dimensions",
+    value: "90 x 300 x 250 mm",
+  },
+  {
+    label: "Weight",
+    value: "3 kg",
+  },
+  {
+    label: "Price",
+    value: "₹35,500",
+  },
+  {
+    label: "Country of Origin",
+    value: "Bulgaria",
+  },
+],
+applications: [
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for testing milk samples and analyzing milk quality in dairy laboratories.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking milk fat content during milk collection and quality assessment.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Helps monitor milk fat levels during milk processing and quality control operations.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for routine milk sample testing and quality evaluation at cooperative collection facilities.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Helps dairy operators check the fat content of milk produced on the farm.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to assess milk fat content as part of milk procurement and quality checking.",
+  },
+],
     desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
     keywords:
   "Ekomilk ULTRA Milk Analyzer, Ekomilk ULTRA Ultrasonic Milk Analyzer, Ekomilk Milk Analyzer, Ultrasonic Milk Analyzer, Milk Analyzer Machine, Automatic Milk Analyzer, Milk Testing Machine, Milk Fat Testing Machine, FAT Analyzer, SNF Analyzer, Protein Milk Analyzer, Lactose Analyzer, Density Milk Analyzer, Conductivity Milk Analyzer, Milk Quality Analyzer, Dairy Milk Analyzer, Milk Collection Centre Equipment, Dairy Laboratory Equipment, Dairy Equipment India, Buy Ekomilk ULTRA Milk Analyzer, Ekomilk ULTRA Price in India, Best Milk Analyzer in India, Milk Analyzer Dealer India, Milk Analyzer Supplier India, Milk Analyzer Rajasthan, Milk Analyzer Punjab, Milk Analyzer Haryana, Milk Analyzer Sri Ganganagar, Milk Analyzer Bikaner, Milk Analyzer Hanumangarh, Milk Analyzer Anupgarh,",
   },
   {
-    id: 2,
+    id: 3,
     name: "Advance Milk Analyzer ",
     url: "advance-milk-analyzer",
      updatedAt: "2026-07-11",
@@ -4944,67 +5059,122 @@ export const MilkAnalyzerMachines: Products[] = [
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
     features: [
-      {
-        id: "2A",
-        key: "Capacity",
-        value: "90 sample/hour",
-      },
-      {
-        id: "2B",
-        key: "Brand",
-        value: "Advance ",
-      },
-      {
-        id: "2C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "2D",
-        key: "Display",
-        value: `16x2 (S) LCD Yellow Green`,
-      },
-      {
-        id: "2E",
-        key: "Power Supply",
-        value: "220V AC / 12V DC",
-      },
-      {
-        id: "2F",
-        key: "Country of Origin",
-        value: `Made in India`,
-      },
-      {
-        id: "2G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "2H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "2I",
-        key: "Machine Body Material",
-        value: "Plastic",
-      },
-      {
-        id: "2J",
-        key: "Dimensions",
-        value: "90 X 300 X 250 mm",
-      },
-      {
-        id: "2K",
-        key: "Weight",
-        value: "3kg",
-      },
-      {
-        id: "2L",
-        key: "Price",
-        value: "₹ 27,500",
-      },
-    ],
+  {
+    id: "2A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "2B",
+    key: "Product Type",
+    value: "Milk Fat Testing Machine",
+  },
+  {
+    id: "2C",
+    key: "Equipment Type",
+    value: "Fat Testing",
+  },
+  {
+    id: "2D",
+    key: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    id: "2E",
+    key: "Display",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    id: "2F",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "2G",
+    key: "Phase",
+    value: "Single Phase",
+  },
+  {
+    id: "2H",
+    key: "Usage",
+    value: "Laboratory Milk Testing",
+  },
+  {
+    id: "2I",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    label: "Display Type",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Plastic",
+  },
+  {
+    label: "Dimensions",
+    value: "90 x 300 x 250 mm",
+  },
+  {
+    label: "Weight",
+    value: "3 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Price",
+    value: "₹27,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for testing milk fat content and carrying out routine milk quality analysis.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking milk fat content during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk quality testing and routine quality control during dairy processing.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for milk fat testing at cooperative milk collection and testing facilities.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Helps dairy operators check the fat content of milk produced on their farms.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to assess milk fat content during milk procurement and quality evaluation.",
+  },
+],
     desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
     keywords:
       "Advance Milk Analyzer , milk fat machine, milk testing machine, milk quality testing, milk analysis, milk testing instrument, milk analyzer, milk testing device, milk analyzer machine Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy machinery Anupgarh, milk quality testing Sri Ganganagar, milk analysis Bikaner, milk testing instrument Hanumangarh, milk analyzer Anupgarh, milk testing device Sri Ganganagar, milk testing device Bikaner, milk testing device Hanumangarh, milk testing device Anupgarh, advanced milk analyzer machine Sri Ganganagar, latest milk testing machine Bikaner, high quality dairy equipment Hanumangarh, efficient dairy machinery Anupgarh, accurate milk quality testing Sri Ganganagar, reliable milk analysis Bikaner, precise milk testing instrument Hanumangarh, modern milk analyzer Anupgarh, cutting edge milk testing device Sri Ganganagar, state of the art milk testing device Bikaner, top notch milk testing device Hanumangarh, best in class milk testing device Anupgarh,  milk analyzer machine, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk testing instrument, milk analyzer, milk testing device, milk analyzer machine Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy machinery Anupgarh, milk quality testing Sri Ganganagar, milk analysis Bikaner, milk testing instrument Hanumangarh, milk analyzer Anupgarh, milk testing device Sri Ganganagar, milk testing device Bikaner, milk testing device Hanumangarh, milk testing device Anupgarh, advanced milk analyzer machine Sri Ganganagar, latest milk testing machine Bikaner, high quality dairy equipment Hanumangarh, efficient dairy machinery Anupgarh, accurate milk quality testing Sri Ganganagar, reliable milk analysis Bikaner, precise milk testing instrument Hanumangarh, modern milk analyzer Anupgarh, cutting edge milk testing device Sri Ganganagar, state of the art milk testing device Bikaner, top-notch milk testing device Hanumangarh, best-in-class milk testing device Anupgarh",
@@ -5026,67 +5196,122 @@ export const MilkAnalyzerMachines: Products[] = [
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
     features: [
-      {
-        id: "3A",
-        key: "Capacity",
-        value: "100 sample/hour",
-      },
-      {
-        id: "3B",
-        key: "Brand",
-        value: "Ekomilk  Pro ",
-      },
-      {
-        id: "3C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "3D",
-        key: "Display",
-        value: `16x2 (S) LCD Yellow Green`,
-      },
-      {
-        id: "3E",
-        key: "Power Supply",
-        value: "220V AC / 12V DC",
-      },
-      {
-        id: "3F",
-        key: "Country of Origin",
-        value: "Made in Bulgaria",
-      },
-      {
-        id: "3G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "3H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "3I",
-        key: "Machine Body Material",
-        value: "Plastic",
-      },
-      {
-        id: "3J",
-        key: "Dimensions",
-        value: "90 X 300 X 250 mm",
-      },
-      {
-        id: "3K",
-        key: "Weight",
-        value: "3kg",
-      },
-      {
-        id: "3L",
-        key: "Price",
-        value: "₹ 41,500",
-      },
-    ],
+  {
+    id: "3A",
+    key: "Brand",
+    value: "Ekomilk Pro",
+  },
+  {
+    id: "3B",
+    key: "Product Type",
+    value: "Milk Fat Testing Machine",
+  },
+  {
+    id: "3C",
+    key: "Equipment Type",
+    value: "Fat Testing",
+  },
+  {
+    id: "3D",
+    key: "Testing Capacity",
+    value: "100 Samples Per Hour",
+  },
+  {
+    id: "3E",
+    key: "Display",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    id: "3F",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "3G",
+    key: "Phase",
+    value: "Single Phase",
+  },
+  {
+    id: "3H",
+    key: "Usage",
+    value: "Laboratory Milk Testing",
+  },
+  {
+    id: "3I",
+    key: "Country of Origin",
+    value: "Made in Bulgaria",
+  },
+],
+specsTable: [
+  {
+    label: "Testing Capacity",
+    value: "100 Samples Per Hour",
+  },
+  {
+    label: "Display Type",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Plastic",
+  },
+  {
+    label: "Dimensions",
+    value: "90 x 300 x 250 mm",
+  },
+  {
+    label: "Weight",
+    value: "3 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "Bulgaria",
+  },
+  {
+    label: "Price",
+    value: "₹41,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for testing milk fat content and carrying out routine milk quality analysis.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking milk fat content during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk quality testing and routine quality control during dairy processing.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for milk fat testing at cooperative milk collection and testing facilities.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Helps dairy operators check the fat content of milk produced on their farms.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to assess milk fat content during milk procurement and quality evaluation.",
+  },
+],
     desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
     keywords:
       "Ekomilk Pro, milk fat machine, Ekomilk Milk Analyzer, Milk Analyzer Machine, Milk Testing, Milk Quality Control, Ekomilk Ultra pro in Sri Ganganagar, Ekomilk Ultra pro in Bikaner, Ekomilk Ultra pro in Hanumangarh, Ekomilk Ultra pro in Anupgarh, Ekomilk Ultra pro Near Me, Jai Shree Equipment Dairy  Best Milk Analyzer Machine in Sri Ganganagar, Buy Ekomilk Ultra pro in Bikaner, Ekomilk Ultra pro Price in Hanumangarh, Ekomilk Ultra pro Features and Benefits, How to Use Ekomilk Ultra pro, Ekomilk Ultra pro Maintenance Tips",
@@ -5109,67 +5334,127 @@ export const MilkAnalyzerMachines: Products[] = [
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
     features: [
-      {
-        id: "4A",
-        key: "Capacity",
-        value: "90 sample/hour",
-      },
-      {
-        id: "4B",
-        key: "Brand",
-        value: "Advance",
-      },
-      {
-        id: "4C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "4D",
-        key: "Display",
-        value: `16x2 (S) LCD Yellow Green`,
-      },
-      {
-        id: "4E",
-        key: "Power Supply",
-        value: "220V AC / 12V DC",
-      },
-      {
-        id: "4F",
-        key: "Country of Origin",
-        value: `Made in India`,
-      },
-      {
-        id: "4G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "4H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "4I",
-        key: "Machine Body Material",
-        value: "Stainless Steel",
-      },
-      {
-        id: "4J",
-        key: "Dimensions",
-        value: "270 x 190 x 270mm",
-      },
-      {
-        id: "4K",
-        key: "Weight",
-        value: "5kg",
-      },
-      {
-        id: "4L",
-        key: "Price",
-        value: "₹ 34,500",
-      },
-    ],
+  {
+    id: "4A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "4B",
+    key: "Product Type",
+    value: "Milk Fat Testing Machine",
+  },
+  {
+    id: "4C",
+    key: "Equipment Type",
+    value: "Fat Testing",
+  },
+  {
+    id: "4D",
+    key: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    id: "4E",
+    key: "Display",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    id: "4F",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "4G",
+    key: "Phase",
+    value: "Single Phase",
+  },
+  {
+    id: "4H",
+    key: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    id: "4I",
+    key: "Usage",
+    value: "Laboratory Milk Testing",
+  },
+  {
+    id: "4J",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    label: "Display Type",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    label: "Dimensions",
+    value: "270 x 190 x 270 mm",
+  },
+  {
+    label: "Weight",
+    value: "5 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Price",
+    value: "₹34,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for testing milk fat content and performing routine milk quality analysis.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking milk fat content during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk quality testing and routine quality control during dairy processing.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for milk fat testing at cooperative milk collection and testing facilities.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Helps dairy operators check the fat content of milk produced on their farms.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to assess milk fat content during milk procurement and quality evaluation.",
+  },
+],
     desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
     keywords:
       "Advance Milk Analyzer plus, milk fat machine, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk testing instrument, milk quality analyzer, milk analyzer Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy technology Anupgarh, milk quality control Sri Ganganagar, milk analysis Bikaner, milk testing Hanumangarh, milk analyzer machine Anupgarh, milk testing instrument Sri Ganganagar, milk quality analyzer Bikaner, Advance Milk Analyzer Plus Anupgarh, Advance Milk Analyzer Plus Bikaner, Advance Milk Analyzer Plus Sri Ganganagar, Advance Milk Analyzer Plus Hanumangarh, milk fat testing, milk protein testing, milk SNF testing, milk density testing, milk quality assurance, milk collection centers",
@@ -5192,68 +5477,131 @@ export const MilkAnalyzerMachines: Products[] = [
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
     features: [
-      {
-        id: "5A",
-        key: "Capacity",
-        value: "90 sample/hour",
-      },
-      {
-        id: "5B",
-        key: "Brand",
-        value: "lactoscan ",
-      },
-      {
-        id: "5C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "5D",
-        key: "Display",
-        value: "Blue LCD Display 128x64",
-      },
-      {
-        id: "5E",
-        key: "Power Supply",
-        value:
-          "AC Power Supply Voltage 220-240V,(Max + 10%,Min-15%) DC Power Supply Voltage 12V,6A (Max 16V,Min.10.5V)",
-      },
-      {
-        id: "5F",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "5G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "5H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "5I",
-        key: "Machine Body Material",
-        value: "Stainless Steel ",
-      },
-      {
-        id: "5J",
-        key: "Dimensions",
-        value: "100x223x216 mm",
-      },
-      {
-        id: "5K",
-        key: "Weight",
-        value: "3.5kg",
-      },
-      {
-        id: "5L",
-        key: "Price",
-        value: "₹ 28,500",
-      },
-    ],
+  {
+    id: "5A",
+    key: "Brand",
+    value: "Lactoscan",
+  },
+  {
+    id: "5B",
+    key: "Product Type",
+    value: "Milk Fat Testing Machine",
+  },
+  {
+    id: "5C",
+    key: "Equipment Type",
+    value: "Fat Testing",
+  },
+  {
+    id: "5D",
+    key: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    id: "5E",
+    key: "Display",
+    value: "Blue LCD Display 128 x 64",
+  },
+  {
+    id: "5F",
+    key: "Power Supply",
+    value: "AC and DC Power Supply",
+  },
+  {
+    id: "5G",
+    key: "Phase",
+    value: "Single Phase",
+  },
+  {
+    id: "5H",
+    key: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    id: "5I",
+    key: "Usage",
+    value: "Laboratory Milk Testing",
+  },
+  {
+    id: "5J",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    label: "Display Type",
+    value: "Blue LCD Display 128 x 64",
+  },
+  {
+    label: "AC Power Supply",
+    value: "220–240V (Max. +10%, Min. -15%)",
+  },
+  {
+    label: "DC Power Supply",
+    value: "12V, 6A (Max. 16V, Min. 10.5V)",
+  },
+  {
+    label: "Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    label: "Dimensions",
+    value: "100 x 223 x 216 mm",
+  },
+  {
+    label: "Weight",
+    value: "3.5 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Price",
+    value: "₹28,500",
+  },
+],
+applications: [
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for testing milk fat content and performing routine milk quality analysis.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking milk fat content during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk quality testing and routine quality control during dairy processing.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for milk fat testing at cooperative milk collection and testing facilities.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Helps dairy operators check the fat content of milk produced on their farms.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to assess milk fat content during milk procurement and quality evaluation.",
+  },
+],
     desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
     keywords:
       " Lactoscan Milk Analyzer, Lactoscan, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk analyzer Sri Ganganagar, milk analyzer Bikaner, milk analyzer Hanumangarh,  milk analyzer Anupgarh, best milk analyzer in Sri Ganganagar, reliable milk testing machine in Bikaner, affordable Lactoscan in Hanumangarh, accurate milk analysis equipment in Anupgarh, buy Lactoscan milk analyzer in Sri Ganganagar, purchase milk analyzer  in Bikaner, get milk testing solutions in Hanumangarh, find the best milk analyzer dealer in Anupgarh",
@@ -5276,114 +5624,297 @@ export const MilkAnalyzerMachines: Products[] = [
     price: "31,500",
     moreDetails:
       cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png",),
-    features: [
-      {
-        id: "6A",
-        key: "Capacity",
-        value: "90 sample/hour",
-      },
-      {
-        id: "6B",
-        key: "Brand",
-        value: "lactoscan ",
-      },
-      {
-        id: "6C",
-        key: "Equipment Type",
-        value: "Fat Testing",
-      },
-      {
-        id: "6D",
-        key: "Display",
-        value: "Blue LCD Display 128x64",
-      },
-      {
-        id: "6E",
-        key: "Power Supply",
-        value:
-          "AC Power Supply Voltage 220-240V,(Max + 10%,Min-15%) DC Power Supply Voltage 12V,6A (Max 16V,Min.10.5V)",
-      },
-      {
-        id: "6F",
-        key: "Country of Origin",
-        value: "Made in India",
-      },
-      {
-        id: "6G",
-        key: "Usage/Application",
-        value: "Lab testing",
-      },
-      {
-        id: "6H",
-        key: "Phase",
-        value: "Single",
-      },
-      {
-        id: "6I",
-        key: "Machine Body Material",
-        value: "Stainless Steel",
-      },
-      {
-        id: "6J",
-        key: "Dimensions",
-        value: "100x223x216 mm",
-      },
-      {
-        id: "6K",
-        key: "Weight",
-        value: "4kg",
-      },
-      {
-        id: "6L",
-        key: "Price",
-        value: "₹ 31,500",
-      },
-    ],
-    desc: "The function of the milk analyzer is to make quick analyses of milk on fat (FAT), non-fat solids (SNF), proteins, lactose and water content percentages, temperature (0°C), pH, freezing point, salts, conductivity as well as density of one and the same sample directly after milking, at collecting and during processing.",
-    keywords:
-      "Milk Analyzer Lactoscan With Stirrer, Lactoscan Milk Analyzer With Stirrer, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk testing instrument, milk analyzer Sri Ganganagar, Lactoscan Sri Ganganagar, milk testing machine Sri Ganganagar, dairy equipment Sri Ganganagar, dairy machinery Sri Ganganagar, milk quality control Sri Ganganagar, milk analysis Sri Ganganagar, milk testing Sri Ganganagar, milk analyzer machine Sri Ganganagar, milk testing instrument Sri Ganganagar, milk analyzer Bikaner, Lactoscan Bikaner, milk testing machine Bikaner, dairy equipment Bikaner, dairy machinery Bikaner, milk quality control Bikaner, milk analysis Bikaner, milk testing Bikaner, milk analyzer machine Bikaner, milk testing instrument Bikaner, milk analyzer Hanumangarh, Lactoscan Hanumangarh, milk testing machine Hanumangarh, dairy equipment Hanumangarh, dairy machinery Hanumangarh, milk quality control Hanumangarh, milk analysis Hanumangarh, milk testing Hanumangarh, milk analyzer machine Hanumangarh, milk testing instrument Hanumangarh, milk analyzer Anupgarh, Lactoscan Anupgarh, milk testing machine Anupgarh, dairy equipment Anupgarh, dairy machinery Anupgarh, milk quality control Anupgarh, milk analysis Anupgarh, milk testing Anupgarh, milk analyzer machine Anupgarh, milk testing instrument Anupgarh, Jai Shree Equipment Dairy, Jai Shree Equipment Dairy Sri Ganganagar, Jai Shree Equipment Dairy Bikaner, Jai Shree Equipment Dairy Hanumangarh, Jai Shree Equipment Dairy Anupgarh",
-  },
-  {
-  id: 7,
-  name: "Advance Max Combo machine",
-  url: "advance-max-combo",
-  updatedAt: "2026-07-12",
-  category: "milk-analyzer-machines",
-  smallDesc:
-    "Advance Max Combo Machine combines a milk analyzer and data processor for accurate FAT, SNF, density, and milk quality testing in dairy farms.",
-
-  images: [
+     features: [
     {
-      src: cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1766063713/advance_milk_analyzer_max.png",),
-    alt: "Advance Max Combo machine",
+      id: "6A",
+      key: "Brand",
+      value: "Lactoscan",
+    },
+    {
+      id: "6B",
+      key: "Product Type",
+      value: "Milk Analyzer With Stirrer",
+    },
+    {
+      id: "6C",
+      key: "Equipment Type",
+      value: "Milk Fat Testing",
+    },
+    {
+      id: "6D",
+      key: "Testing Capacity",
+      value: "90 Samples Per Hour",
+    },
+    {
+      id: "6E",
+      key: "Display",
+      value: "Blue LCD Display 128 x 64",
+    },
+    {
+      id: "6F",
+      key: "Sample Mixing",
+      value: "Integrated Stirrer for Uniform Milk Sample Mixing",
+    },
+    {
+      id: "6G",
+      key: "Power Supply",
+      value: "AC and DC Power Supply",
+    },
+    {
+      id: "6H",
+      key: "Phase",
+      value: "Single Phase",
+    },
+    {
+      id: "6I",
+      key: "Machine Body Material",
+      value: "Stainless Steel",
+    },
+    {
+      id: "6J",
+      key: "Usage",
+      value: "Laboratory Milk Testing",
+    },
+    {
+      id: "6K",
+      key: "Country of Origin",
+      value: "Made in India",
     },
   ],
 
+  specsTable: [
+    {
+      label: "Testing Capacity",
+      value: "90 Samples Per Hour",
+    },
+    {
+      label: "Display Type",
+      value: "Blue LCD Display 128 x 64",
+    },
+    {
+      label: "AC Power Supply",
+      value: "220–240V (Max. +10%, Min. -15%)",
+    },
+    {
+      label: "DC Power Supply",
+      value: "12V, 6A (Max. 16V, Min. 10.5V)",
+    },
+    {
+      label: "Phase",
+      value: "Single Phase",
+    },
+    {
+      label: "Machine Body Material",
+      value: "Stainless Steel",
+    },
+    {
+      label: "Dimensions",
+      value: "100 x 223 x 216 mm",
+    },
+    {
+      label: "Weight",
+      value: "4 kg",
+    },
+    {
+      label: "Country of Origin",
+      value: "India",
+    },
+    {
+      label: "Price",
+      value: "₹31,500",
+    },
+  ],
 
+  applications: [
+    {
+      name: "Dairy Testing Laboratories",
+      usage:
+        "Used for routine milk sample analysis and checking milk composition parameters.",
+    },
+    {
+      name: "Milk Collection Centres",
+      usage:
+        "Used for testing milk samples and evaluating milk quality during collection and procurement.",
+    },
+    {
+      name: "Dairy Processing Plants",
+      usage:
+        "Supports milk composition testing and routine quality control during dairy processing.",
+    },
+    {
+      name: "Milk Cooperatives",
+      usage:
+        "Used for milk quality testing at cooperative milk collection and testing facilities.",
+    },
+    {
+      name: "Commercial Dairy Farms",
+      usage:
+        "Helps dairy operators monitor milk composition and assess milk quality.",
+    },
+    {
+      name: "Milk Procurement Centres",
+      usage:
+        "Used for checking milk composition during procurement and quality assessment.",
+    },
+  ],
+
+    desc:     "The Lactoscan Milk Analyzer With Stirrer is designed for routine milk quality testing in dairy laboratories, milk collection centres, and dairy processing facilities. Its integrated stirrer helps mix milk samples uniformly before analysis. The machine features a blue LCD display, AC and DC power supply options, and a stainless steel body. It is suitable for dairy businesses requiring regular milk composition testing.",
+    keywords:
+      "Milk Analyzer Lactoscan With Stirrer, Lactoscan Milk Analyzer With Stirrer, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk testing instrument, milk analyzer Sri Ganganagar, Lactoscan Sri Ganganagar, milk testing machine Sri Ganganagar, dairy equipment Sri Ganganagar, dairy machinery Sri Ganganagar, milk quality control Sri Ganganagar, milk analysis Sri Ganganagar, milk testing Sri Ganganagar, milk analyzer machine Sri Ganganagar, milk testing instrument Sri Ganganagar, milk analyzer Bikaner, Lactoscan Bikaner, milk testing machine Bikaner, dairy equipment Bikaner, dairy machinery Bikaner, milk quality control Bikaner, milk analysis Bikaner, milk testing Bikaner, milk analyzer machine Bikaner, milk testing instrument Bikaner, milk analyzer Hanumangarh, Lactoscan Hanumangarh, milk testing machine Hanumangarh, dairy equipment Hanumangarh, dairy machinery Hanumangarh, milk quality control Hanumangarh, milk analysis Hanumangarh, milk testing Hanumangarh, milk analyzer machine Hanumangarh, milk testing instrument Hanumangarh, milk analyzer Anupgarh, Lactoscan Anupgarh, milk testing machine Anupgarh, dairy equipment Anupgarh, dairy machinery Anupgarh, milk quality control Anupgarh, milk analysis Anupgarh, milk testing Anupgarh, milk analyzer machine Anupgarh, milk testing instrument Anupgarh, Jai Shree Equipment Dairy, Jai Shree Equipment Dairy Sri Ganganagar, Jai Shree Equipment Dairy Bikaner, Jai Shree Equipment Dairy Hanumangarh, Jai Shree Equipment Dairy Anupgarh",
+  },
+  
+{
+  id: 7,
+  name: "Advance Max Combo Machine",
+  url: "advance-max-combo",
+  updatedAt: "2026-07-12",
+  category: "milk-analyzer-machines",
+
+  smallDesc:
+    "The Advance Max Combo Machine combines milk analysis and data processing for milk quality testing, including FAT, SNF, protein, lactose, water content, and density measurement.",
+
+  images: [
+    {
+      src: cld(
+        "https://res.cloudinary.com/dddhtbuzs/image/upload/v1766063713/advance_milk_analyzer_max.png"
+      ),
+      alt: "Advance Max Combo Machine",
+    },
+  ],
 
   price: "49,500",
 
   features: [
-    { id: "7A", key: "Capacity", value: "90 sample/hour" },
-    { id: "7B", key: "Brand", value: "Advance" },
-    {id: "C", key: "Equipment Type",value: "Fat Testing And Milk Collection System"},
-    { id: "7D", key: "Display", value: "16x2 (S) LCD Yellow Green" },
-    { id: "7E", key: "Power Supply", value: "220V AC / 12V DC" },
-    { id: "7F", key: "Country of Origin", value: "Made in India" },
-    { id: "7G", key: "Usage/Application", value: "Lab testing & Milk Collection Center" },
-    { id: "7H", key: "Phase", value: "Single" },
-    { id: "7I", key: "Machine Body Material", value: "S.S.Body" },
-    { id: "7J", key: "Dimensions", value: "90 x 300 x 250 mm" },
-    { id: "7K", key: "Weight", value: "8 kg" },
-    { id: "7L", key: "Price", value: "₹ 49,500" }
+    {
+      id: "7A",
+      key: "Brand",
+      value: "Advance",
+    },
+    {
+      id: "7B",
+      key: "Product Type",
+      value: "Milk Analyzer with Data Processing System",
+    },
+    {
+      id: "7C",
+      key: "Equipment Type",
+      value: "Milk Fat Testing and Milk Collection",
+    },
+    {
+      id: "7D",
+      key: "Testing Capacity",
+      value: "90 Samples Per Hour",
+    },
+    {
+      id: "7E",
+      key: "Display",
+      value: "16x2 (S) LCD Yellow Green",
+    },
+    {
+      id: "7F",
+      key: "Power Supply",
+      value: "220V AC / 12V DC",
+    },
+    {
+      id: "7G",
+      key: "Phase",
+      value: "Single Phase",
+    },
+    {
+      id: "7H",
+      key: "Machine Body Material",
+      value: "Stainless Steel",
+    },
+    {
+      id: "7I",
+      key: "Usage",
+      value: "Laboratory Testing and Milk Collection",
+    },
+    {
+      id: "7J",
+      key: "Country of Origin",
+      value: "Made in India",
+    },
+  ],
+
+  specsTable: [
+    {
+      label: "Testing Capacity",
+      value: "90 Samples Per Hour",
+    },
+    {
+      label: "Display Type",
+      value: "16x2 (S) LCD Yellow Green",
+    },
+    {
+      label: "Power Supply",
+      value: "220V AC / 12V DC",
+    },
+    {
+      label: "Phase",
+      value: "Single Phase",
+    },
+    {
+      label: "Machine Body Material",
+      value: "Stainless Steel",
+    },
+    {
+      label: "Dimensions",
+      value: "90 x 300 x 250 mm",
+    },
+    {
+      label: "Weight",
+      value: "8 kg",
+    },
+    {
+      label: "Country of Origin",
+      value: "India",
+    },
+    {
+      label: "Price",
+      value: "₹49,500",
+    },
+  ],
+
+  applications: [
+    {
+      name: "Milk Collection Centres",
+      usage:
+        "Used for milk fat testing and managing milk collection activities at collection centres.",
+    },
+    {
+      name: "Dairy Cooperatives",
+      usage:
+        "Supports milk quality testing and collection operations at cooperative dairy facilities.",
+    },
+    {
+      name: "Dairy Testing Laboratories",
+      usage:
+        "Used for routine milk fat testing and laboratory milk quality assessment.",
+    },
+    {
+      name: "Milk Procurement Centres",
+      usage:
+        "Helps evaluate milk fat content during milk procurement and collection.",
+    },
+    {
+      name: "Commercial Dairy Farms",
+      usage:
+        "Supports milk quality testing and milk collection record processes at dairy farms.",
+    },
+    {
+      name: "Dairy Processing Plants",
+      usage:
+        "Supports incoming milk quality checks and fat testing during dairy operations.",
+    },
   ],
 
   desc:
-    "The function of the milk analyzer is to quickly analyze milk for FAT, SNF, proteins, lactose, water content, dpu, and density.",
+    "The Advance Max Combo Machine is designed for milk quality analysis and milk collection operations. Its milk analyzer function measures important milk parameters such as FAT, SNF, protein, lactose, added water, and density. The machine combines milk testing with data processing functionality, making it suitable for milk collection centres, dairy farms, and dairy testing facilities. It supports routine milk quality assessment and collection-related operations.",
 
   keywords:
-    "Advance Max Combo, Milk Analyzer Advance, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk analyzer machine",
- },
+    "Advance Max Combo Machine, Advance Max Milk Analyzer, Advance milk testing machine, milk analyzer with data processor, milk collection system, milk fat testing machine, FAT SNF testing machine, milk quality analyzer, dairy equipment, dairy machinery, milk analysis machine, milk collection centre equipment, Jai Shree Equipment Dairy",
+},
  {
   id: 8,
   name: "Advance Pro20 milk Analyzer",
@@ -5404,24 +5935,130 @@ export const MilkAnalyzerMachines: Products[] = [
   moreDetails:
     cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png"),
 
-  features: [
-    { id: "8A", key: "Capacity", value: "90 sample/hour" },
-    { id: "8B", key: "Brand", value: "Advance" },
-    { id: "8C", key: "Equipment Type", value: "Fat Testing " },
-    { id: "8D", key: "Display", value: "16x2 (S) LCD Yellow Green" },
-    { id: "8E", key: "Power Supply", value: "220V AC / 12V DC" },
-    { id: "8F", key: "Country of Origin", value: "Made in India" },
-    { id: "8G", key: "Usage/Application", value: "Lab testing " },
-    { id: "8H", key: "Phase", value: "Double" },
-    { id: "8I", key: "Machine Body Material", value: "Plastic" },
-    { id: "8J", key: "Dimensions", value: "90 x 300 x 250 mm" },
-    { id: "8K", key: "Weight", value: "5 kg" },
-    { id: "8L", key: "Price", value: "₹ 33,000" }
-  ],
-
-  desc:
-    "The function of the milk analyzer is to quickly analyze milk for FAT, SNF, proteins, lactose, water content, dpu, and density.",
-
+ features: [
+  {
+    id: "8A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "8B",
+    key: "Product Type",
+    value: "Milk Fat Testing Machine",
+  },
+  {
+    id: "8C",
+    key: "Equipment Type",
+    value: "Fat Testing",
+  },
+  {
+    id: "8D",
+    key: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    id: "8E",
+    key: "Display",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    id: "8F",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "8G",
+    key: "Phase",
+    value: "Double Phase",
+  },
+  {
+    id: "8H",
+    key: "Machine Body Material",
+    value: "Plastic",
+  },
+  {
+    id: "8I",
+    key: "Usage",
+    value: "Laboratory Milk Testing",
+  },
+  {
+    id: "8J",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Testing Capacity",
+    value: "90 Samples Per Hour",
+  },
+  {
+    label: "Display Type",
+    value: "16x2 (S) LCD Yellow Green",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Phase",
+    value: "Double Phase",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Plastic",
+  },
+  {
+    label: "Dimensions",
+    value: "90 x 300 x 250 mm",
+  },
+  {
+    label: "Weight",
+    value: "5 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Price",
+    value: "₹33,000",
+  },
+],
+applications: [
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for testing milk fat content and carrying out routine milk quality analysis.",
+  },
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking milk fat content during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk quality testing and routine quality control during dairy processing.",
+  },
+  {
+    name: "Milk Cooperatives",
+    usage:
+      "Used for milk fat testing at cooperative milk collection and testing facilities.",
+  },
+  {
+    name: "Commercial Dairy Farms",
+    usage:
+      "Helps dairy operators check the fat content of milk produced on their farms.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to assess milk fat content during milk procurement and quality evaluation.",
+  },
+],
+desc:
+  "The Advance Milk Analyzer Pro is designed for quick milk quality analysis. It measures important milk parameters such as FAT, SNF, proteins, lactose, added water, and density. It is suitable for routine milk testing in dairy laboratories, milk collection centres, and dairy-related facilities.",
   keywords:
     "Advance Milk Analyzer Pro20, Advance Milk Analyzer Plus, Advance Milk Analyzer Max, Advance Max, Milk Analyzer Advance, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk analyzer machine, Lactoscan Milk Analyser, Milk Analyzer Lactoscan",
  },
@@ -5443,72 +6080,126 @@ images: [
     ],
     price: "34,900",
   features: [
-    {
-      id: "9A",
-      key: "Model Name",
-      value: "Advance Milk Analyzer Plus",
-    },
-    { 
-      id: "9B",
-        key: "brand",
-        value:"Advance",},
-    {
-      id: "9C",
-      key: "Stirring Technology",
-      value: "Ultrasonic Milk Stirrer (Automatic Mixing)",
-    },
-    {
-      id: "9D",
-      key: "Power System",
-      value: "Inbuilt Lithium Battery + Power Adapter",
-    },
-    {
-      id: "9E",
-      key: "Milk Parameters Tested",
-      value:
-        "Fat (FAT), SNF, Protein, Lactose, Water Content, Temperature, pH, Freezing Point, Salts, Conductivity, Density",
-    },
-    {
-      id: "9F",
-      key: "Body Material",
-      value: "Stainless Steel",
-    },
-    {
-      id: "9G",
-      key: "Dimensions",
-      value: "270 x 190 x 270 mm",
-    },
-    {
-      id: "9H",
-      key: "Weight",
-      value: "5 kg",
-    },
-    {
-      id: "9I",
-      key: "Price",
-      value: "₹ 34,900",
-    },
-    {
-      id: "9J",
-      key:"stock",
-      value: "In Stock",},
-    // 🔥 Features Added
-  { id: "9I", key: "Feature 1", value: "Advanced Ultrasonic Stirring Technology for Uniform Sample Mixing" },
-  { id: "9J", key: "Feature 2", value: "Inbuilt Lithium Battery for Backup During Power Cuts" },
-  { id: "9K", key: "Feature 3", value: "Fast & Accurate Milk Testing Within Seconds" },
-  { id: "9L", key: "Feature 4", value: "High Precision Sensors for Reliable Results" },
-  { id: "9M", key: "Feature 5", value: "Compact, Portable & Energy Efficient Design" },
-  { id: "9N", key: "Feature 6", value: "Low Maintenance & Easy to Operate" },
-  { id: "9O", key: "Feature 7", value: "Durable Stainless Steel Body" },
-  { id: "9P", key: "Feature 8", value: "Ideal for Dairy Farms & Milk Collection Centers" },
-
-  // 🔥 Applications Added
-  { id: "9Q", key: "Application 1", value: "Milk Collection Centers" },
-  { id: "9R", key: "Application 2", value: "Dairy Farms" },
-  { id: "9S", key: "Application 3", value: "Milk Processing Units" },
-  { id: "9T", key: "Application 4", value: "Dairy Quality Control Labs" },
-  { id: "9U", key: "Application 5", value: "Village Dairy Societies" },
-  ],
+  {
+    id: "9A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "9B",
+    key: "Model Name",
+    value: "Advance Milk Analyzer Plus",
+  },
+  {
+    id: "9C",
+    key: "Product Type",
+    value: "Milk Analyzer with Ultrasonic Stirring",
+  },
+  {
+    id: "9D",
+    key: "Stirring Technology",
+    value: "Ultrasonic Milk Stirrer (Automatic Mixing)",
+  },
+  {
+    id: "9E",
+    key: "Power System",
+    value: "Inbuilt Lithium Battery + Power Adapter",
+  },
+  {
+    id: "9F",
+    key: "Milk Parameters Tested",
+    value:
+      "Fat (FAT), SNF, Protein, Lactose, Water Content, Temperature, pH, Freezing Point, Salts, Conductivity, Density",
+  },
+  {
+    id: "9G",
+    key: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    id: "9H",
+    key: "Operation",
+    value: "Automatic Ultrasonic Sample Mixing",
+  },
+  {
+    id: "9I",
+    key: "Portability",
+    value: "Portable Design with Inbuilt Battery",
+  },
+  {
+    id: "9J",
+    key: "Stock Availability",
+    value: "In Stock",
+  },
+],
+specsTable: [
+  
+  {
+    label: "Stirring Technology",
+    value: "Ultrasonic Automatic Mixing",
+  },
+  {
+    label: "Power System",
+    value: "Inbuilt Lithium Battery + Power Adapter",
+  },
+  {
+    label: "Milk Parameters",
+    value:
+      "Fat, SNF, Protein, Lactose, Water Content, Temperature, pH, Freezing Point, Salts, Conductivity, Density",
+  },
+  {
+    label: "Machine Body Material",
+    value: "Stainless Steel",
+  },
+  {
+    label: "Dimensions",
+    value: "270 x 190 x 270 mm",
+  },
+  {
+    label: "Weight",
+    value: "5 kg",
+  },
+  {
+    label: "Price",
+    value: "₹34,900",
+  },
+  {
+    label: "Availability",
+    value: "In Stock",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for analyzing milk samples and checking milk composition during collection and procurement.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy farmers monitor milk quality and measure important milk composition parameters.",
+  },
+  {
+    name: "Milk Processing Units",
+    usage:
+      "Supports routine milk composition testing and quality monitoring during processing operations.",
+  },
+  {
+    name: "Dairy Quality Control Laboratories",
+    usage:
+      "Used for routine milk sample analysis and monitoring multiple milk quality parameters.",
+  },
+  {
+    name: "Village Dairy Societies",
+    usage:
+      "Helps assess milk quality at village-level milk collection and cooperative facilities.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to evaluate milk composition during milk purchasing and quality assessment.",
+  },
+],
   desc:
     "Advance Milk Analyzer Plus is a high-performance ultrasonic milk testing machine designed for modern dairy operations. Equipped with an advanced Ultrasonic Milk Stirrer and Inbuilt Lithium Battery, it ensures precise sample mixing and uninterrupted operation. The analyzer quickly measures Fat (FAT), SNF, Protein, Lactose, Water Content, Temperature, pH, Freezing Point, Conductivity, and Density from a single milk sample. Its compact stainless steel body, energy-efficient design, and user-friendly interface make it an ideal solution for dairy farms, milk collection centers, and processing units.",
     keywords:
@@ -5534,113 +6225,127 @@ alt: "Ekomilk Ultra with Digital Milk Stirrer machine",
   price: "36,500",
 
   features: [
-    {
-      id: "10A",
-      key: "Model Name",
-      value: "Ekomilk Ultra",
-    },
-    {
-      id: "10B",
-      key: "Brand",
-      value: "Ekomilk",
-    },
-    {
-      id: "10C",
-      key: "Stirring Technology",
-      value: "External Digital Milk Stirrer (Motor-Based Mixing)",
-    },
-    {
-      id: "10D",
-      key: "Power System",
-      value: "Electric Powered (Analyzer + Stirrer)",
-    },
-    {
-      id: "10E",
-      key: "Milk Parameters Tested",
-      value:
-        "Fat (FAT), SNF, Density, Added Water, Protein",
-    },
-    {
-      id: "10F",
-      key: "Display Type",
-      value: "Digital LCD Display",
-    },
-    {
-      id: "10G",
-      key: "Body Material",
-      value: "ABS Body + Stainless Steel Stirrer",
-    },
-    {
-      id: "10H",
-      key: "Weight",
-      value: "Approx 4–6 kg (Combined Setup)",
-    },
-    {
-      id: "10I",
-      key: "Price",
-      value: "₹ 36,500",
-    },
-    {
-      id: "10J",
-      key: "Stock",
-      value: "In Stock",
-    },
-
-    // 🔥 Features
-    {
-      id: "10K",
-      key: "Feature 1",
-      value: "Accurate Milk Analysis with Ultrasonic Technology",
-    },
-    {
-      id: "10L",
-      key: "Feature 2",
-      value: "External Digital Stirrer Ensures Proper Sample Mixing",
-    },
-    {
-      id: "10M",
-      key: "Feature 3",
-      value: "Fast Results Within Seconds",
-    },
-    {
-      id: "10N",
-      key: "Feature 4",
-      value: "User-Friendly Interface",
-    },
-    {
-      id: "10O",
-      key: "Feature 5",
-      value: "Low Maintenance & Long Life",
-    },
-    {
-      id: "10P",
-      key: "Feature 6",
-      value: "Compact Design for Dairy Use",
-    },
-
-    // 🔥 Applications
-    {
-      id: "10Q",
-      key: "Application 1",
-      value: "Milk Collection Centers",
-    },
-    {
-      id: "10R",
-      key: "Application 2",
-      value: "Dairy Farms",
-    },
-    {
-      id: "10S",
-      key: "Application 3",
-      value: "Dairy Labs",
-    },
-    {
-      id: "10T",
-      key: "Application 4",
-      value: "Village Dairy Societies",
-    },
-  ],
-
+  {
+    id: "10A",
+    key: "Brand",
+    value: "Ekomilk",
+  },
+  {
+    id: "10B",
+    key: "Model Name",
+    value: "Ekomilk Ultra",
+  },
+  {
+    id: "10C",
+    key: "Product Type",
+    value: "Ultrasonic Milk Analyzer with External Digital Stirrer",
+  },
+  {
+    id: "10D",
+    key: "Stirring Technology",
+    value: "External Digital Milk Stirrer (Motor-Based Mixing)",
+  },
+  {
+    id: "10E",
+    key: "Power System",
+    value: "Electric Powered (Analyzer + Stirrer)",
+  },
+  {
+    id: "10F",
+    key: "Milk Parameters Tested",
+    value: "Fat (FAT), SNF, Density, Added Water, Protein",
+  },
+  {
+    id: "10G",
+    key: "Display Type",
+    value: "Digital LCD Display",
+  },
+  {
+    id: "10H",
+    key: "Body Material",
+    value: "ABS Body with Stainless Steel Stirrer",
+  },
+  {
+    id: "10I",
+    key: "Operation",
+    value: "Automatic Milk Analysis with External Sample Mixing",
+  },
+  {
+    id: "10J",
+    key: "Stock Availability",
+    value: "In Stock",
+  },
+],
+specsTable: [
+  {
+    label: "Technology",
+    value: "Ultrasonic",
+  },
+  {
+    label: "Stirrer Type",
+    value: "External Digital Motor-Based Stirrer",
+  },
+  {
+    label: "Power System",
+    value: "Electric Powered (Analyzer + Stirrer)",
+  },
+  {
+    label: "Milk Parameters",
+    value: "Fat, SNF, Density, Added Water, Protein",
+  },
+  {
+    label: "Display Type",
+    value: "Digital LCD Display",
+  },
+  {
+    label: "Body Material",
+    value: "ABS Body + Stainless Steel Stirrer",
+  },
+  {
+    label: "Combined Weight",
+    value: "Approx. 4–6 kg",
+  },
+  {
+    label: "Price",
+    value: "₹36,500",
+  },
+  {
+    label: "Availability",
+    value: "In Stock",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for analyzing milk samples and checking fat, SNF, density, and other milk quality parameters during procurement.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy farmers monitor milk composition and assess the quality of produced milk.",
+  },
+  {
+    name: "Dairy Laboratories",
+    usage:
+      "Used for routine milk sample analysis and monitoring important milk composition parameters.",
+  },
+  {
+    name: "Village Dairy Societies",
+    usage:
+      "Supports milk quality testing and sample analysis at village-level dairy collection societies.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Helps evaluate milk composition during milk purchasing and quality assessment.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports routine milk composition checks and quality monitoring during dairy processing.",
+  },
+],
   desc:
     "Ekomilk Ultra Milk Analyzer with Digital Milk Stirrer is a reliable dairy testing solution designed for accurate and consistent milk analysis. The analyzer works with an external digital stirrer to ensure proper mixing of milk samples before testing. It measures key parameters like Fat, SNF, Density, Added Water, and Protein within seconds. Its durable design, easy operation, and precise performance make it ideal for milk collection centers, dairy farms, and quality control labs.",
 
@@ -5665,72 +6370,139 @@ alt: "Ekomilk Ultra with Digital Milk Stirrer machine",
   ],
 
   price: "36,300",
-
-  features: [
-    { id: "11A", key: "Model Name", value: "Ekomilk Ultra" },
-    { id: "11B", key: "Brand", value: "Ekomilk" },
-    { id: "11C", key: "Stirring Technology", value: "Ultrasonic Milk Stirrer (Uniform Mixing)" },
-    { id: "11D", key: "Power System", value: "Electric Powered (Analyzer + Stirrer)" },
-    {
-      id: "11E",
-      key: "Milk Parameters Tested",
-      value:
-        "Fat (FAT), SNF, Protein, Lactose, Density, Added Water, Temperature, pH, Freezing Point",
-    },
-    { id: "11F", key: "Display Type", value: "Digital LCD Display" },
-    { id: "11G", key: "Testing Time", value: "Approx 30–40 seconds" },
-    { id: "11H", key: "Body Material", value: "ABS Body + Stainless Steel Stirrer" },
-    { id: "11I", key: "Weight", value: "Approx 4–6 kg (Combined Setup)" },
-    { id: "11J", key: "Operation", value: "Automatic with Minimal Manual Effort" },
-{
-      id: "11K",
-      key: "Price",
-      value: "₹ 36,300",
-    },
-    {
-      id: "11L",
-      key: "Stock",
-      value: "In Stock",
-    },
-    // 🔥 Key Features
-    {
-      id: "11M",
-      key: "Feature 1",
-      value: "Ultrasonic stirring ensures perfect and uniform sample mixing",
-    },
-    {
-      id: "11N",
-      key: "Feature 2",
-      value: "High accuracy milk testing without chemicals",
-    },
-    {
-      id: "11O",
-      key: "Feature 3",
-      value: "Fast results within seconds",
-    },
-    {
-      id: "11P",
-      key: "Feature 4",
-      value: "User-friendly interface with digital display",
-    },
-    {
-      id: "11Q",
-      key: "Feature 5",
-      value: "Low maintenance and long service life",
-    },
-    {
-      id: "11R",
-      key: "Feature 6",
-      value: "Energy efficient and reliable performance",
-    },
-
-    // 🔥 Applications
-    { id: "11S", key: "Application 1", value: "Milk Collection Centers" },
-    { id: "11T", key: "Application 2", value: "Dairy Farms" },
-    { id: "11U", key: "Application 3", value: "Dairy Quality Testing Labs" },
-    { id: "11V", key: "Application 4", value: "Milk Processing Units" },
-  ],
-
+features: [
+  {
+    id: "11A",
+    key: "Brand",
+    value: "Ekomilk",
+  },
+  {
+    id: "11B",
+    key: "Model Name",
+    value: "Ekomilk Ultra",
+  },
+  {
+    id: "11C",
+    key: "Product Type",
+    value: "Ultrasonic Milk Analyzer with Stirrer",
+  },
+  {
+    id: "11D",
+    key: "Stirring Technology",
+    value: "Ultrasonic Milk Stirrer (Uniform Mixing)",
+  },
+  {
+    id: "11E",
+    key: "Power System",
+    value: "Electric Powered (Analyzer + Stirrer)",
+  },
+  {
+    id: "11F",
+    key: "Milk Parameters Tested",
+    value:
+      "Fat (FAT), SNF, Protein, Lactose, Density, Added Water, Temperature, pH, Freezing Point",
+  },
+  {
+    id: "11G",
+    key: "Display Type",
+    value: "Digital LCD Display",
+  },
+  {
+    id: "11H",
+    key: "Operation",
+    value: "Automatic with Minimal Manual Effort",
+  },
+  {
+    id: "11I",
+    key: "Chemical Requirement",
+    value: "Chemical-Free Milk Testing",
+  },
+  {
+    id: "11J",
+    key: "Body Material",
+    value: "ABS Body with Stainless Steel Stirrer",
+  },
+  {
+    id: "11K",
+    key: "Stock Availability",
+    value: "In Stock",
+  },
+],
+specsTable: [
+  {
+    label: "Stirring Technology",
+    value: "Ultrasonic Milk Stirrer",
+  },
+  {
+    label: "Power System",
+    value: "Electric Powered (Analyzer + Stirrer)",
+  },
+  {
+    label: "Milk Parameters",
+    value:
+      "Fat, SNF, Protein, Lactose, Density, Added Water, Temperature, pH, Freezing Point",
+  },
+  {
+    label: "Display Type",
+    value: "Digital LCD Display",
+  },
+  {
+    label: "Testing Time",
+    value: "Approximately 30–40 Seconds",
+  },
+  {
+    label: "Body Material",
+    value: "ABS Body + Stainless Steel Stirrer",
+  },
+  {
+    label: "Combined Weight",
+    value: "Approximately 4–6 kg",
+  },
+  {
+    label: "Operation",
+    value: "Automatic",
+  },
+  {
+    label: "Price",
+    value: "₹36,300",
+  },
+  {
+    label: "Availability",
+    value: "In Stock",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for analyzing milk samples and checking milk composition during collection and procurement.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy farmers monitor milk quality and measure important milk composition parameters.",
+  },
+  {
+    name: "Dairy Quality Testing Laboratories",
+    usage:
+      "Used for routine milk sample analysis and monitoring multiple milk quality parameters.",
+  },
+  {
+    name: "Milk Processing Units",
+    usage:
+      "Supports milk composition testing and routine quality control during dairy processing.",
+  },
+  {
+    name: "Village Dairy Societies",
+    usage:
+      "Helps assess milk quality at village-level milk collection and cooperative facilities.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to evaluate milk composition during milk purchasing and quality assessment.",
+  },
+],
   // 📝 Description
   desc:
     "Ekomilk Ultra Milk Analyzer with Ultrasonic Milk Stirrer is a high-precision dairy testing solution designed for accurate milk quality analysis. The ultrasonic stirrer ensures proper and uniform mixing of milk samples before testing, improving accuracy. It quickly measures Fat (FAT), SNF, Protein, Density, Added Water, and other parameters within seconds. Its compact design, reliable performance, and easy operation make it ideal for dairy farms, milk collection centers, and quality control laboratories.",
@@ -5762,287 +6534,219 @@ alt: "Ekomilk Ultra with Digital Milk Stirrer machine",
   ],
 
   price: "33,500",
+features: [
+  {
+    id: "12A",
+    key: "Brand",
+    value: "Ekomilk",
+  },
+  {
+    id: "12B",
+    key: "Model Name",
+    value: "Ekomilk Ultra",
+  },
+  {
+    id: "12C",
+    key: "Product Type",
+    value: "Ultrasonic Digital Milk Analyzer Machine",
+  },
+  {
+    id: "12D",
+    key: "Product Category",
+    value: "Digital Milk Testing Equipment",
+  },
+  {
+    id: "12E",
+    key: "Technology",
+    value: "Ultrasonic Milk Analyzer Technology",
+  },
+  {
+    id: "12F",
+    key: "Milk Parameters Tested",
+    value:
+      "Fat (FAT), SNF, Protein, Lactose, Density (CLR), Added Water, Temperature, and Freezing Point",
+  },
+  {
+    id: "12G",
+    key: "Display Type",
+    value: "Digital LCD Display",
+  },
+  {
+    id: "12H",
+    key: "Operation Mode",
+    value: "Fully Automatic",
+  },
+  {
+    id: "12I",
+    key: "Testing Method",
+    value: "Chemical-Free Ultrasonic Milk Testing",
+  },
+  {
+    id: "12J",
+    key: "Power Supply",
+    value: "220V AC Single Phase",
+  },
+  {
+    id: "12K",
+    key: "Connectivity",
+    value: "RS232 Port with Thermal Printer Connectivity Support",
+  },
+  {
+    id: "12L",
+    key: "Printer Support",
+    value: "Compatible with External Thermal Printer Systems",
+  },
+  {
+    id: "12M",
+    key: "Body Material",
+    value: "Strong Plastic Body",
+  },
+  {
+    id: "12N",
+    key: "Design",
+    value: "Compact and Portable Structure",
+  },
+  {
+    id: "12O",
+    key: "Maintenance",
+    value: "Low Maintenance",
+  },
+  {
+    id: "12P",
+    key: "Cleaning",
+    value: "Easy Cleaning and Hygienic Testing Operation",
+  },
+  {
+    id: "12Q",
+    key: "Warranty",
+    value: "1 Year Manufacturer Warranty",
+  },
+  {
+    id: "12R",
+    key: "Availability",
+    value: "Ready Stock Available",
+  },
+],
+specsTable: [
 
- features: [
-    {
-      id: "12A",
-      key: "Model Name",
-      value: "Ekomilk Ultra",
-    },
-
-    {
-      id: "12B",
-      key: "Brand",
-      value: "Ekomilk",
-    },
-
-    {
-      id: "12C",
-      key: "Product Category",
-      value: "Digital Milk Testing Equipment",
-    },
-
-    {
-      id: "12D",
-      key: "Machine Type",
-      value: "Ultrasonic Digital Milk Analyzer Machine",
-    },
-
-    {
-      id: "12E",
-      key: "Technology",
-      value: "Ultrasonic Milk Analyzer Technology",
-    },
-
-    {
-      id: "12F",
-      key: "Milk Parameters Tested",
-      value:
-        "Fat (FAT), SNF, Protein, Lactose, Density(CLR), Added Water, Temperature,and Freezing Point",
-    },
-
-    {
-      id: "12G",
-      key: "Testing Speed",
-      value: "Fast milk testing within 30–40 seconds per sample",
-    },
-
-    {
-      id: "12H",
-      key: "Testing Capacity",
-      value: "Approx. 65–70 milk samples testing per hour",
-    },
-
-    {
-      id: "12I",
-      key: "Sample Volume",
-      value: "15–20 ml milk sample required",
-    },
-
-    {
-      id: "12J",
-      key: "Display Type",
-      value: "Digital LCD Display with easy-to-read interface",
-    },
-
-    {
-      id: "12K",
-      key: "Operation Mode",
-      value: "Fully Automatic Milk Analyzer System",
-    },
-
-    {
-      id: "12L",
-      key: "Testing Method",
-      value: "Chemical-free ultrasonic milk testing process",
-    },
-
-    {
-      id: "12M",
-      key: "Accuracy Level",
-      value: "High-precision and reliable milk quality testing",
-    },
-
-    {
-      id: "12N",
-      key: "Repeatability",
-      value: "Stable and repeatable milk analysis results",
-    },
-
-    {
-      id: "12O",
-      key: "Power Supply",
-      value: "220V AC Single Phase Power Supply",
-    },
-
-    {
-      id: "12P",
-      key: "Power Consumption",
-      value: "Low power consumption with energy-efficient operation",
-    },
-
-    {
-      id: "12Q",
-      key: "Connectivity",
-      value: "RS232 Port with thermal printer connectivity support",
-    },
-
-    {
-      id: "12R",
-      key: "Printer Support",
-      value: "Compatible with external thermal printer systems",
-    },
-
-    {
-      id: "12S",
-      key: "Body Material",
-      value: "Strong Plastic body with compact portable structure",
-    },
-
-    {
-      id: "12T",
-      key: "Machine Weight",
-      value: "Approx. 4–5 kg lightweight design",
-    },
-
-    {
-      id: "12U",
-      key: "Maintenance",
-      value: "Low maintenance milk analyzer machine",
-    },
-
-    {
-      id: "12V",
-      key: "Cleaning System",
-      value: "Easy cleaning and hygienic testing operation",
-    },
-
-    {
-      id: "12W",
-      key: "Price",
-      value: "₹33,500",
-    },
-
-    {
-      id: "12X",
-      key: "Best Price",
-      value: "Competitive Ekomilk Ultra milk analyzer machine price in India",
-    },
-
-    {
-      id: "12Y",
-      key: "Pricing Type",
-      value: "Affordable digital milk testing machine for dairy businesses",
-    },
-
-    {
-      id: "12Z",
-      key: "Availability",
-      value: "Ready Stock Available",
-    },
-
-    {
-      id: "12AA",
-      key: "Warranty",
-      value: "1 Year Manufacturer Warranty",
-    },
-
-    // 🔥 Advanced SEO Features
-    {
-      id: "12AB",
-      key: "High Accuracy Milk Testing",
-      value: "Provides highly accurate FAT and SNF milk testing results",
-    },
-
-    {
-      id: "12AC",
-      key: "Instant Milk Analysis",
-      value: "Quick digital milk quality analysis within seconds",
-    },
-
-    {
-      id: "12AD",
-      key: "Chemical-Free Testing",
-      value: "Safe and eco-friendly milk testing without chemicals",
-    },
-
-    {
-      id: "12AE",
-      key: "User-Friendly Interface",
-      value: "Easy digital operation with simple navigation controls",
-    },
-
-    {
-      id: "12AF",
-      key: "Portable Design",
-      value: "Compact and portable milk testing equipment",
-    },
-
-    {
-      id: "12AG",
-      key: "Energy Efficient",
-      value: "Low electricity consumption for long-term dairy operations",
-    },
-
-    {
-      id: "12AH",
-      key: "Reliable Performance",
-      value: "Stable and consistent milk testing performance",
-    },
-
-    {
-      id: "12AI",
-      key: "Industrial Usage",
-      value: "Suitable for commercial dairy and milk testing industries",
-    },
-
-    {
-      id: "12AJ",
-      key: "Made For",
-      value: "Professional dairy milk testing applications",
-    },
-
-    // 🔥 Applications
-    {
-      id: "12AK",
-      key: "Milk Collection Centers",
-      value: "Ideal for accurate FAT and SNF milk testing at collection centers",
-    },
-
-    {
-      id: "12AL",
-      key: "Dairy Farms",
-      value: "Suitable for daily milk quality testing in dairy farms",
-    },
-
-    {
-      id: "12AM",
-      key: "Milk Testing Laboratories",
-      value: "Used for professional milk quality testing and analysis",
-    },
-
-    {
-      id: "12AN",
-      key: "Dairy Processing Plants",
-      value: "Perfect for milk quality control in dairy processing units",
-    },
-
-    {
-      id: "12AO",
-      key: "Milk Chilling Centers",
-      value: "Ensures accurate milk testing before milk storage",
-    },
-
-    {
-      id: "12AP",
-      key: "Dairy Cooperative Societies",
-      value: "Widely used in dairy cooperative procurement systems",
-    },
-
-    {
-      id: "12AQ",
-      key: "Bulk Milk Collection Units",
-      value: "Efficient for bulk milk testing and procurement operations",
-    },
-
-    {
-      id: "12AR",
-      key: "Food Testing Industries",
-      value: "Applicable for dairy and food quality testing applications",
-    },
-
-    {
-      id: "12AS",
-      key: "Private Dairy Businesses",
-      value: "Suitable for private dairy businesses and milk distributors",
-    },
-
-    {
-      id: "12AT",
-      key: "Village Dairy Centers",
-      value: "Ideal milk analyzer machine for rural and village dairy centers",
-    },
-  ],
+  {
+    label: "Technology",
+    value: "Ultrasonic",
+  },
+  {
+    label: "Testing Time",
+    value: "Approximately 30–40 Seconds per Sample",
+  },
+  {
+    label: "Testing Capacity",
+    value: "Approximately 65–70 Samples per Hour",
+  },
+  {
+    label: "Sample Volume",
+    value: "15–20 ml",
+  },
+  {
+    label: "Milk Parameters",
+    value:
+      "FAT, SNF, Protein, Lactose, Density (CLR), Added Water, Temperature, and Freezing Point",
+  },
+  {
+    label: "Display",
+    value: "Digital LCD Display",
+  },
+  {
+    label: "Operation",
+    value: "Fully Automatic",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC Single Phase",
+  },
+  {
+    label: "Power Consumption",
+    value: "Low Power Consumption",
+  },
+  {
+    label: "Connectivity",
+    value: "RS232 Port",
+  },
+  {
+    label: "Printer Compatibility",
+    value: "External Thermal Printer",
+  },
+  {
+    label: "Body Material",
+    value: "Plastic",
+  },
+  {
+    label: "Machine Weight",
+    value: "Approximately 4–5 kg",
+  },
+  {
+    label: "Price",
+    value: "₹33,500",
+  },
+  {
+    label: "Warranty",
+    value: "1 Year Manufacturer Warranty",
+  },
+  {
+    label: "Availability",
+    value: "Ready Stock Available",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for checking FAT, SNF, and other milk quality parameters during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy farmers monitor milk composition and perform routine milk quality testing.",
+  },
+  {
+    name: "Milk Testing Laboratories",
+    usage:
+      "Suitable for routine milk sample analysis and checking multiple milk quality parameters.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk composition testing and quality control during dairy processing operations.",
+  },
+  {
+    name: "Milk Chilling Centres",
+    usage:
+      "Used to check milk quality before storage and further processing.",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Helps assess milk quality during collection and procurement from dairy members.",
+  },
+  {
+    name: "Bulk Milk Collection Units",
+    usage:
+      "Suitable for routine milk testing at bulk collection and procurement facilities.",
+  },
+  {
+    name: "Food Testing Industries",
+    usage:
+      "Can support dairy-related sample testing and milk quality assessment.",
+  },
+  {
+    name: "Private Dairy Businesses",
+    usage:
+      "Helps milk distributors and private dairy operators check milk composition.",
+  },
+  {
+    name: "Village Dairy Centres",
+    usage:
+      "Useful for milk quality testing at village-level collection and dairy facilities.",
+  },
+],
 desc:
     "Ekomilk Ultra Digital is an ultrasonic digital milk analyzer machine designed for fast, accurate, and reliable milk testing in dairy farms, milk collection centers, dairy processing plants, and milk quality testing laboratories across India. This high-performance milk testing machine accurately measures FAT, SNF, Protein, Lactose, Density(CLR), Added Water, Temperature, and Freezing Point within 30–40 seconds. Built with ultrasonic milk analysis technology, the Ekomilk Ultra delivers precise results without chemicals, ensuring efficient dairy quality testing with low maintenance and energy-efficient performance. Featuring a digital LCD display, fully automatic operation, and compact durable design, this digital milk analyzer machine is widely used as a milk fat SNF testing machine and dairy milk testing machine in Rajasthan, Jaipur, Sri Ganganagar, Hanumangarh, and across India.",
 
@@ -6074,140 +6778,184 @@ desc:
   moreDetails: cld(
     "https://res.cloudinary.com/dddhtbuzs/image/upload/v1729603069/Technical%20Detaits.png"
   ),
-
-  features: [
-    {
-      id: "13A",
-      key: "Testing Speed",
-      value: "120 Samples Per Hour",
-    },
-    {
-      id: "13B",
-      key: "Brand",
-      value: "Advance",
-    },
-    {
-      id: "13C",
-      key: "Machine Type",
-      value: "Automatic Digital Milk Analyzer",
-    },
-    {
-      id: "13D",
-      key: "Display",
-      value: "7 Inch Smart LCD Display",
-    },
-    {
-      id: "13E",
-      key: "FAT Testing",
-      value: "High Accuracy FAT Analysis",
-    },
-    {
-      id: "13F",
-      key: "SNF Testing",
-      value: "Automatic SNF Detection",
-    },
-    {
-      id: "13G",
-      key: "Protein Testing",
-      value: "Accurate Protein Analysis",
-    },
-    {
-      id: "13H",
-      key: "Lactose Testing",
-      value: "Instant Lactose Detection",
-    },
-    {
-      id: "13I",
-      key: "Water Detection",
-      value: "Added Water Percentage Detection",
-    },
-    {
-      id: "13J",
-      key: "Density Testing",
-      value: "Digital Density Analysis",
-    },
-    {
-      id: "13K",
-      key: "Temperature Testing",
-      value: "Real Time Milk Temperature",
-    },
-    {
-      id: "13L",
-      key: "Conductivity Testing",
-      value: "Automatic Conductivity Analysis",
-    },
-    {
-      id: "13M",
-      key: "Technology",
-      value: "Smart Automatic Analysis System",
-    },
-    {
-      id: "13N",
-      key: "Connectivity",
-      value: "USB / WiFi / Bluetooth",
-    },
-    {
-      id: "13O",
-      key: "Power Supply",
-      value: "220V AC / 12V DC",
-    },
-    {
-      id: "13P",
-      key: "Body Material",
-      value: "Industrial ABS Plastic",
-    },
-    {
-      id: "13Q",
-      key: "Application",
-      value: "Dairy Farm & Milk Collection Center",
-    },
-    {
-      id: "13R",
-      key: "Operation",
-      value: "Fully Automatic",
-    },
-    {
-      id: "13S",
-      key: "Accuracy",
-      value: "High Precision Milk Testing",
-    },
-    {
-      id: "13T",
-      key: "Data Storage",
-      value: "Smart Digital Data Memory",
-    },
-    {
-      id: "13U",
-      key: "Maintenance",
-      value: "Low Maintenance Design",
-    },
-    {
-      id: "13V",
-      key: "Cleaning System",
-      value: "Quick Auto Cleaning Support",
-    },
-    {
-      id: "13W",
-      key: "Usage",
-      value: "Dairy Plant, Lab & Milk Society",
-    },
-    {
-      id: "13X",
-      key: "Country of Origin",
-      value: "Made in India",
-    },
-    {
-      id: "13Y",
-      key: "Weight",
-      value: "4 Kg",
-    },
-    {
-      id: "13Z",
-      key: "Price",
-      value: "₹ 27,000",
-    },
-  ],
-
+features: [
+  {
+    id: "13A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "13B",
+    key: "Product Type",
+    value: "Automatic Digital Milk Analyzer",
+  },
+  {
+    id: "13C",
+    key: "Testing Capacity",
+    value: "120 Samples per Hour",
+  },
+  {
+    id: "13D",
+    key: "Display",
+    value: "7 Inch Smart LCD Display",
+  },
+  {
+    id: "13E",
+    key: "Milk Parameters Tested",
+    value:
+      "FAT, SNF, Protein, Lactose, Added Water, Density, Temperature, and Conductivity",
+  },
+  {
+    id: "13F",
+    key: "Technology",
+    value: "Smart Automatic Analysis System",
+  },
+  {
+    id: "13G",
+    key: "Connectivity",
+    value: "USB, WiFi, and Bluetooth",
+  },
+  {
+    id: "13H",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "13I",
+    key: "Operation",
+    value: "Fully Automatic",
+  },
+  {
+    id: "13J",
+    key: "Data Storage",
+    value: "Smart Digital Data Memory",
+  },
+  {
+    id: "13K",
+    key: "Body Material",
+    value: "Industrial ABS Plastic",
+  },
+  {
+    id: "13L",
+    key: "Cleaning System",
+    value: "Quick Auto Cleaning Support",
+  },
+  {
+    id: "13M",
+    key: "Maintenance",
+    value: "Low Maintenance Design",
+  },
+  {
+    id: "13N",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Brand",
+    value: "Advance",
+  },
+  {
+    label: "Machine Type",
+    value: "Automatic Digital Milk Analyzer",
+  },
+  {
+    label: "Testing Capacity",
+    value: "120 Samples per Hour",
+  },
+  {
+    label: "Display",
+    value: "7 Inch Smart LCD Display",
+  },
+  {
+    label: "Milk Parameters",
+    value:
+      "FAT, SNF, Protein, Lactose, Added Water, Density, Temperature, and Conductivity",
+  },
+  {
+    label: "Technology",
+    value: "Smart Automatic Analysis System",
+  },
+  {
+    label: "Connectivity",
+    value: "USB / WiFi / Bluetooth",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Operation",
+    value: "Fully Automatic",
+  },
+  {
+    label: "Data Storage",
+    value: "Smart Digital Data Memory",
+  },
+  {
+    label: "Body Material",
+    value: "Industrial ABS Plastic",
+  },
+  {
+    label: "Cleaning System",
+    value: "Quick Auto Cleaning Support",
+  },
+  {
+    label: "Weight",
+    value: "4 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Price",
+    value: "₹27,000",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for testing milk composition and checking quality during milk collection and procurement.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy farmers monitor milk quality and analyze important milk parameters.",
+  },
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Suitable for routine milk sample analysis and dairy quality testing.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Supports milk composition analysis and quality control during dairy processing.",
+  },
+  {
+    name: "Milk Chilling Centres",
+    usage:
+      "Used to check milk quality before storage and further processing.",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Helps assess milk quality during collection from cooperative members.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used for checking milk composition during purchasing and procurement operations.",
+  },
+  {
+    name: "Private Dairy Businesses",
+    usage:
+      "Suitable for milk distributors and dairy businesses that require routine milk quality testing.",
+  },
+],
   desc:
     "Advance Milk Analyzer Ultra is a fully automatic high accuracy digital milk testing machine designed for dairy farms, milk collection centers, dairy plants and milk testing laboratories. This advanced milk analyzer machine delivers fast and reliable milk quality testing including FAT, SNF, Protein, Lactose, Added Water, Density, Temperature and Conductivity analysis. The machine provides accurate milk testing results within seconds and improves dairy collection efficiency. Ideal for professional dairy testing operations across Sri Ganganagar, Bikaner, Hanumangarh, Suratgarh and Rajasthan.",
 
@@ -6237,29 +6985,205 @@ moreDetails: cld(
     "https://res.cloudinary.com/dddhtbuzs/image/upload/v1788506854/ADVANCE_MILK_ANALYZER_MaX-Book.webp"
   ),
 
-  features: [
-    { id: "14A", key: "Brand", value: "Advance" },
-    { id: "14B", key: "Model Name", value: "Advance Bond Machine" },
-    { id: "14C", key: "Equipment Type", value: "Milk Analyzer & Milk Collection Machine" },
-    { id: "14D", key: "Milk Fat Testing", value: "Available" },
-    { id: "14E", key: "SNF Testing", value: "Available" },
-    { id: "14F", key: "CLR Testing", value: "Available" },
-    { id: "14G", key: "DPU", value: "Inbuilt Data Processing Unit" },
-    { id: "14H", key: "Milk Ultrasonic Stirrer", value: "Included" },
-    { id: "14I", key: "Weighing Scale", value: "Supported" },
-    { id: "14J", key: "Battery Backup", value: "Inbuilt" },
-    { id: "14K", key: "Printer Type", value: "Inbuilt Thermal Printer" },
-    { id: "14L", key: "Display", value: "Digital LCD Display" },
-    { id: "14M", key: "Connectivity", value: "USB / Serial Port" },
-    { id: "14N", key: "Power Supply", value: "220V AC / 12V DC" },
-    { id: "14O", key: "Phase", value: "Single Phase" },
-    { id: "14P", key: "Machine Body Material", value: "Metal Body" },
-    { id: "14Q", key: "Usage/Application", value: "Milk Collection Center & Dairy Farms" },
-    { id: "14R", key: "Country of Origin", value: "Made in India" },
-    { id: "14S", key: "Weight", value: "6 kg" },
-    { id: "14T", key: "Price", value: "₹ 50,000" }
-  ],
-
+features: [
+  {
+    id: "14A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "14B",
+    key: "Model Name",
+    value: "Advance Bond Machine",
+  },
+  {
+    id: "14C",
+    key: "Product Type",
+    value: "Milk Analyzer with Milk Collection System",
+  },
+  {
+    id: "14D",
+    key: "Equipment Type",
+    value: "Milk Analyzer and Milk Collection Machine",
+  },
+  {
+    id: "14E",
+    key: "Milk Testing Parameters",
+    value: "FAT, SNF, and CLR",
+  },
+  {
+    id: "14F",
+    key: "Data Processing Unit",
+    value: "Inbuilt DPU",
+  },
+  {
+    id: "14G",
+    key: "Milk Stirring System",
+    value: "Ultrasonic Milk Stirrer Included",
+  },
+  {
+    id: "14H",
+    key: "Weighing Scale",
+    value: "Supported",
+  },
+  {
+    id: "14I",
+    key: "Battery Backup",
+    value: "Inbuilt",
+  },
+  {
+    id: "14J",
+    key: "Printer",
+    value: "Inbuilt Thermal Printer",
+  },
+  {
+    id: "14K",
+    key: "Display",
+    value: "Digital LCD Display",
+  },
+  {
+    id: "14L",
+    key: "Connectivity",
+    value: "USB / Serial Port",
+  },
+  {
+    id: "14M",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "14N",
+    key: "Phase",
+    value: "Single Phase",
+  },
+  {
+    id: "14O",
+    key: "Machine Body Material",
+    value: "Metal Body",
+  },
+  {
+    id: "14P",
+    key: "Usage",
+    value: "Milk Collection and Dairy Operations",
+  },
+  {
+    id: "14Q",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+],
+specsTable: [
+  {
+    label: "Brand",
+    value: "Advance",
+  },
+  {
+    label: "Model",
+    value: "Advance Bond Machine",
+  },
+  {
+    label: "Equipment Type",
+    value: "Milk Analyzer and Milk Collection Machine",
+  },
+  {
+    label: "Milk Testing Parameters",
+    value: "FAT, SNF, and CLR",
+  },
+  {
+    label: "Data Processing Unit",
+    value: "Inbuilt DPU",
+  },
+  {
+    label: "Stirring System",
+    value: "Ultrasonic Milk Stirrer",
+  },
+  {
+    label: "Weighing Scale",
+    value: "Supported",
+  },
+  {
+    label: "Battery Backup",
+    value: "Inbuilt",
+  },
+  {
+    label: "Printer",
+    value: "Inbuilt Thermal Printer",
+  },
+  {
+    label: "Display",
+    value: "Digital LCD Display",
+  },
+  {
+    label: "Connectivity",
+    value: "USB / Serial Port",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Phase",
+    value: "Single Phase",
+  },
+  {
+    label: "Body Material",
+    value: "Metal",
+  },
+  {
+    label: "Weight",
+    value: "6 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Price",
+    value: "₹50,000",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for milk quality testing, weighing, and recording milk collection data from suppliers.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy operators test milk composition and manage daily milk collection records.",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Supports milk testing, weighing, and data processing during cooperative milk procurement.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to test and record milk quality and quantity during procurement operations.",
+  },
+  {
+    name: "Village Dairy Centres",
+    usage:
+      "Helps manage milk testing and collection records at village-level dairy facilities.",
+  },
+  {
+    name: "Bulk Milk Collection Units",
+    usage:
+      "Suitable for milk testing, weighing, and recording data at bulk collection facilities.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Can support incoming milk quality checks and collection data management.",
+  },
+  {
+    name: "Private Dairy Businesses",
+    usage:
+      "Useful for dairy businesses managing milk testing, weighing, and supplier records.",
+  },
+],
   desc:
     "The Advance Bond Machine is a high-performance milk analyzer and milk collection system designed for dairy farms and milk collection centers. It supports accurate milk fat testing, SNF testing, CLR testing, inbuilt DPU, milk ultrasonic stirring, weighing scale integration, battery backup, and instant thermal printing for smooth and efficient dairy operations.",
 
@@ -6286,41 +7210,235 @@ moreDetails: cld(
 
   price: "49,500",
 
-  features: [
-    { id: "15A", key: "Brand", value: "Advance" },
-    { id: "15B", key: "Model Name", value: "Advance Milk Bond Machine" },
-    { id: "15C", key: "Category", value: "Milk Analyzer Machine" },
-    { id: "15D", key: "Technology", value: "Ultrasonic Milk Analysis" },
-    { id: "15E", key: "Milk Fat Testing", value: "Available" },
-    { id: "15F", key: "SNF Testing", value: "Available" },
-    { id: "15G", key: "CLR Testing", value: "Available" },
-    { id: "15H", key: "Density Testing", value: "Available" },
-    { id: "15I", key: "Protein Testing", value: "Available" },
-    { id: "15J", key: "Added Water Detection", value: "Available" },
-    { id: "15K", key: "Lactose Calculation", value: "Available" },
-    { id: "15L", key: "Milk Sample Volume", value: "20 ml" },
-    { id: "15M", key: "Testing Time", value: "Approx. 40 Seconds" },
-    { id: "15N", key: "Accuracy", value: "High Precision" },
-    { id: "15O", key: "Data Processing Unit", value: "Inbuilt DPU" },
-    { id: "15P", key: "Ultrasonic Milk Stirrer", value: "Inbuilt" },
-    { id: "15Q", key: "Thermal Printer", value: "Inbuilt High-Speed Printer" },
-    { id: "15R", key: "Printer Paper", value: "2 Inch Thermal Roll" },
-    { id: "15S", key: "Battery", value: "Rechargeable Inbuilt Battery" },
-    { id: "15T", key: "Display", value: "Digital LCD Display" },
-    { id: "15U", key: "Keyboard", value: "Soft Touch Keypad" },
-    { id: "15V", key: "Connectivity", value: "USB / Serial (RS232)" },
-    { id: "15W", key: "Weighing Scale", value: "Compatible" },
-    { id: "15X", key: "Power Supply", value: "220V AC / 12V DC" },
-    { id: "15Y", key: "Power Consumption", value: "Low Power" },
-    { id: "15Z", key: "Machine Body", value: "Heavy Duty Metal Body" },
-    { id: "15AA", key: "Application", value: "Milk Collection Centers, Dairy Farms & Dairy Societies" },
-    { id: "15AB", key: "Milk Type", value: "Cow Milk, Buffalo Milk & Mixed Milk" },
-    { id: "15AC", key: "Country of Origin", value: "Made in India" },
-    { id: "15AD", key: "Approx. Weight", value: "6 Kg" },
-    { id: "15AE", key: "Warranty", value: "1 Year Manufacturer Warranty*" },
-    { id: "15AF", key: "Price", value: "₹49,500" }
-  ],
-
+features: [
+  {
+    id: "15A",
+    key: "Brand",
+    value: "Advance",
+  },
+  {
+    id: "15B",
+    key: "Model Name",
+    value: "Advance Milk Bond Machine",
+  },
+  {
+    id: "15C",
+    key: "Product Type",
+    value: "Ultrasonic Milk Analyzer with Data Processing Unit",
+  },
+  {
+    id: "15D",
+    key: "Technology",
+    value: "Ultrasonic Milk Analysis",
+  },
+  {
+    id: "15E",
+    key: "Milk Parameters Tested",
+    value:
+      "FAT, SNF, CLR, Density, Protein, Added Water, and Lactose",
+  },
+  {
+    id: "15F",
+    key: "Data Processing Unit",
+    value: "Inbuilt DPU",
+  },
+  {
+    id: "15G",
+    key: "Milk Stirrer",
+    value: "Inbuilt Ultrasonic Milk Stirrer",
+  },
+  {
+    id: "15H",
+    key: "Printer",
+    value: "Inbuilt High-Speed Thermal Printer",
+  },
+  {
+    id: "15I",
+    key: "Display",
+    value: "Digital LCD Display",
+  },
+  {
+    id: "15J",
+    key: "Keyboard",
+    value: "Soft Touch Keypad",
+  },
+  {
+    id: "15K",
+    key: "Battery",
+    value: "Rechargeable Inbuilt Battery",
+  },
+  {
+    id: "15L",
+    key: "Connectivity",
+    value: "USB / Serial (RS232)",
+  },
+  {
+    id: "15M",
+    key: "Weighing Scale",
+    value: "Compatible",
+  },
+  {
+    id: "15N",
+    key: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    id: "15O",
+    key: "Machine Body",
+    value: "Heavy-Duty Metal Body",
+  },
+  {
+    id: "15P",
+    key: "Milk Compatibility",
+    value: "Cow Milk, Buffalo Milk, and Mixed Milk",
+  },
+  {
+    id: "15Q",
+    key: "Country of Origin",
+    value: "Made in India",
+  },
+  {
+    id: "15R",
+    key: "Warranty",
+    value: "1 Year Manufacturer Warranty",
+  },
+],
+specsTable: [
+  {
+    label: "Brand",
+    value: "Advance",
+  },
+  {
+    label: "Model",
+    value: "Advance Milk Bond Machine",
+  },
+  {
+    label: "Technology",
+    value: "Ultrasonic Milk Analysis",
+  },
+  {
+    label: "Milk Parameters",
+    value: "FAT, SNF, CLR, Density, Protein, Added Water, and Lactose",
+  },
+  {
+    label: "Milk Sample Volume",
+    value: "20 ml",
+  },
+  {
+    label: "Testing Time",
+    value: "Approximately 40 Seconds",
+  },
+  {
+    label: "Data Processing Unit",
+    value: "Inbuilt DPU",
+  },
+  {
+    label: "Milk Stirrer",
+    value: "Inbuilt Ultrasonic Milk Stirrer",
+  },
+  {
+    label: "Printer",
+    value: "Inbuilt High-Speed Thermal Printer",
+  },
+  {
+    label: "Printer Paper",
+    value: "2 Inch Thermal Roll",
+  },
+  {
+    label: "Display",
+    value: "Digital LCD Display",
+  },
+  {
+    label: "Keyboard",
+    value: "Soft Touch Keypad",
+  },
+  {
+    label: "Battery",
+    value: "Rechargeable Inbuilt Battery",
+  },
+  {
+    label: "Connectivity",
+    value: "USB / Serial (RS232)",
+  },
+  {
+    label: "Weighing Scale",
+    value: "Compatible",
+  },
+  {
+    label: "Power Supply",
+    value: "220V AC / 12V DC",
+  },
+  {
+    label: "Power Consumption",
+    value: "Low Power",
+  },
+  {
+    label: "Machine Body",
+    value: "Heavy-Duty Metal",
+  },
+  {
+    label: "Milk Type",
+    value: "Cow Milk, Buffalo Milk, and Mixed Milk",
+  },
+  {
+    label: "Weight",
+    value: "Approximately 6 kg",
+  },
+  {
+    label: "Country of Origin",
+    value: "India",
+  },
+  {
+    label: "Warranty",
+    value: "1 Year Manufacturer Warranty*",
+  },
+  {
+    label: "Price",
+    value: "₹49,500",
+  },
+],
+applications: [
+  {
+    name: "Milk Collection Centres",
+    usage:
+      "Used for testing milk quality, recording milk data, and printing test results during collection.",
+  },
+  {
+    name: "Dairy Farms",
+    usage:
+      "Helps dairy farmers analyze milk composition and maintain routine milk quality records.",
+  },
+  {
+    name: "Dairy Cooperative Societies",
+    usage:
+      "Supports milk testing and data processing during milk procurement from cooperative members.",
+  },
+  {
+    name: "Milk Procurement Centres",
+    usage:
+      "Used to analyze milk parameters and record supplier milk details during procurement.",
+  },
+  {
+    name: "Village Dairy Centres",
+    usage:
+      "Helps manage milk quality testing and collection records at village-level dairy facilities.",
+  },
+  {
+    name: "Bulk Milk Collection Units",
+    usage:
+      "Suitable for routine milk analysis and recording at bulk milk collection facilities.",
+  },
+  {
+    name: "Dairy Processing Plants",
+    usage:
+      "Can support incoming milk quality checks and routine composition analysis.",
+  },
+  {
+    name: "Dairy Testing Laboratories",
+    usage:
+      "Used for routine analysis of milk samples and checking multiple milk quality parameters.",
+  },
+],
   desc:
     "Advance Milk Bond Machine is a high-performance milk analyzer and milk collection machine designed for dairy farms, milk collection centers, dairy societies, and cooperatives. It provides accurate Fat, SNF, CLR, Density, Protein, Lactose and Added Water testing using advanced ultrasonic technology. The machine features an inbuilt Data Processing Unit (DPU), ultrasonic milk stirrer, high-speed thermal printer, rechargeable battery, weighing scale compatibility, USB connectivity, and a user-friendly LCD display. Built with a durable metal body, it ensures fast, reliable, and efficient milk testing while improving dairy automation and milk collection operations.",
 
