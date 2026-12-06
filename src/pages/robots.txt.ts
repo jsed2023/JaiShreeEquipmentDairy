@@ -1,4 +1,3 @@
-
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = () => {
@@ -9,7 +8,8 @@ Disallow: /private/
 Disallow: /admin/
 
 Sitemap: https://jaishreeequipmentdairy.co.in/sitemap.xml
-`.trim();
+Sitemap: https://jaishreeequipmentdairy.co.in/deleted-sitemap.xml
+  `.trim();
 
   return new Response(robotsTxt, {
     headers: {
