@@ -20,7 +20,7 @@ export type SiteConfig = {
 export const siteConfig = {
   name: "Jai Shree Equipment Dairy",
   description:
-    "Jai Shree Equipment Dairy, established in 2020, offers quality milk analyzer machines, milk testing equipment and automatic milk collection units in Sri Ganganagar, Rajasthan.",
+    "Established in 2020 by Akshay Choudhary, Sri Ganganagar-based Jai Shree Equipment Dairy supplies milk testing machines and dairy equipment across Rajasthan.",
   url: "https://jaishreeequipmentdairy.co.in",
   navItems: [
     {
