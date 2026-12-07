@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
-
+import llms from "astro-llms-md";
 const packageData = JSON.parse(
   fs.readFileSync(new URL("./package.json", import.meta.url), "utf8"),
 );
@@ -16,7 +16,7 @@ export default defineConfig({
     format: "file",
   },
 
-  integrations: [react()],
+  integrations: [react(),llms(),],
 
   vite: {
     plugins: [tailwindcss()],
