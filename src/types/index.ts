@@ -60,7 +60,11 @@ export interface ModalData {
 // FEATURES
 // =========================
 
-export interface Features {
+// =========================
+// FEATURES
+// =========================
+
+export interface FeatureRow {
   id: string;
   key: string;
   value: string;
@@ -84,6 +88,10 @@ export interface SpecsRow {
   label: string;
   value: string;
 }
+export interface ApplicationRow {
+  name: string;
+  usage: string;
+}
 
 export interface Products {
   id: number;
@@ -98,7 +106,7 @@ export interface Products {
   price: string;
   desc: string;
   images: ImagesData[];
-  features: Features[];
+  features: FeatureRow[];
   moreDetails?: string;
   updatedAt?: string;
   specsTable?: SpecsTable;
