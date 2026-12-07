@@ -1,16 +1,17 @@
 
 import { useState } from "react";
 
-import type { ModalData } from "@/types";
+import type {
+  ModalData,
+  SpecsRow,
+  ApplicationRow,
+  FeatureRow,
+} from "@/types";
 
 import ImageSlider from "@/components/imageSlider";
 import BuyNowModal from "@/components/buyNowModal";
 
 import { creamSeparatorMachine } from "@/config/products";
-
-import { MdOutlineAutoAwesome } from "react-icons/md";
-import { CgDetailsMore } from "react-icons/cg";
-import { RiMoneyRupeeCircleLine } from "react-icons/ri";
 
 interface ProductDetailProps {
   productSlug: string;
@@ -28,10 +29,6 @@ type TabName = (typeof tabs)[number];
 export default function ProductDetail({
   productSlug,
 }: ProductDetailProps) {
-  // =========================
-  // STATE
-  // =========================
-
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<TabName>("Features");
 
@@ -42,21 +39,19 @@ export default function ProductDetail({
     equipmentPrice: "",
   });
 
-  // =========================
-  // PRODUCT
-  // =========================
+  // Find product by URL slug
 
-  const normalizedSlug = decodeURIComponent(productSlug).toLowerCase();
+  const normalizedSlug = decodeURIComponent(productSlug)
+    .trim()
+    .toLowerCase();
 
   const allDairyEquipments = creamSeparatorMachine;
 
   const product = allDairyEquipments.find(
-    (item) => item.url.toLowerCase() === normalizedSlug
+    (item) => item.url.trim().toLowerCase() === normalizedSlug
   );
 
-  // =========================
-  // PRODUCT NOT FOUND
-  // =========================
+  // Product not found
 
   if (!product) {
     return (
@@ -79,12 +74,18 @@ export default function ProductDetail({
     );
   }
 
-  // =========================
-  // PREVIOUS / NEXT PRODUCT
-  // =========================
+  // Product data
+
+  const features: FeatureRow[] = product.features ?? [];
+
+  const specifications: SpecsRow[] = product.specsTable ?? [];
+
+  const applications: ApplicationRow[] = product.applications ?? [];
+
+  // Previous and next products
 
   const currentIndex = allDairyEquipments.findIndex(
-    (item) => item.url.toLowerCase() === product.url.toLowerCase()
+    (item) => item.url.trim().toLowerCase() === product.url.trim().toLowerCase()
   );
 
   const prevProduct =
@@ -98,21 +99,13 @@ export default function ProductDetail({
       ? allDairyEquipments[currentIndex + 1]
       : null;
 
-  // =========================
-  // APPLICATIONS
-  // =========================
+  // Close modal
 
-  const applications =
-    "applications" in product &&
-    Array.isArray(product.applications)
-      ? product.applications
-      : [];
+  const onClose = () => {
+    setIsOpen(false);
+  };
 
-  // =========================
-  // MODAL HANDLERS
-  // =========================
-
-  const onClose = () => setIsOpen(false);
+  // Buy Now
 
   const handleBuyNow = () => {
     setModalData({
@@ -125,22 +118,22 @@ export default function ProductDetail({
     setIsOpen(true);
   };
 
+  // Technical Details
+
   const handleTechnicalDetails = () => {
     if (!product.moreDetails) return;
 
     setModalData({
       modalType: "GMD",
-      equipmentImage: product.moreDetails,
       equipmentName: product.name,
+      equipmentImage: product.moreDetails,
       equipmentPrice: "",
     });
 
     setIsOpen(true);
   };
 
-  // =========================
-  // PREVIOUS / NEXT URLS
-  // =========================
+  // Product navigation URLs
 
   const prevUrl = prevProduct
     ? `/dairy-equipment/${prevProduct.url}`
@@ -150,17 +143,13 @@ export default function ProductDetail({
     ? `/dairy-equipment/${nextProduct.url}`
     : undefined;
 
-  // =========================
-  // RENDER
-  // =========================
-
   return (
     <div className="mb-10">
       <section
         key={product.id}
-        className="flex flex-col gap-y-10 rounded-md bg-[rgb(244,244,245)] py-4 dark:bg-[#27272a] sm:p-4"
+        className="flex flex-col gap-y-10 rounded-md py-4 dark:bg-[#27272a] sm:p-4"
       >
-        {/* PRODUCT TITLE */}
+        {/* PRODUCT HEADER */}
 
         <div className="flex flex-col gap-y-4">
           <div className="mx-auto inline-flex max-w-[95%] items-center justify-center rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-2.5 backdrop-blur-sm">
@@ -177,7 +166,8 @@ export default function ProductDetail({
         {/* IMAGE AND PRODUCT DETAILS */}
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* IMAGE */}
+
+          {/* PRODUCT IMAGE */}
 
           <div className="lg:col-span-4">
             <div className="sticky top-24">
@@ -190,28 +180,23 @@ export default function ProductDetail({
 
           {/* PRODUCT INFORMATION */}
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-8">
             <h2 className="text-3xl font-bold">
               {product.name}
             </h2>
 
             <div className="mt-3 flex flex-wrap items-center gap-4">
-              {/* PRICE */}
-
               <p className="text-2xl font-bold text-blue-600 sm:text-3xl">
                 {product.price
                   ? `₹ ${product.price}`
                   : "Get Best Price"}
               </p>
 
-              {/* BUY NOW */}
-
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
+                className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
               >
-                <RiMoneyRupeeCircleLine className="text-xl" />
                 Buy Now
               </button>
             </div>
@@ -222,162 +207,213 @@ export default function ProductDetail({
           </div>
         </div>
 
-        {/* FIXED PRICE */}
+        {/* FIXED RATE */}
 
-        <p className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-2.5 text-base font-semibold text-purple-700 backdrop-blur-sm dark:text-purple-300">
-          <MdOutlineAutoAwesome className="animate-pulse text-xl text-purple-600 dark:text-purple-400" />
-
-          <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent">
+        <div className="flex flex-wrap items-center justify-center gap-3 rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-3 text-center backdrop-blur-sm">
+          <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text font-semibold text-transparent">
             Fixed Rate. No Bargaining.
           </span>
 
-          <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text font-semibold text-transparent">
             कीमत तय है। मोलभाव नहीं होगा।
           </span>
-        </p>
+        </div>
 
-        {/* PRODUCT INFORMATION TABS */}
+        {/* PRODUCT TABS */}
 
-        <section className="mt-4">
-          {/* TAB NAVIGATION */}
+        <div className="mt-6">
 
-          <div className="mb-6 w-full border-b border-gray-200 dark:border-zinc-700">
-            <div className="grid w-full grid-cols-4">
-              {tabs.map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  aria-pressed={activeTab === tab}
-                  className={`w-full border-b-2 px-1 py-4 text-center text-[10px] font-semibold transition-colors sm:px-3 sm:text-sm md:text-base ${
-                    activeTab === tab
-                      ? "border-blue-600 text-blue-600 dark:text-blue-400"
-                      : "border-transparent text-gray-500 hover:border-gray-300 hover:text-blue-600 dark:text-gray-400"
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
+          {/* TAB BUTTONS */}
+
+          <div className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                aria-selected={activeTab === tab}
+                role="tab"
+                className={`rounded-t-lg px-3 py-3 text-sm font-semibold transition-colors sm:text-base ${
+                  activeTab === tab
+                    ? "border-b-2 border-blue-600 bg-blue-100 text-blue-700 dark:bg-zinc-700 dark:text-blue-400"
+                    : "text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-zinc-700"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
 
-          {/* 1. FEATURES */}
+          {/* TAB CONTENT */}
 
-          {activeTab === "Features" && (
-            product.features.length > 0 ? (
-              <div className="w-full overflow-hidden rounded-2xl border border-gray-300 dark:border-zinc-600">
-                <table className="w-full border-collapse text-left">
-                  <tbody>
-                    {product.features.map((feature, index) => (
-                      <tr
-                        key={`${product.id}-feature-${feature.id}-${index}`}
-                        className={
-                          index !== product.features.length - 1
-                            ? "border-b border-gray-200 dark:border-zinc-700"
-                            : ""
-                        }
-                      >
-                        <th className="w-1/3 bg-gray-100 px-3 py-3 text-sm font-semibold text-gray-900 dark:bg-zinc-800 dark:text-gray-100 sm:px-4 sm:text-base">
-                          {feature.key}
-                        </th>
+          <div
+            className="mt-6 min-h-40"
+            role="tabpanel"
+          >
 
-                        <td className="bg-white px-3 py-3 text-sm text-slate-700 dark:bg-zinc-900 dark:text-gray-300 sm:px-4 sm:text-base">
-                          {feature.value}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            {/* FEATURES TAB */}
+
+            {activeTab === "Features" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Features
+                </h2>
+
+                {features.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                      <thead>
+                        <tr className="bg-gray-200 dark:bg-zinc-700">
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Feature
+                          </th>
+
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Value
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {features.map((feature: FeatureRow) => (
+                          <tr key={feature.id}>
+                            <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                              {feature.key}
+                            </td>
+
+                            <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                              {feature.value}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Product features are currently unavailable.
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className="py-8 text-center text-gray-500">
-                Features not available.
-              </p>
-            )
-          )}
+            )}
 
-          {/* 2. SPECIFICATIONS */}
+            {/* SPECIFICATIONS TAB */}
 
-          {activeTab === "Specifications" && (
-            product.specsTable && product.specsTable.length > 0 ? (
-              <div className="w-full overflow-hidden rounded-xl border border-gray-300 dark:border-zinc-600">
-                <table className="w-full border-collapse text-left">
-                  <tbody>
-                    {product.specsTable.map((spec, index) => (
-                      <tr
-                        key={`${product.id}-spec-${index}`}
-                        className="border-b border-gray-200 last:border-0 dark:border-zinc-700"
-                      >
-                        <th className="w-1/3 bg-gray-100 p-3 font-semibold text-gray-800 dark:bg-zinc-800 dark:text-gray-200">
-                          {spec.label}
-                        </th>
+            {activeTab === "Specifications" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Technical Specifications
+                </h2>
 
-                        <td className="p-3 text-gray-700 dark:text-gray-300">
-                          {spec.value}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                {specifications.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                      <thead>
+                        <tr className="bg-gray-200 dark:bg-zinc-700">
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Specification
+                          </th>
+
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Details
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {specifications.map((row: SpecsRow, index: number) => (
+                          <tr key={`${row.label}-${index}`}>
+                            <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                              {row.label}
+                            </td>
+
+                            <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                              {row.value}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Specifications are currently unavailable.
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className="py-8 text-center text-gray-500">
-                Technical specifications not available.
-              </p>
-            )
-          )}
+            )}
 
-          {/* 3. DESCRIPTION */}
+            {/* DESCRIPTION TAB */}
 
-          {activeTab === "Description" && (
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 leading-7 text-gray-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-gray-300">
-              {product.desc || "Description not available."}
-            </div>
-          )}
+            {activeTab === "Description" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Description
+                </h2>
 
-          {/* 4. APPLICATIONS */}
-
-          {activeTab === "Applications" && (
-            applications.length > 0 ? (
-              <div className="w-full overflow-hidden rounded-xl border border-gray-300 dark:border-zinc-600">
-                <table className="w-full border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-gray-200 dark:border-zinc-700">
-                      <th className="w-1/3 bg-gray-100 px-3 py-3 font-bold text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
-                        Application
-                      </th>
-
-                      <th className="bg-gray-100 px-3 py-3 font-bold text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
-                        Usage
-                      </th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {applications.map((application, index) => (
-                      <tr
-                        key={`${product.id}-application-${index}`}
-                        className="border-b border-gray-200 last:border-0 dark:border-zinc-700"
-                      >
-                        <th className="w-1/3 bg-gray-100 px-3 py-3 font-semibold text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
-                          {application.name}
-                        </th>
-
-                        <td className="bg-white px-3 py-3 text-gray-700 dark:bg-zinc-900 dark:text-gray-300">
-                          {application.usage}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="rounded-lg bg-white p-5 leading-7 text-stone-700 shadow-sm dark:bg-zinc-800 dark:text-gray-300">
+                  {product.desc ? (
+                    <p className="whitespace-pre-line">
+                      {product.desc}
+                    </p>
+                  ) : (
+                    <p>
+                      Product description is currently unavailable.
+                    </p>
+                  )}
+                </div>
               </div>
-            ) : (
-              <p className="py-8 text-center text-gray-500">
-                Applications not available.
-              </p>
-            )
-          )}
-        </section>
+            )}
+
+            {/* APPLICATIONS TAB */}
+
+            {activeTab === "Applications" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Applications
+                </h2>
+
+                {applications.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                      <thead>
+                        <tr className="bg-gray-200 dark:bg-zinc-700">
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Application
+                          </th>
+
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Usage
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {applications.map(
+                          (application: ApplicationRow, index: number) => (
+                            <tr key={`${application.name}-${index}`}>
+                              <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                                {application.name}
+                              </td>
+
+                              <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                                {application.usage}
+                              </td>
+                            </tr>
+                          )
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Product applications are currently unavailable.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
 
         {/* ACTION BUTTONS */}
 
@@ -386,9 +422,8 @@ export default function ProductDetail({
             <button
               type="button"
               onClick={handleTechnicalDetails}
-              className="inline-flex w-48 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
+              className="w-48 rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-blue-700"
             >
-              <CgDetailsMore className="text-xl" />
               Technical Details
             </button>
           )}
@@ -396,9 +431,8 @@ export default function ProductDetail({
           <button
             type="button"
             onClick={handleBuyNow}
-            className="inline-flex w-48 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 font-semibold text-black transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
+            className="w-48 rounded-lg border border-gray-300 bg-white px-4 py-3 font-semibold text-black transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
           >
-            <RiMoneyRupeeCircleLine className="text-xl" />
             Buy Now
           </button>
         </div>
@@ -418,9 +452,8 @@ export default function ProductDetail({
             </h3>
 
             <p>
-              {product.name} is designed to improve dairy operations
-              by providing reliable performance, accurate results,
-              and easy operation.
+              {product.name} is designed to support dairy operations
+              through its specified features and functionality.
             </p>
           </div>
 
@@ -430,9 +463,9 @@ export default function ProductDetail({
             </h3>
 
             <p>
-              {product.name} offers high accuracy, durable construction,
-              low maintenance, and is suitable for dairy farms, milk
-              collection centres, and cooperative societies.
+              {product.name} is designed for its intended dairy
+              application and can be selected according to your
+              equipment requirements.
             </p>
           </div>
 
@@ -442,9 +475,9 @@ export default function ProductDetail({
             </h3>
 
             <p>
-              Yes, {product.name} is ideal for commercial dairy applications
-              and can be used in milk collection centres, dairy plants,
-              and private dairies.
+              Please check the product specifications and application
+              requirements to confirm its suitability for your
+              commercial operation.
             </p>
           </div>
 
@@ -454,8 +487,8 @@ export default function ProductDetail({
             </h3>
 
             <p>
-              Yes, we provide installation guidance, technical support,
-              and after-sales service for {product.name}.
+              Contact us for information about installation guidance,
+              technical support, and after-sales service for {product.name}.
             </p>
           </div>
         </div>
@@ -468,14 +501,15 @@ export default function ProductDetail({
         aria-label="Product navigation"
       >
         <div className="flex w-full items-center justify-between">
+
           {/* PREVIOUS */}
 
           {prevProduct && prevUrl ? (
             <a
               href={prevUrl}
-              className="inline-flex items-center rounded-md bg-blue-100 px-3 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
+              className="rounded-md bg-blue-100 px-3 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
             >
-              ← Previous
+              Previous
             </a>
           ) : (
             <div />
@@ -486,9 +520,9 @@ export default function ProductDetail({
           {nextProduct && nextUrl ? (
             <a
               href={nextUrl}
-              className="inline-flex items-center rounded-md bg-purple-100 px-3 py-2 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
+              className="rounded-md bg-purple-100 px-3 py-2 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
             >
-              Next →
+              Next
             </a>
           ) : (
             <div />

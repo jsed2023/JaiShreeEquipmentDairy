@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import type { FormEvent } from "react";
+
 import { spareParts } from "@/config/spareparts";
 
 type SparePart = (typeof spareParts)[number];
@@ -32,9 +34,10 @@ export default function SparePartDetail({
 
   const qty = Number(quantity);
 
-  const totalPrice = hasPrice && Number.isInteger(qty) && qty >= 1
-    ? unitPrice * qty
-    : null;
+  const validQuantity = Number.isInteger(qty) && qty >= 1;
+
+  const totalPrice =
+    hasPrice && validQuantity ? unitPrice * qty : null;
 
   // Indian currency formatting
   const formatPrice = (price: number) =>
@@ -45,10 +48,10 @@ export default function SparePartDetail({
     }).format(price);
 
   // WhatsApp form submission
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!Number.isInteger(qty) || qty < 1) {
+    if (!validQuantity) {
       alert("Please enter a valid quantity.");
       return;
     }
@@ -111,33 +114,26 @@ Jai Shree Equipment Dairy
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100">
-
+    <main className="min-h-screen bg-linear-to-b from-slate-50 via-white to-slate-100">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
 
         {/* PRODUCT OVERVIEW */}
-
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
 
-          {/* Product Image */}
-
-          <div className="flex min-h-[320px] items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:min-h-[480px]">
-
+          {/* PRODUCT IMAGE */}
+          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:min-h-120">
             <img
               src={product.photo}
               alt={product.alt || product.name}
               title={product.name}
-              className="max-h-[440px] w-full object-contain"
+              className="w-full object-contain sm:min-h-120"
               loading="eager"
               fetchPriority="high"
             />
-
           </div>
 
-          {/* Product Information */}
-
+          {/* PRODUCT INFORMATION */}
           <div className="flex flex-col justify-center">
-
             {product.category && (
               <span className="mb-4 inline-flex w-fit rounded-full bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-700">
                 {product.category}
@@ -165,7 +161,6 @@ Jai Shree Equipment Dairy
             </p>
 
             <div className="mt-6 space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
-
               {product.sku && (
                 <p className="text-sm text-slate-600">
                   <strong className="text-slate-900">SKU:</strong>{" "}
@@ -186,27 +181,21 @@ Jai Shree Equipment Dairy
                   {product.category}
                 </p>
               )}
-
             </div>
 
-            {/* Enquiry CTA */}
-
+            {/* ENQUIRY CTA */}
             <a
               href="#enquiry-form"
               className="mt-7 inline-flex w-fit items-center justify-center rounded-xl bg-green-600 px-7 py-3 font-bold text-white shadow-md transition hover:bg-green-700"
             >
               Enquire Now
             </a>
-
           </div>
-
         </div>
 
         {/* PRODUCT DESCRIPTION */}
-
         {product.description && (
           <section className="mt-14 rounded-3xl bg-white p-6 shadow-sm sm:p-9">
-
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
               Product Description
             </h2>
@@ -214,21 +203,17 @@ Jai Shree Equipment Dairy
             <p className="mt-5 whitespace-pre-line text-base leading-8 text-slate-600">
               {product.description}
             </p>
-
           </section>
         )}
 
         {/* KEY FEATURES */}
-
         {product.keyFeatures?.length > 0 && (
           <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm sm:p-9">
-
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
               Key Features
             </h2>
 
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-
               {product.keyFeatures.map((feature, index) => (
                 <li
                   key={index}
@@ -238,35 +223,27 @@ Jai Shree Equipment Dairy
                   <span>{feature}</span>
                 </li>
               ))}
-
             </ul>
-
           </section>
         )}
 
         {/* TECHNICAL SPECIFICATIONS */}
-
         {product.specifications &&
           Object.keys(product.specifications).length > 0 && (
             <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm sm:p-9">
-
               <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
                 Technical Specifications
               </h2>
 
               <div className="mt-6 overflow-x-auto">
-
                 <table className="w-full border-collapse text-left">
-
                   <tbody>
-
                     {Object.entries(product.specifications).map(
                       ([key, value]) => (
                         <tr
                           key={key}
                           className="border-b border-slate-200 last:border-0"
                         >
-
                           <th className="w-1/2 px-4 py-4 font-semibold text-slate-900">
                             {key}
                           </th>
@@ -274,30 +251,22 @@ Jai Shree Equipment Dairy
                           <td className="px-4 py-4 text-slate-600">
                             {String(value)}
                           </td>
-
                         </tr>
                       )
                     )}
-
                   </tbody>
-
                 </table>
-
               </div>
-
             </section>
           )}
 
         {/* ADDITIONAL PRODUCT INFORMATION */}
-
         <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm sm:p-9">
-
           <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
             Additional Product Information
           </h2>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-
             <div className="rounded-xl bg-slate-50 p-4">
               <p className="text-sm text-slate-500">Product Name</p>
               <p className="mt-1 font-semibold text-slate-900">
@@ -340,24 +309,18 @@ Jai Shree Equipment Dairy
                 </p>
               </div>
             )}
-
           </div>
-
         </section>
 
-        {/* COMPACT ENQUIRY FORM */}
-
+        {/* ENQUIRY FORM */}
         <section
           id="enquiry-form"
           className="mt-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-md sm:p-6"
         >
-
           <div className="mx-auto max-w-2xl">
 
-            {/* Form Heading */}
-
+            {/* FORM HEADING */}
             <div className="mb-5 text-center">
-
               <span className="rounded-full bg-sky-100 px-3 py-1.5 text-xs font-semibold text-sky-700">
                 Product Enquiry
               </span>
@@ -369,15 +332,12 @@ Jai Shree Equipment Dairy
               <p className="mt-2 text-sm text-slate-600">
                 Enter your details to enquire about this spare part.
               </p>
-
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3">
 
               {/* PRODUCT NAME */}
-
               <div>
-
                 <label
                   htmlFor="productName"
                   className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -392,15 +352,11 @@ Jai Shree Equipment Dairy
                   readOnly
                   className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-sm text-slate-700 outline-none"
                 />
-
               </div>
 
               {/* QUANTITY AND UNIT PRICE */}
-
               <div className="grid grid-cols-2 gap-3">
-
                 <div>
-
                   <label
                     htmlFor="quantity"
                     className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -418,11 +374,9 @@ Jai Shree Equipment Dairy
                     onChange={(e) => setQuantity(e.target.value)}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                   />
-
                 </div>
 
                 <div>
-
                   <label
                     htmlFor="unitPrice"
                     className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -441,30 +395,23 @@ Jai Shree Equipment Dairy
                     }
                     className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-sm text-slate-700"
                   />
-
                 </div>
-
               </div>
 
               {/* AUTOMATIC TOTAL PRICE */}
-
               <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-
                 <div className="flex items-center justify-between gap-3">
-
                   <div>
-
                     <p className="text-sm font-semibold text-slate-700">
                       Total Amount
                     </p>
 
                     <p className="mt-1 text-xs text-slate-500">
-                      {qty >= 1 && Number.isInteger(qty) ? qty : 0} ×{" "}
+                      {validQuantity ? qty : 0} ×{" "}
                       {hasPrice
                         ? formatPrice(unitPrice)
                         : "Price unavailable"}
                     </p>
-
                   </div>
 
                   <p className="text-xl font-bold text-green-700">
@@ -472,19 +419,15 @@ Jai Shree Equipment Dairy
                       ? formatPrice(totalPrice)
                       : "Price on Request"}
                   </p>
-
                 </div>
 
                 <p className="mt-2 text-xs text-slate-500">
                   Final price and availability will be confirmed on WhatsApp.
                 </p>
-
               </div>
 
               {/* CUSTOMER NAME */}
-
               <div>
-
                 <label
                   htmlFor="customerName"
                   className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -503,13 +446,10 @@ Jai Shree Equipment Dairy
                   onChange={(e) => setName(e.target.value)}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                 />
-
               </div>
 
               {/* MOBILE NUMBER */}
-
               <div>
-
                 <label
                   htmlFor="mobile"
                   className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -534,13 +474,10 @@ Jai Shree Equipment Dairy
                   }
                   className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                 />
-
               </div>
 
               {/* DELIVERY ADDRESS */}
-
               <div>
-
                 <label
                   htmlFor="address"
                   className="mb-1.5 block text-sm font-semibold text-slate-700"
@@ -559,16 +496,13 @@ Jai Shree Equipment Dairy
                   onChange={(e) => setAddress(e.target.value)}
                   className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                 />
-
               </div>
 
               {/* WHATSAPP SUBMIT */}
-
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-green-700 active:scale-[0.99]"
               >
-
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -580,34 +514,25 @@ Jai Shree Equipment Dairy
                 </svg>
 
                 Submit Enquiry on WhatsApp
-
               </button>
 
               <p className="text-center text-xs text-slate-500">
                 Your enquiry details will open in WhatsApp for confirmation.
               </p>
-
             </form>
-
           </div>
-
         </section>
 
         {/* BACK TO SPARE PARTS */}
-
         <div className="mt-10">
-
           <a
             href="/milk-testing-machine-spare-parts"
             className="inline-flex items-center gap-2 font-semibold text-sky-700 transition hover:text-sky-900"
           >
             ← Back to All Spare Parts
           </a>
-
         </div>
-
       </div>
-
     </main>
   );
 }

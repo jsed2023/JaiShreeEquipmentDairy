@@ -1,8 +1,10 @@
 
 import { useState } from "react";
 
-import type { ModalData, SpecsRow } from "@/types";
-
+import type {
+  ModalData,
+  SpecsRow,
+} from "@/types";
 import ImageSlider from "@/components/imageSlider";
 import BuyNowModal from "@/components/buyNowModal";
 
@@ -209,150 +211,190 @@ export default function ProductDetail({
           </span>
         </div>
 
-        {/* PRODUCT INFORMATION TABS */}
-
-        <section className="mt-4">
-          {/* TAB NAVIGATION */}
-
-          <div className="mb-6 w-full border-b border-gray-200 dark:border-zinc-700">
-            <div className="grid w-full grid-cols-4">
-              {tabs.map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  aria-pressed={activeTab === tab}
-                  className={`w-full border-b-2 px-1 py-4 text-center text-[10px] font-semibold transition-colors sm:px-3 sm:text-sm md:text-base ${
-                    activeTab === tab
-                      ? "border-blue-600 text-blue-600 dark:text-blue-400"
-                      : "border-transparent text-gray-500 hover:border-gray-300 hover:text-blue-600 dark:text-gray-400"
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
+       {/* PRODUCT TABS */}
+        <div className="mt-6">
+          {/* TAB BUTTONS */}
+          <div className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                aria-selected={activeTab === tab}
+                role="tab"
+                className={`rounded-t-lg px-3 py-3 text-sm font-semibold transition-colors sm:text-base ${
+                  activeTab === tab
+                    ? "border-b-2 border-blue-600 bg-blue-100 text-blue-700 dark:bg-zinc-700 dark:text-blue-400"
+                    : "text-gray-600 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-zinc-700"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
 
-          {/* 1. PRODUCT FEATURES */}
+          {/* TAB CONTENT */}
+          <div
+            className="mt-6 min-h-40"
+            role="tabpanel"
+          >
+            {/* FEATURES TAB */}
+            {activeTab === "Features" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Features
+                </h2>
 
-          {activeTab === "Features" && (
-            features.length > 0 ? (
-              <div className="w-full overflow-hidden rounded-2xl border border-gray-300 dark:border-zinc-600">
-                <table className="w-full border-collapse text-left">
-                  <tbody>
-                    {features.map((feature, index) => (
-                      <tr
-                        key={`${product.id}-feature-${index}`}
-                        className={
-                          index !== features.length - 1
-                            ? "border-b border-gray-200 dark:border-zinc-700"
-                            : ""
-                        }
-                      >
-                        <th className="w-1/3 bg-gray-100 px-3 py-3 text-sm font-semibold text-gray-900 dark:bg-zinc-800 dark:text-gray-100 sm:px-4 sm:text-base">
-                          {feature.key}
-                        </th>
-
-                        <td className="bg-white px-3 py-3 text-sm text-slate-700 dark:bg-zinc-900 dark:text-gray-300 sm:px-4 sm:text-base">
-                          {feature.value}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p className="py-8 text-center text-gray-500">
-                Features not available.
-              </p>
-            )
-          )}
-
-          {/* 2. TECHNICAL SPECIFICATIONS */}
-
-          {activeTab === "Specifications" && (
-            specifications.length > 0 ? (
-              <div className="w-full overflow-hidden rounded-xl border border-gray-300 dark:border-zinc-600">
-                <table className="w-full border-collapse text-left">
-                  <tbody>
-                    {specifications.map(
-                      (row: SpecsRow, index: number) => (
-                        <tr
-                          key={`${product.id}-technical-${index}`}
-                          className="border-b border-gray-200 last:border-0 dark:border-zinc-700"
-                        >
-                          <th className="w-1/3 bg-gray-100 p-3 font-semibold text-gray-800 dark:bg-zinc-800 dark:text-gray-200">
-                            {row.label}
+                {features.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                      <thead>
+                        <tr className="bg-gray-200 dark:bg-zinc-700">
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Feature
                           </th>
 
-                          <td className="bg-white p-3 text-gray-700 dark:bg-zinc-900 dark:text-gray-300">
-                            {row.value}
-                          </td>
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Value
+                          </th>
                         </tr>
-                      )
-                    )}
-                  </tbody>
-                </table>
+                      </thead>
+
+                      <tbody>
+                        {features.map((feature) => (
+                          <tr key={feature.id}>
+                            <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                              {feature.key}
+                            </td>
+
+                            <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                              {feature.value}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Product features are currently unavailable.
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className="py-8 text-center text-gray-500">
-                Technical specifications not available.
-              </p>
-            )
-          )}
+            )}
 
-          {/* 3. PRODUCT DESCRIPTION */}
+            {/* SPECIFICATIONS TAB */}
+            {activeTab === "Specifications" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Technical Specifications
+                </h2>
 
-          {activeTab === "Description" && (
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 leading-7 text-gray-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-gray-300">
-              {product.desc || "Description not available."}
-            </div>
-          )}
+                {specifications.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                      <thead>
+                        <tr className="bg-gray-200 dark:bg-zinc-700">
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Specification
+                          </th>
 
-          {/* 4. PRODUCT APPLICATIONS */}
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Details
+                          </th>
+                        </tr>
+                      </thead>
 
-          {activeTab === "Applications" && (
-            applications.length > 0 ? (
-              <div className="w-full overflow-hidden rounded-xl border border-gray-300 dark:border-zinc-600">
-                <table className="w-full border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-gray-200 dark:border-zinc-700">
-                      <th className="w-1/3 bg-gray-100 px-3 py-3 font-bold text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
-                        Application
-                      </th>
+                      <tbody>
+                        {specifications.map((row, index) => (
+                          <tr key={`${row.label}-${index}`}>
+                            <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                              {row.label}
+                            </td>
 
-                      <th className="bg-gray-100 px-3 py-3 font-bold text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
-                        Usage
-                      </th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {applications.map((application, index) => (
-                      <tr
-                        key={`${product.id}-application-${index}`}
-                        className="border-b border-gray-200 last:border-0 dark:border-zinc-700"
-                      >
-                        <th className="w-1/3 bg-gray-100 px-3 py-3 font-semibold text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
-                          {application.name}
-                        </th>
-
-                        <td className="bg-white px-3 py-3 text-gray-700 dark:bg-zinc-900 dark:text-gray-300">
-                          {application.usage}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                            <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                              {row.value}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Specifications are currently unavailable.
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className="py-8 text-center text-gray-500">
-                Applications not available.
-              </p>
-            )
-          )}
-        </section>
+            )}
+
+            {/* DESCRIPTION TAB */}
+            {activeTab === "Description" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Description
+                </h2>
+
+                <div className="rounded-lg bg-white p-5 leading-7 text-stone-700 shadow-sm dark:bg-zinc-800 dark:text-gray-300">
+                  {product.desc ? (
+                    <p className="whitespace-pre-line">
+                      {product.desc}
+                    </p>
+                  ) : (
+                    <p>
+                      Product description is currently unavailable.
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* APPLICATIONS TAB */}
+            {activeTab === "Applications" && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Applications
+                </h2>
+
+                {applications.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300 dark:border-zinc-600">
+                      <thead>
+                        <tr className="bg-gray-200 dark:bg-zinc-700">
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Application
+                          </th>
+
+                          <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
+                            Usage
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {applications.map((application, index) => (
+                          <tr key={`${application.name}-${index}`}>
+                            <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
+                              {application.name}
+                            </td>
+
+                            <td className="border border-gray-300 p-3 dark:border-zinc-600">
+                              {application.usage}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Product applications are currently unavailable.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
 
         {/* ACTION BUTTONS */}
 
