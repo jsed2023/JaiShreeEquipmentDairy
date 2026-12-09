@@ -229,7 +229,7 @@ export interface SparePart {
   category: string;
   stockStatus: string;
   warranty: string;
-
+  updatedAt: string;
   photo: string;
   alt: string;
 
