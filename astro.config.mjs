@@ -18,7 +18,7 @@ export default defineConfig({
   },
 
   integrations: [react(), sitemap({
-    changefreq:'daily',
+    changefreq:'weekly',
     priority:'0.9',
     serialize(item) {item.lastmod = new Date().tolSOString(); return item;},
   }), llms(),],
