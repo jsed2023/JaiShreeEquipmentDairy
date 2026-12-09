@@ -17,7 +17,11 @@ export default defineConfig({
     format: "file",
   },
 
-  integrations: [react(), sitemap(), llms(),],
+  integrations: [react(), sitemap({
+    changefreq:'daily',
+    priority:'0.9',
+    serialize(item) {item.lastmod = new date().tolsostring(); return item;},
+  }), llms(),],
 
   vite: {
     plugins: [tailwindcss()],
