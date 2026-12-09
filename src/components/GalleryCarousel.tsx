@@ -1,6 +1,6 @@
 
 import { Image } from "@/components/Image";
-import { cld } from "@/utils/cloudinary";
+import { cld, cldSrcSet } from "@/utils/cloudinary";
 
 const imageData = [
   {
@@ -37,64 +37,39 @@ const imageData = [
   },
 ] as const;
 
-const IMAGE_WIDTH = 320;
-const IMAGE_HEIGHT = 260;
+const IMAGE_WIDTH = 420;
+const IMAGE_HEIGHT = 340;
 
-// Responsive image widths, including high-density screens.
-const imageWidths = [320, 480, 640, 960];
+const imageWidths = [420, 640, 840, 1080];
 
-// Encode Cloudinary path segments safely.
-function encodeCloudinaryPath(path: string) {
-  return path
-    .split("/")
-    .map((segment) => {
-      try {
-        return encodeURIComponent(decodeURIComponent(segment));
-      } catch {
-        return encodeURIComponent(segment);
-      }
-    })
-    .join("/");
-}
+const imageOptions = {
+  height: IMAGE_HEIGHT,
+  crop: "pad" as const,
+  quality: "auto" as const,
+  format: "auto" as const,
+  background: "white",
+  trim: 10,
+};
 
-const images = imageData.map((item) => {
-  const safeSrc = encodeCloudinaryPath(item.src);
+const images = imageData.map((item) => ({
+  alt: item.alt,
 
-  const options = {
+  src: cld(item.src, {
+    ...imageOptions,
     width: IMAGE_WIDTH,
-    height: IMAGE_HEIGHT,
-    crop: "fit" as const,
-    quality: "auto" as const,
-    format: "auto" as const,
-  };
+  }),
 
-  return {
-    alt: item.alt,
-
-    src: cld(safeSrc, options),
-
-    srcSet: imageWidths
-      .map((width) => {
-        const height = Math.round(
-          (width * IMAGE_HEIGHT) / IMAGE_WIDTH
-        );
-
-        const url = cld(safeSrc, {
-          ...options,
-          width,
-          height,
-        });
-
-        return `${url} ${width}w`;
-      })
-      .join(", "),
-  };
-});
+  srcSet: cldSrcSet(
+    item.src,
+    imageWidths,
+    imageOptions
+  ),
+}));
 
 export default function GalleryCarousel() {
   return (
     <section
-      className="bg-linear-to-br from-sky-400 via-sky-100 to-sky-50 py-8"
+      className="bg-white py-10"
       aria-labelledby="company-gallery-title"
     >
       <h2
@@ -105,17 +80,17 @@ export default function GalleryCarousel() {
       </h2>
 
       <div
-        className="overflow-hidden"
+        className="overflow-hidden bg-white"
         aria-label="Dairy equipment product images"
       >
-        <div className="gallery-marquee-track flex w-max gap-8">
+        <div className="gallery-marquee-track flex w-max gap-6 motion-reduce:animate-none">
 
           {/* Original images */}
-          <div className="flex shrink-0 gap-8">
+          <div className="flex shrink-0 gap-6">
             {images.map((image) => (
               <div
                 key={image.alt}
-                className="flex w-80 shrink-0 items-center justify-center"
+                className="flex h-85 w-105 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2"
               >
                 <Image
                   src={image.src}
@@ -124,34 +99,9 @@ export default function GalleryCarousel() {
                   width={IMAGE_WIDTH}
                   height={IMAGE_HEIGHT}
                   loading="lazy"
-                  sizes="320px"
+                  sizes="(max-width: 640px) 90vw, 420px"
                   decoding="async"
-                  className="max-h-[260px] max-w-80 rounded-xl object-contain shadow-lg transition-transform duration-300 hover:scale-105"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Decorative duplicate images */}
-          <div
-            className="flex shrink-0 gap-8"
-            aria-hidden="true"
-          >
-            {images.map((image) => (
-              <div
-                key={`duplicate-${image.alt}`}
-                className="flex w-80 shrink-0 items-center justify-center"
-              >
-                <Image
-                  src={image.src}
-                  srcSet={image.srcSet}
-                  alt=""
-                  width={IMAGE_WIDTH}
-                  height={IMAGE_HEIGHT}
-                  loading="lazy"
-                  sizes="320px"
-                  decoding="async"
-                  className="max-h-[260px] max-w-80 rounded-xl object-contain shadow-lg"
+                  className="h-full w-full bg-white object-contain transition-transform duration-300 hover:scale-105"
                 />
               </div>
             ))}

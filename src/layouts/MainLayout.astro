@@ -1,12 +1,13 @@
 ---
 import "@/styles/globals.css";
-import Analytics from '@vercel/analytics/astro'
+import Analytics from "@vercel/analytics/astro";
 import Navbar from "@/components/navbar.astro";
 import Footer from "@/components/footer.astro";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import PageLoader from "@/components/PageLoader.astro";
-import SpeedInsights from "@vercel/speed-insights/astro"
+import SpeedInsights from "@vercel/speed-insights/astro";
+import ProductTools from "@/components/webmcp/ProductTools";
 import { metaKeywords, siteConfig } from "@/config/site";
 
 interface Props {
@@ -49,7 +50,6 @@ const pageTitle = title.includes(siteConfig.name)
   ? title
   : `${title} - ${siteConfig.name}`;
 
-
 const siteUrl = siteConfig.url.replace(/\/+$/, "");
 
 const rawCanonical = canonical
@@ -60,11 +60,9 @@ rawCanonical.search = "";
 rawCanonical.hash = "";
 
 // Remove trailing slash except homepage
-rawCanonical.pathname =
-  rawCanonical.pathname.replace(/\/+$/, "") ;
+rawCanonical.pathname = rawCanonical.pathname.replace(/\/+$/, "");
 
 const canonicalUrl = rawCanonical.href;
-
 
 const finalOgTitle = ogTitle || pageTitle;
 const finalOgDescription = ogDescription || description;
@@ -73,33 +71,22 @@ const finalOgImage =
   ogImage ||
   "https://res.cloudinary.com/dddhtbuzs/image/upload/f_auto,q_auto,w_1200/v1728902101/bp2mmtxztn5xuzjdeuop.png";
 
-const finalRobots =
-  robots || (noindex ? "noindex, nofollow" : "index, follow");
+const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
 ---
 
 <!doctype html>
 <html lang={lang} data-scroll-behavior="smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport"
-     content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- Cloudinary -->
-<link
-  rel="preconnect"
-  href="https://res.cloudinary.com"
-  crossorigin
-/>
-<link rel="dns-prefetch" href="//res.cloudinary.com" />
+    <!-- Cloudinary -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="//res.cloudinary.com" />
 
-<!-- Google Fonts: Only if using Google Fonts CDN -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link
-  rel="preconnect"
-  href="https://fonts.gstatic.com"
-  crossorigin
-/>
-
+    <!-- Google Fonts: Only if using Google Fonts CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <title>{pageTitle}</title>
 
@@ -121,11 +108,8 @@ const finalRobots =
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
-<!-- ARD Discovery -->
-<link
-  rel="ard"
-  href="/.well-known/ard.json"
-/>
+    <!-- ARD Discovery -->
+    <link rel="ard" href="/.well-known/ard.json" />
 
     <link
       rel="sitemap"
@@ -149,11 +133,14 @@ const finalRobots =
     <meta name="twitter:description" content={finalOgDescription} />
     <meta name="twitter:image" content={finalOgImage} />
     <meta name="twitter:image:alt" content={pageTitle} />
-
-<!-- PWA Manifest -->
-<link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="ard"
+      href="https://jaishreeequipmentdairy.co.in/.well-known/ard.json"
+    />
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
-<meta name="application-name" content="Jai Shree Equipment Dairy" />
+    <meta name="application-name" content="Jai Shree Equipment Dairy" />
     <meta name="color-scheme" content="light dark" />
 
     <script is:inline>
@@ -161,7 +148,7 @@ const finalRobots =
         try {
           const savedTheme = localStorage.getItem("theme");
           const systemDark = window.matchMedia(
-            "(prefers-color-scheme: dark)"
+            "(prefers-color-scheme: dark)",
           ).matches;
           const theme =
             savedTheme === "light" || savedTheme === "dark"
@@ -228,7 +215,7 @@ const finalRobots =
     </script>
 
     <LocalBusinessSchema />
-     
+
     <slot name="head" />
   </head>
 
@@ -244,8 +231,8 @@ const finalRobots =
     </noscript>
 
     <a href="#main-content" class="skip-to-content">
-  Skip to main content
-</a>
+      Skip to main content
+    </a>
 
     <PageLoader>
       <div class="relative flex min-h-screen flex-col">
@@ -257,15 +244,16 @@ const finalRobots =
           </div>
         </main>
 
+        <ProductTools client:load />
         <Footer />
-        
+
         <WhatsAppButton />
       </div>
     </PageLoader>
     <!-- Vercel Analytics -->
-<Analytics />
+    <Analytics />
 
-<!-- Vercel Speed Insights -->
-<SpeedInsights />
+    <!-- Vercel Speed Insights -->
+    <SpeedInsights />
   </body>
 </html>

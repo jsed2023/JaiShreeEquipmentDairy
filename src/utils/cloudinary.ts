@@ -3,9 +3,11 @@ interface CloudinaryOptions {
   width?: number;
   height?: number;
   quality?: number | "auto" | "auto:eco" | "auto:good" | "auto:best";
-  crop?: "fill" | "fit" | "scale" | "crop";
+  crop?: "fill" | "fit" | "scale" | "crop" | "pad";
   format?: "auto" | "webp" | "avif" | "jpg" | "png";
   dpr?: number | "auto";
+  background?: string;
+  trim?: number;
   extra?: string;
 }
 
@@ -27,7 +29,13 @@ function getPublicId(src: string): string {
     const marker = "/upload/";
     const uploadIndex = value.indexOf(marker);
 
-    const hostname = new URL(value).hostname;
+    let hostname: string;
+
+    try {
+      hostname = new URL(value).hostname;
+    } catch {
+      throw new Error("Invalid Cloudinary URL");
+    }
 
     if (
       hostname !== "res.cloudinary.com" ||
@@ -45,14 +53,25 @@ function getPublicId(src: string): string {
     );
   }
 
-  // Remove leading and trailing slashes.
   publicId = publicId.replace(/^\/+|\/+$/g, "");
 
   if (!publicId || publicId.includes("..")) {
     throw new Error("Invalid Cloudinary public ID");
   }
 
-  return publicId;
+  // Encode spaces and special characters in file names.
+  return publicId
+    .split("/")
+    .map((segment) => encodeURIComponent(decodeURIComponentSafe(segment)))
+    .join("/");
+}
+
+function decodeURIComponentSafe(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
 function validateDimension(
@@ -64,6 +83,15 @@ function validateDimension(
     (!Number.isInteger(value) || value <= 0)
   ) {
     throw new Error(`${name} must be a positive integer`);
+  }
+}
+
+function validateTrim(value: number | undefined): void {
+  if (
+    value !== undefined &&
+    (!Number.isFinite(value) || value < 0 || value > 100)
+  ) {
+    throw new Error("trim must be between 0 and 100");
   }
 }
 
@@ -82,11 +110,14 @@ export const cld = (
     crop = "fit",
     format = "auto",
     dpr = "auto",
+    background,
+    trim,
     extra = "",
   } = options;
 
   validateDimension(width, "width");
   validateDimension(height, "height");
+  validateTrim(trim);
 
   const publicId = getPublicId(src);
 
@@ -95,6 +126,11 @@ export const cld = (
     `q_${quality}`,
     `dpr_${dpr}`,
   ];
+
+  // Remove similar-colored outer borders.
+  if (trim !== undefined) {
+    transformations.push(`e_trim:${trim}`);
+  }
 
   if (width !== undefined) {
     transformations.push(`w_${width}`);
@@ -108,6 +144,11 @@ export const cld = (
     transformations.push(`c_${crop}`);
   }
 
+  // White background for padded canvas.
+  if (background) {
+    transformations.push(`b_${background}`);
+  }
+
   if (extra.trim()) {
     transformations.push(extra.trim());
   }
@@ -118,10 +159,12 @@ export const cld = (
 // Responsive Cloudinary image candidates.
 export const cldSrcSet = (
   src: string,
-  widths: number[] = [400, 640, 800, 1200, 1600],
+  widths: readonly number[] = [400, 640, 800, 1200, 1600],
   options: CloudinaryOptions = {}
 ): string => {
-  const uniqueWidths = [...new Set(widths)].sort((a, b) => a - b);
+  const uniqueWidths = [...new Set(widths)].sort(
+    (a, b) => a - b
+  );
 
   return uniqueWidths
     .map((width) => {

@@ -1,4 +1,3 @@
-
 import React from "react";
 
 type ImageProps = Omit<
@@ -34,6 +33,9 @@ export function Image({
 }: ImageProps) {
   const imageLoading = loading ?? (priority ? "eager" : "lazy");
 
+  const imageWidth = width ?? 800;
+  const imageHeight = height ?? 600;
+
   return (
     <img
       {...props}
@@ -41,8 +43,8 @@ export function Image({
       srcSet={srcSet}
       sizes={sizes ?? (fill ? "100vw" : undefined)}
       alt={alt}
-      width={fill ? undefined : width ?? 800}
-      height={fill ? undefined : height ?? 600}
+      width={imageWidth}
+      height={imageHeight}
       loading={imageLoading}
       fetchPriority={priority ? "high" : "auto"}
       decoding={priority ? "sync" : "async"}
@@ -56,7 +58,14 @@ export function Image({
         .join(" ")}
       style={{
         maxWidth: "100%",
-        ...(fill ? { width: "100%", height: "100%" } : {}),
+        ...(fill
+          ? {
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+            }
+          : {}),
         ...style,
       }}
     />
