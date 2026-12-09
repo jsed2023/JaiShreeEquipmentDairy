@@ -1,8 +1,10 @@
+
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import { cld, cldSrcSet } from "@/utils/cloudinary";
 import GalleryCarousel from "@/components/GalleryCarousel";
 import Image from "../components/Image";
+
 const HERO_IMAGE = "v1737653135/jai_shree_eq.jpg";
 
 const seoContent = [
@@ -81,17 +83,15 @@ const products = [
   },
 ];
 
-const cloudOptions = {
-  width: 500,
-  height: 500,
-  crop: "fit",
-  quality: "auto",
-  format: "auto",
-} as const;
+const imageWidths = [240, 320, 400, 480] as const;
+
+const imageSizes =
+  "(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, 300px";
 ---
 
 <MainLayout ogImage={cld(HERO_IMAGE)}>
   <main id="main-content">
+
     <!-- ================= HERO BANNER ================= -->
 
     <section id="hero-banner-section" class="mt-4 w-full px-3">
@@ -120,26 +120,18 @@ const cloudOptions = {
 
     <!-- ================= HERO WELCOME ================= -->
 
-    <section
-      class="my-10 bg-gray-100 py-6 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50"
-    >
-      <div
-        class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90"
-      >
-        <h1
-          class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl"
-        >
+    <section class="my-10 bg-gray-100 py-6 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50">
+
+      <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
+        <h1 class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl">
           Milk Analyzer Machine Supplier in Rajasthan, India
         </h1>
       </div>
 
       <section id="hero-welcome-section" class="flex flex-col gap-6">
-        <div
-          class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90"
-        >
-          <h2
-            class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl"
-          >
+
+        <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
+          <h2 class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl">
             Trusted Milk Fat Testing Machine Supplier in Sri Ganganagar,
             Rajasthan
           </h2>
@@ -147,55 +139,49 @@ const cloudOptions = {
 
         <p class="px-2 text-stone-700 dark:text-gray-400">
           <strong>JAI SHREE EQUIPMENT DAIRY</strong>
-          {" "}, established in{" "}
-          <strong>2020</strong>
-          {", "}is a trusted supplier and service provider of{" "}
-          <strong>dairy milk analyzer machines</strong>
+          {" "}, established in <strong>2020</strong>
+          {", "}is a trusted supplier and service provider of
+          <strong> dairy milk analyzer machines</strong>
           {" "}in Sri Ganganagar, Rajasthan. We specialize in providing
           high-quality dairy equipment and reliable repair services to support
           dairy farmers and milk collection centers.
 
-          {" "}Our product range includes{" "}
+          {" "}Our product range includes
           <strong>
-            Milk Fat Testing Machine, Milk Analyzer Machines, Ekomilk Ultra,
+            {" "}Milk Fat Testing Machine, Milk Analyzer Machines, Ekomilk Ultra,
             Milk Collection Units, Advance Milk Analyzer Max, Advance Milk
             Analyzer Plus, Milk Analyzer Advance, Milk Cream Separators, and
             Digital Weighing Scales
           </strong>
           {", "}designed to improve milk testing accuracy and dairy automation.
 
-          {" "}We proudly serve dairy farmers across{" "}
+          {" "}We proudly serve dairy farmers across
           <strong>
-            Bikaner, Hanumangarh, Anupgarh, and nearby areas of Rajasthan
+            {" "}Bikaner, Hanumangarh, Anupgarh, and nearby areas of Rajasthan
           </strong>
           {". "}Our commitment to quality, technical expertise, and customer
-          satisfaction makes{" "}
-          <strong>JAI SHREE EQUIPMENT DAIRY</strong>
+          satisfaction makes <strong>JAI SHREE EQUIPMENT DAIRY</strong>
           {" "}a reliable partner for improving efficiency and maintaining high
           standards in dairy production.
         </p>
+
       </section>
     </section>
 
     <!-- ================= EQUIPMENT REPAIR ================= -->
 
     <section id="hero-equipment-repair-section" class="flex flex-col gap-y-4">
-      <div
-        class="bg-gray-100 py-8 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50"
-      >
-        <div
-          class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90"
-        >
-          <h2
-            class="animate-title-gradient mx-auto mb-6 w-11/12 rounded-lg bg-[rgb(244,244,245)] bg-clip-text py-1 text-center text-lg font-bold text-transparent dark:bg-[#27272a] md:w-6/12 md:text-2xl"
-          >
+
+      <div class="bg-gray-100 py-8 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50">
+
+        <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
+          <h2 class="animate-title-gradient mx-auto mb-6 w-11/12 rounded-lg bg-[rgb(244,244,245)] bg-clip-text py-1 text-center text-lg font-bold text-transparent dark:bg-[#27272a] md:w-6/12 md:text-2xl">
             Milk Analyzer Machines Sales And Expert Repair
           </h2>
         </div>
 
         <p class="px-2 text-stone-700 dark:text-gray-400">
-          At{" "}
-          <strong>JAI SHREE EQUIPMENT DAIRY</strong>
+          At <strong>JAI SHREE EQUIPMENT DAIRY</strong>
           {", "}we supply high-quality milk analyzer machines and provide expert
           repair services including PCB repair, sensor repair, display repair,
           and spare parts sale.
@@ -203,66 +189,69 @@ const cloudOptions = {
           {" "}Our experienced technicians ensure your dairy machines operate
           efficiently.
         </p>
+
       </div>
 
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {
-          repairItems.map((item) => (
-            <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 font-bold dark:bg-[#27272a]">
-              <div class="flex h-36 w-full items-center justify-center overflow-hidden sm:h-44 md:h-52 lg:h-60 xl:h-64">
-                <Image
-                  src={cld(item.src, {
-                    width: 400,
-                    quality: "auto:eco",
-                    format: "auto",
-                    crop: "fit",
-                  })}
-                  srcSet={cldSrcSet(item.src, [240, 320, 400, 480], {
-                    quality: "auto:eco",
-                    format: "auto",
-                    crop: "fit",
-                  })}
-                  alt={item.label}
-                  width={400}
-                  height={400}
-                  loading="lazy"
-                  decoding="async"
-                  sizes="(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, 300px"
-                  className="h-auto w-auto max-h-full max-w-full object-contain"
-                />
-              </div>
-              <figcaption>{item.label}</figcaption>
-            </figure>
-          ))
-        }
+
+        {repairItems.map((item) => (
+          <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 font-bold dark:bg-[#27272a]">
+
+            <div class="relative flex aspect-square w-full overflow-hidden">
+
+              <Image
+                src={cld(item.src, {
+                  width: 400,
+                  height: 400,
+                  quality: "auto:eco",
+                  format: "auto",
+                  crop: "fit",
+                })}
+                srcSet={cldSrcSet(item.src, imageWidths, {
+                  quality: "auto:eco",
+                  format: "auto",
+                  crop: "fit",
+                })}
+                alt={item.label}
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                sizes={imageSizes}
+                className="max-h-full max-w-full object-contain"
+              />
+
+            </div>
+
+            <figcaption>{item.label}</figcaption>
+
+          </figure>
+        ))}
+
       </div>
     </section>
 
     <!-- ================= OUR PRODUCTS ================= -->
 
     <section id="hero-our-product-section">
-      <section
-        class="my-10 bg-gray-100 py-6 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50"
-      >
-        <div
-          class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90"
-        >
-          <h2
-            class="animate-title-gradient mx-auto mb-6 w-11/12 rounded-lg bg-[rgb(244,244,245)] bg-clip-text py-1 text-center text-lg font-bold text-transparent dark:bg-[#27272a] sm:w-6/12 md:text-2xl"
-          >
+
+      <section class="my-10 bg-gray-100 py-6 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50">
+
+        <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
+          <h2 class="animate-title-gradient mx-auto mb-6 w-11/12 rounded-lg bg-[rgb(244,244,245)] bg-clip-text py-1 text-center text-lg font-bold text-transparent dark:bg-[#27272a] sm:w-6/12 md:text-2xl">
             OUR PRODUCTS
           </h2>
         </div>
 
         <p class="px-2 text-stone-700 dark:text-gray-400">
-          We are a trusted supplier of{" "}
-          <strong>Milk Analyzer Machines and Dairy Equipment</strong>
+          We are a trusted supplier of
+          <strong> Milk Analyzer Machines and Dairy Equipment</strong>
           {", "}providing professional repair and maintenance services for dairy
           farms and milk collection centers.
 
-          {" "}Our product range includes{" "}
+          {" "}Our product range includes
           <strong>
-            Milk Analyzer Machines, Milk Collection Units (DPU), Milk Fat
+            {" "}Milk Analyzer Machines, Milk Collection Units (DPU), Milk Fat
             Testing Machines, Cream Separator Machines, and Digital Weighing
             Scales
           </strong>
@@ -273,45 +262,53 @@ const cloudOptions = {
           {" "}Choose JAI SHREE EQUIPMENT DAIRY for dependable dairy equipment,
           professional service, and reliable support.
         </p>
+
       </section>
 
       <div class="grid grid-cols-2 justify-items-center gap-6 md:grid-cols-4">
-        {
-          products.map((item) => (
-            <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 dark:bg-[#27272a]">
-              <a
-                href={item.href}
-                data-product={item.label}
-                class="block w-full"
-              >
-                <div class="flex h-36 w-full items-center justify-center overflow-hidden sm:h-44 md:h-52 lg:h-60 xl:h-64">
-                  <Image
-                    src={cld(item.src, {
-                      width: 400,
-                      quality: "auto:eco",
-                      format: "auto",
-                      crop: "fit",
-                    })}
-                    srcSet={cldSrcSet(item.src, [240, 320, 400, 480], {
-                      quality: "auto:eco",
-                      format: "auto",
-                      crop: "fit",
-                    })}
-                    alt={item.label}
-                    width={400}
-                    height={400}
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 640px) 45vw, (max-width: 768px) 40vw, (max-width: 1024px) 30vw, 300px"
-                    className="h-auto w-auto max-h-full max-w-full object-contain"
-                  />
-                </div>
-              </a>
 
-              <figcaption>{item.label}</figcaption>
-            </figure>
-          ))
-        }
+        {products.map((item) => (
+          <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 dark:bg-[#27272a]">
+
+            <a
+              href={item.href}
+              data-product={item.label}
+              class="block w-full"
+            >
+
+              <div class="relative flex aspect-square w-full items-center justify-center overflow-hidden">
+
+                <Image
+                  src={cld(item.src, {
+                    width: 400,
+                    height: 400,
+                    quality: "auto:eco",
+                    format: "auto",
+                    crop: "fit",
+                  })}
+                  srcSet={cldSrcSet(item.src, imageWidths, {
+                    quality: "auto:eco",
+                    format: "auto",
+                    crop: "fit",
+                  })}
+                  alt={item.label}
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  sizes={imageSizes}
+                  className="max-h-full max-w-full object-contain"
+                />
+
+              </div>
+
+            </a>
+
+            <figcaption>{item.label}</figcaption>
+
+          </figure>
+        ))}
+
       </div>
     </section>
 
@@ -324,14 +321,15 @@ const cloudOptions = {
     <!-- ================= SEO CONTENT ================= -->
 
     <section class="my-10 bg-gray-100 py-10 dark:bg-[#1f1f22]">
-      <div
-        class="mx-auto max-w-6xl space-y-6 px-4 text-stone-700 dark:text-gray-300"
-      >
+
+      <div class="mx-auto max-w-6xl space-y-6 px-4 text-stone-700 dark:text-gray-300">
+
         <h2 class="text-center text-2xl font-bold md:text-3xl">
           Dairy Equipment &amp; Milk Analyzer Machines in Rajasthan
         </h2>
 
         {seoContent.map((text) => <p>{text}</p>)}
+
       </div>
     </section>
 
@@ -341,20 +339,21 @@ const cloudOptions = {
       id="krei-logo-strip"
       class="bg-[rgb(244,244,245)] py-8 dark:bg-[#1f1f22]"
     >
+
       <div class="flex flex-col items-center gap-8">
-        <div
-          class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90"
-        >
-          <h3
-            class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl lg:text-3xl"
-          >
+
+        <div class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
+
+          <h3 class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl lg:text-3xl">
             Trusted &amp; Authorized Partner of K R Electronics Industries
           </h3>
+
         </div>
 
         <!-- Logo + Badge -->
 
         <div class="flex flex-col items-center gap-3">
+
           <img
             src={cld("v1771343933/K_R_Electronics_Industries_Log.webp", {
               width: 600,
@@ -367,44 +366,44 @@ const cloudOptions = {
             width="600"
             height="100"
             loading="lazy"
+            decoding="async"
             sizes="200px"
-            class="h[200px] w-auto object-contain"
+            class="h-auto w-50 object-contain"
           />
 
-          <span
-            class="animate-title-gradient rounded-full bg-green-600 px-4 py-1 text-sm font-semibold text-transparent shadow-md md:text-base"
-          >
+          <span class="animate-title-gradient rounded-full bg-green-600 px-4 py-1 text-sm font-semibold text-transparent shadow-md md:text-base">
             Authorized Distributor
           </span>
+
         </div>
 
         <!-- Description -->
 
-        <div
-          class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90"
-        >
-          <p
-            class="max-w-5xl px-6 text-center text-base leading-relaxed text-stone-700 md:text-lg lg:text-xl dark:text-gray-300"
-          >
+        <div class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
+
+          <p class="max-w-5xl px-6 text-center text-base leading-relaxed text-stone-700 md:text-lg lg:text-xl dark:text-gray-300">
+
             <strong>JAI SHREE EQUIPMENT DAIRY</strong>
-            {" "}is an{" "}
+            {" "}is an
             <strong>
-              Authorized Distributor of K R Electronics Industries (Brand:
+              {" "}Authorized Distributor of K R Electronics Industries (Brand:
               Advance Milk Analyzers) for the Bikaner Division
             </strong>
             {", "}supplying genuine products, original spare parts, and
             manufacturer-supported solutions.
+
           </p>
+
         </div>
 
         <!-- Trust Icons -->
 
-        <div
-          class="animate-title-gradient mt-4 flex flex-wrap justify-center gap-8 bg-clip-text text-transparent"
-        >
+        <div class="animate-title-gradient mt-4 flex flex-wrap justify-center gap-8 bg-clip-text text-transparent">
+
           <!-- Genuine Products -->
 
           <div class="flex flex-col items-center gap-2">
+
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -421,11 +420,13 @@ const cloudOptions = {
             <span class="text-sm font-medium md:text-base">
               Genuine Products
             </span>
+
           </div>
 
           <!-- Warranty -->
 
           <div class="flex flex-col items-center gap-2">
+
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -442,11 +443,13 @@ const cloudOptions = {
             <span class="text-sm font-medium md:text-base">
               Manufacturer Warranty
             </span>
+
           </div>
 
           <!-- Technical Support -->
 
           <div class="flex flex-col items-center gap-2">
+
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -465,9 +468,13 @@ const cloudOptions = {
             <span class="text-sm font-medium md:text-base">
               Technical Support
             </span>
+
           </div>
+
         </div>
+
       </div>
     </section>
+
   </main>
 </MainLayout>
