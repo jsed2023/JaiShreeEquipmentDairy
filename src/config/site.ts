@@ -56,11 +56,6 @@ export const siteConfig = {
       items: [],
     },
     {
-      label: "Blog",
-      href: "/blog",
-      items: [],
-    },
-    {
       label: "Services",
       href: "/services",
       items: [],
