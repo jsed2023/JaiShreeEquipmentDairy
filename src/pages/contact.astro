@@ -1,3 +1,4 @@
+
 ---
 import ContactLayout from "@/layouts/ContactLayout.astro";
 import GoogleMapIframe from "@/components/GoogleMapIframe";
@@ -92,11 +93,18 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
           Ganganagar, Bikaner, Hanumangarh, and Anupgarh.
         </p>
 
-        <form id="contact-form" class="flex flex-col gap-5">
+        <!-- WebMCP Annotated Contact Form -->
+        <form
+          id="contact-form"
+          toolname="submitContactEnquiry"
+          tooldescription="Prepare a contact enquiry for Jai Shree Equipment Dairy. Use this form when a customer wants information, pricing, or assistance regarding dairy equipment. The customer must review the enquiry and explicitly click Send via WhatsApp before it is sent."
+          class="flex flex-col gap-5"
+        >
 
           <!-- Name -->
           <div class="flex gap-4 max-sm:flex-col">
 
+            <!-- First Name -->
             <div class="w-full">
               <label for="firstName" class="mb-1.5 block text-sm font-semibold">
                 First Name <span class="ml-1 text-red-500">*</span>
@@ -109,10 +117,12 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
                 placeholder="Enter first name"
                 autocomplete="given-name"
                 required
+                toolparamdescription="Customer's first name. This field is required."
                 class="contact-input"
               />
             </div>
 
+            <!-- Last Name -->
             <div class="w-full">
               <label for="lastName" class="mb-1.5 block text-sm font-semibold">
                 Last Name
@@ -124,6 +134,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
                 type="text"
                 placeholder="Enter last name"
                 autocomplete="family-name"
+                toolparamdescription="Customer's last name, if provided."
                 class="contact-input"
               />
             </div>
@@ -142,6 +153,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
               type="email"
               placeholder="Enter email address"
               autocomplete="email"
+              toolparamdescription="Customer's email address for contact and follow-up. Optional."
               class="contact-input"
             />
           </div>
@@ -162,6 +174,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
               required
               pattern="[0-9+\s()-]{10,16}"
               title="Please enter a valid mobile number"
+              toolparamdescription="Customer's contact mobile number. A valid mobile number is required."
               class="contact-input"
             />
           </div>
@@ -177,6 +190,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
               name="query"
               rows="7"
               placeholder="Tell us which dairy equipment you need..."
+              toolparamdescription="Describe the dairy equipment required, product name, quantity, location, or any other enquiry details."
               class="contact-input resize-y"
             ></textarea>
           </div>
@@ -298,21 +312,23 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
 
     const formData = new FormData(form);
 
-    const firstName = String(formData.get("firstName") ?? "");
-    const lastName = String(formData.get("lastName") ?? "");
-    const email = String(formData.get("email") ?? "");
-    const mobileNumber = String(formData.get("mobileNumber") ?? "");
-    const query = String(formData.get("query") ?? "");
+    const firstName = String(formData.get("firstName") ?? "").trim();
+    const lastName = String(formData.get("lastName") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const mobileNumber = String(formData.get("mobileNumber") ?? "").trim();
+    const query = String(formData.get("query") ?? "").trim();
 
     const phoneNumber = "917375082341";
+
+    const fullName = [firstName, lastName].filter(Boolean).join(" ");
 
     const message = [
       "New Contact Request",
       "──────────────────────",
-      `Name: ${firstName} ${lastName}`.trim(),
+      `Name: ${fullName}`,
       `Mobile: ${mobileNumber}`,
-      `Email: ${email}`,
-      `Message: ${query}`,
+      `Email: ${email || "Not provided"}`,
+      `Message: ${query || "No additional details provided"}`,
     ].join("\n");
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -326,8 +342,9 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
     }
 
     // Open WhatsApp in a new tab
-    window.open(whatsappUrl, "_blank");
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
+    // Restore button state
     if (submitButton) {
       submitButton.disabled = false;
     }
