@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { FaRupeeSign } from "react-icons/fa";
 import { IoMdSend } from "react-icons/io";
 import type { ModalData } from "@/types";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,7 +51,9 @@ export default function BuyNowModal({
   });
 
   const handleOnSubmit = (data: BuyFormValues) => {
-  const message = `Hello, I want to buy this item:
+    setSending(true);
+
+    const message = `Hello, I want to buy this item:
 
 Product Name: ${modalData.equipmentName}
 Quantity: ${data.quantity}
@@ -59,14 +62,23 @@ Mobile: ${data.mobileNumber}
 
 Please contact me.`;
 
-  const whatsappUrl =
-    `https://wa.me/917375082341?text=${encodeURIComponent(message)}`;
+    const whatsappUrl =
+      `https://wa.me/917375082341?text=${encodeURIComponent(message)}`;
 
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const whatsappWindow = window.open(
+      whatsappUrl,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-  reset();
-  onClose();
-};
+    if (whatsappWindow !== null) {
+      reset();
+      onClose();
+    }
+
+    setSending(false);
+  };
+
   return (
     <Dialog
       open={isModelOpen}
@@ -95,10 +107,15 @@ Please contact me.`;
               </DialogDescription>
             </DialogHeader>
 
+            {/* WebMCP Enabled Buy Now Form */}
             <form
+              id="buy-now-enquiry-form"
+              toolname="submit_dairy_equipment_buy_enquiry"
+              tooldescription={`Submit a purchase enquiry for ${modalData.equipmentName} from Jai Shree Equipment Dairy. Collect the customer's name, required quantity and mobile number. The customer must explicitly confirm before the WhatsApp enquiry is sent.`}
               onSubmit={handleSubmit(handleOnSubmit)}
               className="flex flex-col gap-5"
             >
+
               {/* Name and Quantity */}
               <div className="flex gap-4 max-sm:flex-col">
 
@@ -111,6 +128,8 @@ Please contact me.`;
                     id="name"
                     type="text"
                     placeholder="Enter your name"
+                    autoComplete="name"
+                    toolparamdescription="Customer's full name for the dairy equipment purchase enquiry."
                     {...register("name", {
                       required: "Please enter your name",
                     })}
@@ -124,18 +143,26 @@ Please contact me.`;
                 </div>
 
                 <div className="w-full space-y-2">
-                  <Label htmlFor="quantity">Quantity</Label>
+                  <Label htmlFor="quantity">
+                    Quantity
+                  </Label>
 
                   <Input
                     id="quantity"
                     type="number"
                     min={1}
+                    step={1}
+                    toolparamdescription="Number of units of the selected dairy equipment the customer wants to purchase."
                     {...register("quantity", {
                       valueAsNumber: true,
+                      required: "Please enter quantity",
                       min: {
                         value: 1,
                         message: "Minimum quantity is 1",
                       },
+                      validate: (value) =>
+                        Number.isInteger(value) ||
+                        "Please enter a whole number",
                     })}
                   />
 
@@ -158,7 +185,9 @@ Please contact me.`;
                   id="mobileNumber"
                   type="tel"
                   inputMode="tel"
+                  autoComplete="tel"
                   placeholder="Enter your contact number"
+                  toolparamdescription="Customer's mobile number for purchase enquiry follow-up."
                   {...register("mobileNumber", {
                     required: "Please enter your mobile number",
                     pattern: {
@@ -182,8 +211,10 @@ Please contact me.`;
                 className="w-full"
               >
                 {sending ? "Opening WhatsApp..." : "Send on WhatsApp"}
+
                 <IoMdSend className="ml-2 h-4 w-4" />
               </Button>
+
             </form>
 
             <DialogFooter>
@@ -196,6 +227,7 @@ Please contact me.`;
           <>
             <DialogHeader>
               <DialogTitle>More Details</DialogTitle>
+
               <DialogDescription>
                 Additional product information.
               </DialogDescription>
