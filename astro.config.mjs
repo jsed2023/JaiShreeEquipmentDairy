@@ -20,7 +20,7 @@ export default defineConfig({
   integrations: [react(), sitemap({
     changefreq:'daily',
     priority:'0.9',
-    serialize(item) {item.lastmod = new date().tolsostring(); return item;},
+    serialize(item) {item.lastmod = new Date().tolSOString(); return item;},
   }), llms(),],
 
   vite: {
