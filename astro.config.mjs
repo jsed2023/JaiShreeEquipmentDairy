@@ -17,7 +17,20 @@ export default defineConfig({
     format: "file",
   },
 
-  integrations: [react(), sitemap(), llms(),],
+  integrations: [react(), sitemap({
+  serialize(item) {
+    const pathname = new URL(item.url).pathname;
+
+    const updatedAt = productLastmod.get(pathname);
+
+    return {
+      ...item,
+      lastmod: updatedAt
+        ? new Date(updatedAt).toISOString()
+        : item.lastmod,
+    };
+  },
+}), llms(),],
 
   vite: {
     plugins: [tailwindcss()],
