@@ -9,7 +9,7 @@ export const spareParts: SparePart[] = [
     category: "Milk Analyzer Spare Parts",
     stockStatus: "In Stock",
     warranty: "6 Months",
-
+     updatedAt: "2026-12-10", 
     photo:
       "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848853/Ekomilk_Motor_Assembly_Complete.webp",
 
@@ -91,7 +91,7 @@ export const spareParts: SparePart[] = [
     category: "Milk Analyzer Spare Parts",
     stockStatus: "In Stock",
     warranty: "6 Months",
-
+updatedAt: "2026-12-10",
     photo:
       "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Ekomilk_Analyzer_Sensor.webp",
 
@@ -168,7 +168,7 @@ export const spareParts: SparePart[] = [
     category: "Milk Analyzer Spare Parts",
     stockStatus: "In Stock",
     warranty: "1 Year",
-
+updatedAt: "2026-12-10",
     photo:
       "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848855/Ekomilk_Ultra_V17_PCB_Control_Board.webp",
 
@@ -230,7 +230,7 @@ export const spareParts: SparePart[] = [
     category: "Printer",
     stockStatus: "In Stock",
     warranty: "6 Months",
-
+updatedAt: "2026-12-10",
     photo:
       "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Thermal_Printer.webp",
 
@@ -327,53 +327,48 @@ export const spareParts: SparePart[] = [
   stockStatus: "In Stock",
   warranty: "No Warranty",
 
-  photo:
-    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848850/Ekomilk_Syringes_Beakers_Plungers.webp",
+  photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848850/Ekomilk_Syringes_Beakers_Plungers.webp",
 
   keywords: [
-  // Original Base Keywords
-  "milk analyzer consumables",
-  "milk analyzer syringe",
-  "milk analyzer beaker",
-  "milk analyzer plunger",
-  "ekomilk consumables",
-  "lactoscan consumables",
-  "milk analyzer spare parts",
-  "milk analyzer accessories",
+    // Original Base Keywords
+    "milk analyzer consumables",
+    "milk analyzer syringe",
+    "milk analyzer beaker",
+    "milk analyzer plunger",
+    "ekomilk consumables",
+    "lactoscan consumables",
+    "milk analyzer spare parts",
+    "milk analyzer accessories",
 
-  // Specific Sampling & Measurement Consumables
-  "milk testing syringe 20ml",
-  "milk sample measuring beaker 50ml",
-  "milk analyzer sample intake cup",
-  "milk analyzer plastic beaker",
-  "peristaltic pump tubing for milk analyzer",
-  "milk analyzer silicone pipe tubing",
+    // Specific Sampling & Measurement Consumables
+    "milk testing syringe 20ml",
+    "milk sample measuring beaker 50ml",
+    "milk analyzer sample intake cup",
+    "milk analyzer plastic beaker",
+    "peristaltic pump tubing for milk analyzer",
+    "milk analyzer silicone pipe tubing",
 
-  // Cleaning & Maintenance Consumables
-  "milk analyzer cleaning syringe",
-  "ekomilk cleaning powder sachets",
-  "milk analyzer daily and weekly cleaning solution combo",
-  "milk testing machine filter and mesh",
+    // Cleaning & Maintenance Consumables
+    "milk analyzer cleaning syringe",
+    "ekomilk cleaning powder sachets",
+    "milk analyzer daily and weekly cleaning solution combo",
+    "milk testing machine filter and mesh",
 
-  // Commercial & Combo Pack Terms
-  "milk analyzer consumables kit",
-  "ekomilk accessories and spare parts price",
-  "buy milk analyzer beaker online",
-  "dairy testing equipment consumables wholesale",
-  "lactoscan sample cups and syringe combo"
-],
+    // Commercial & Combo Pack Terms
+    "milk analyzer consumables kit",
+    "ekomilk accessories and spare parts price",
+    "buy milk analyzer beaker online",
+    "dairy testing equipment consumables wholesale",
+    "lactoscan sample cups and syringe combo"
+  ],
 
-  metaTitle:
-    "Milk Analyzer Syringes, Beakers & Plungers | Jai Shree Equipment Dairy",
+  metaTitle: "Milk Analyzer Syringes, Beakers & Plungers | Jai Shree Equipment Dairy",
 
-  metaDescription:
-    "Buy milk analyzer syringes, beakers and plungers at ₹140 per piece. Compatible with Ekomilk, Lactoscan and other milk analyzers. Minimum order 50 pieces.",
+  metaDescription: "Buy milk analyzer syringes, beakers and plungers at ₹140 per piece. Compatible with Ekomilk, Lactoscan and other milk analyzers. Minimum order 50 pieces.",
 
-  alt:
-    "Milk Analyzer Syringes, Beakers and Plungers for Ekomilk and Lactoscan",
+  alt: "Milk Analyzer Syringes, Beakers and Plungers for Ekomilk and Lactoscan",
 
-  description:
-    "High-quality laboratory-grade plastic syringes, beakers and plungers for milk analyzer machines. Suitable for routine milk sample collection and testing. Compatible with Ekomilk, Lactoscan and other compatible milk analyzers.",
+  description: "High-quality laboratory-grade plastic syringes, beakers and plungers for milk analyzer machines. Suitable for routine milk sample collection and testing. Compatible with Ekomilk, Lactoscan and other compatible milk analyzers.",
 
   keyFeatures: [
     "Syringes, beakers and plungers",
@@ -394,7 +389,8 @@ export const spareParts: SparePart[] = [
     MinimumOrderQuantity: "50 Pieces",
     UnitPrice: "₹140 Per Piece",
     Condition: "New"
-  }
+  },
+  updatedAt: "2026-12-10",
 },
   {
     id: 6,
@@ -405,49 +401,45 @@ export const spareParts: SparePart[] = [
     category: "Cleaning Solution",
     stockStatus: "In Stock",
     warranty: "No Warranty",
-
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848852/Ekomilk_Daily_Cleaning_Solution_200_ml.webp",
+updatedAt: "2026-12-10",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848852/Ekomilk_Daily_Cleaning_Solution_200_ml.webp",
 
     keywords: [
-  // Original Base Keywords
-  "ekomilk daily cleaning solution",
-  "milk analyzer cleaner",
-  "daily analyzer cleaning",
-  "ekomilk cleaning liquid",
-  "milk analyzer maintenance",
+      // Original Base Keywords
+      "ekomilk daily cleaning solution",
+      "milk analyzer cleaner",
+      "daily analyzer cleaning",
+      "ekomilk cleaning liquid",
+      "milk analyzer maintenance",
 
-  // Complementary Routine & Chemical Pairing
-  "ekomilk daily wash chemical",
-  "ekomilk alkaline cleaning solution",
-  "milk analyzer daily rinse liquid",
-  "ultrasonic milk analyzer daily cleaner",
-  "ekomilk eco clean liquid",
+      // Complementary Routine & Chemical Pairing
+      "ekomilk daily wash chemical",
+      "ekomilk alkaline cleaning solution",
+      "milk analyzer daily rinse liquid",
+      "ultrasonic milk analyzer daily cleaner",
+      "ekomilk eco clean liquid",
 
-  // Specific Functional & Preventative Maintenance
-  "milk testing machine daily flush liquid",
-  "daily sensor wash milk analyzer",
-  "milk fat residue remover liquid",
-  "milk analyzer tubing daily cleaning solution",
+      // Specific Functional & Preventative Maintenance
+      "milk testing machine daily flush liquid",
+      "daily sensor wash milk analyzer",
+      "milk fat residue remover liquid",
+      "milk analyzer tubing daily cleaning solution",
 
-  // Commercial & Purchasing Variants
-  "ekomilk daily cleaning solution price",
-  "buy ekomilk daily cleaner online",
-  "daily milk analyzer cleaning liquid 500ml",
-  "ekomilk daily and weekly cleaning solution combo",
-  "milk analyzer cleaning consumables"
-],
+      // Commercial & Purchasing Variants
+      "ekomilk daily cleaning solution price",
+      "buy ekomilk daily cleaner online",
+      "daily milk analyzer cleaning liquid 500ml",
+      "ekomilk daily and weekly cleaning solution combo",
+      "milk analyzer cleaning consumables"
+    ],
 
-    metaTitle:
-      "Ekomilk Daily Cleaning Solution 200ml",
+    metaTitle: "Ekomilk Daily Cleaning Solution 200ml",
 
-    metaDescription:
-      "Ekomilk Daily Cleaning Solution 200 ml for regular milk analyzer cleaning and maintenance.",
+    metaDescription: "Ekomilk Daily Cleaning Solution 200 ml for regular milk analyzer cleaning and maintenance.",
 
     alt: "Ekomilk Daily Cleaning Solution 200 ml",
 
-    description:
-      "Daily cleaning solution designed to help remove milk residue, fat deposits and buildup from compatible milk analyzer machines.",
+    description: "Daily cleaning solution designed to help remove milk residue, fat deposits and buildup from compatible milk analyzer machines.",
 
     keyFeatures: [
       "200 ml cleaning solution",
@@ -465,7 +457,8 @@ export const spareParts: SparePart[] = [
       Usage: "Daily Cleaning",
       Form: "Liquid",
       ShelfLife: "12 Months"
-    }
+    },
+   
   },
 
   {
@@ -477,49 +470,45 @@ export const spareParts: SparePart[] = [
     category: "Cleaning Solution",
     stockStatus: "In Stock",
     warranty: "No Warranty",
+updatedAt: "2026-12-10",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848852/Ekomilk_Weekly_Cleaning_Solution_200_ml.webp",
 
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848852/Ekomilk_Weekly_Cleaning_Solution_200_ml.webp",
+    keywords: [
+      // Original Base Keywords
+      "ekomilk weekly cleaning solution",
+      "deep cleaning solution",
+      "milk analyzer cleaner",
+      "protein deposit remover",
+      "mineral deposit remover",
 
-   keywords: [
-  // Original Base Keywords
-  "ekomilk weekly cleaning solution",
-  "deep cleaning solution",
-  "milk analyzer cleaner",
-  "protein deposit remover",
-  "mineral deposit remover",
+      // Chemical & Formulation Types (Alkaline & Acidic Cleaners)
+      "ekomilk daily cleaning solution",
+      "milk analyzer alkaline cleaner",
+      "milk analyzer acidic cleaner",
+      "milkstone remover solution",
+      "ultrasonic milk analyzer cleaning fluid",
 
-  // Chemical & Formulation Types (Alkaline & Acidic Cleaners)
-  "ekomilk daily cleaning solution",
-  "milk analyzer alkaline cleaner",
-  "milk analyzer acidic cleaner",
-  "milkstone remover solution",
-  "ultrasonic milk analyzer cleaning fluid",
+      // Function & Maintenance Specific Queries
+      "milk analyzer sensor cleaning liquid",
+      "dairy analyzer pump flush chemical",
+      "milk testing machine deep wash chemical",
+      "protein residue cleaning solution milk analyzer",
 
-  // Function & Maintenance Specific Queries
-  "milk analyzer sensor cleaning liquid",
-  "dairy analyzer pump flush chemical",
-  "milk testing machine deep wash chemical",
-  "protein residue cleaning solution milk analyzer",
+      // Commercial & Purchase Keywords
+      "ekomilk cleaning solution price",
+      "buy milk analyzer cleaning solution",
+      "milk analyzer cleaning chemical 200 ml",
+      "ekomilk cleaning solution concentrate",
+      "milk analyzer cleaning kit"
+    ],
 
-  // Commercial & Purchase Keywords
-  "ekomilk cleaning solution price",
-  "buy milk analyzer cleaning solution",
-  "milk analyzer cleaning chemical 200 ml",
-  "ekomilk cleaning solution concentrate",
-  "milk analyzer cleaning kit"
-],
+    metaTitle: "Ekomilk Weekly Cleaning Solution 200ml",
 
-    metaTitle:
-      "Ekomilk Weekly Cleaning Solution 200ml",
-
-    metaDescription:
-      "Ekomilk Weekly Cleaning Solution 200 ml for deep cleaning and maintenance of milk analyzer machines.",
+    metaDescription: "Ekomilk Weekly Cleaning Solution 200 ml for deep cleaning and maintenance of milk analyzer machines.",
 
     alt: "Ekomilk Weekly Cleaning Solution 200 ml",
 
-    description:
-      "Deep cleaning solution designed to help remove protein, fat and mineral deposits from compatible milk analyzer machines.",
+    description: "Deep cleaning solution designed to help remove protein, fat and mineral deposits from compatible milk analyzer machines.",
 
     keyFeatures: [
       "200 ml deep cleaning solution",
@@ -537,7 +526,8 @@ export const spareParts: SparePart[] = [
       Usage: "Weekly Deep Cleaning",
       Form: "Liquid",
       ShelfLife: "12 Months"
-    }
+    },
+    
   },
 
   {
@@ -549,51 +539,47 @@ export const spareParts: SparePart[] = [
     category: "Milk Analyzer Spare Parts",
     stockStatus: "In Stock",
     warranty: "1 Year",
-
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848851/Lactoscan_Milk_Analyzer_PCB_Board.webp",
+updatedAt: "2026-12-10",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848851/Lactoscan_Milk_Analyzer_PCB_Board.webp",
 
     keywords: [
-  // Original Base Keywords
-  "lactoscan pcb",
-  "lactoscan milk analyzer pcb",
-  "sl30 pcb",
-  "ls30 pcb",
-  "lactoscan control board",
-  "milk analyzer pcb",
+      // Original Base Keywords
+      "lactoscan pcb",
+      "lactoscan milk analyzer pcb",
+      "sl30 pcb",
+      "ls30 pcb",
+      "lactoscan control board",
+      "milk analyzer pcb",
 
-  // Model & Compatibility Variants
-  "lactoscan sl30 pcb board",
-  "lactoscan ls30 motherboard",
-  "lactoscan s pcb board",
-  "lactoscan mcc main pcb",
-  "lactoscan measuring sensor pcb",
+      // Model & Compatibility Variants
+      "lactoscan sl30 pcb board",
+      "lactoscan ls30 motherboard",
+      "lactoscan s pcb board",
+      "lactoscan mcc main pcb",
+      "lactoscan measuring sensor pcb",
 
-  // Component & Board Specific Terms
-  "lactoscan motherboard replacement",
-  "lactoscan ultrasonic sensor pcb",
-  "lactoscan power supply board",
-  "lactoscan main pcb card",
-  "milk analyzer motherboard circuit board",
+      // Component & Board Specific Terms
+      "lactoscan motherboard replacement",
+      "lactoscan ultrasonic sensor pcb",
+      "lactoscan power supply board",
+      "lactoscan main pcb card",
+      "milk analyzer motherboard circuit board",
 
-  // Commercial & Purchase Keywords
-  "lactoscan pcb price",
-  "lactoscan sl30 pcb price",
-  "buy lactoscan pcb online",
-  "lactoscan milk analyzer board repair",
-  "lactoscan spare parts pcb"
-],
+      // Commercial & Purchase Keywords
+      "lactoscan pcb price",
+      "lactoscan sl30 pcb price",
+      "buy lactoscan pcb online",
+      "lactoscan milk analyzer board repair",
+      "lactoscan spare parts pcb"
+    ],
 
-    metaTitle:
-      "Lactoscan Milk Analyzer PCB Board",
+    metaTitle: "Lactoscan Milk Analyzer PCB Board",
 
-    metaDescription:
-      "Lactoscan Milk Analyzer PCB Board compatible with SL30 and LS30 models.",
+    metaDescription: "Lactoscan Milk Analyzer PCB Board compatible with SL30 and LS30 models.",
 
     alt: "Lactoscan Milk Analyzer PCB Board",
 
-    description:
-      "Replacement control PCB for compatible Lactoscan milk analyzer machines. Designed for stable analyzer control and reliable operation.",
+    description: "Replacement control PCB for compatible Lactoscan milk analyzer machines. Designed for stable analyzer control and reliable operation.",
 
     keyFeatures: [
       "Lactoscan replacement PCB",
@@ -617,7 +603,8 @@ export const spareParts: SparePart[] = [
       Installation: "Ready to Install",
       Warranty: "1 Year",
       Weight: "250 g"
-    }
+    },
+    
   },
 
   {
@@ -629,50 +616,46 @@ export const spareParts: SparePart[] = [
     category: "Milk Analyzer Spare Parts",
     stockStatus: "In Stock",
     warranty: "6 Months",
-
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848853/Ekomilk_LCD_Display.webp",
+updatedAt: "2026-12-10",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848853/Ekomilk_LCD_Display.webp",
 
     keywords: [
-  // Original Base Keywords
-  "ekomilk lcd display",
-  "milk analyzer display",
-  "ekomilk screen",
-  "ekomilk ultra display",
-  "ekomilk dps display",
-  "ekomilk pro display",
+      // Original Base Keywords
+      "ekomilk lcd display",
+      "milk analyzer display",
+      "ekomilk screen",
+      "ekomilk ultra display",
+      "ekomilk dps display",
+      "ekomilk pro display",
 
-  // Model & Version Extensions
-  "ekomilk ultra pro display",
-  "ekomilk bond display",
-  "advance milk analyzer screen",
+      // Model & Version Extensions
+      "ekomilk ultra pro display",
+      "ekomilk bond display",
+      "advance milk analyzer screen",
 
-  // Hardware Specifications & Module Types
-  "ekomilk lcd display module",
-  "milk analyzer graphic lcd screen",
-  "ekomilk 128x64 lcd display",
-  "ekomilk display pcb board",
-  "milk testing machine display unit",
-  "milk analyzer led backlight display",
+      // Hardware Specifications & Module Types
+      "ekomilk lcd display module",
+      "milk analyzer graphic lcd screen",
+      "ekomilk 128x64 lcd display",
+      "ekomilk display pcb board",
+      "milk testing machine display unit",
+      "milk analyzer led backlight display",
 
-  // Commercial, Replacement & Repair Terms
-  "ekomilk display price",
-  "ekomilk ultra display replacement",
-  "buy ekomilk lcd screen online",
-  "milk analyzer display repair",
-  "ekomilk spare parts display screen"
-],
+      // Commercial, Replacement & Repair Terms
+      "ekomilk display price",
+      "ekomilk ultra display replacement",
+      "buy ekomilk lcd screen online",
+      "milk analyzer display repair",
+      "ekomilk spare parts display screen"
+    ],
 
-    metaTitle:
-      "Ekomilk LCD Display Module",
+    metaTitle: "Ekomilk LCD Display Module",
 
-    metaDescription:
-      "Genuine Ekomilk LCD Display Module compatible with Ultra, DPS and Pro milk analyzer models.",
+    metaDescription: "Genuine Ekomilk LCD Display Module compatible with Ultra, DPS and Pro milk analyzer models.",
 
     alt: "Ekomilk LCD Display Module",
 
-    description:
-      "Replacement LCD display module for compatible Ekomilk milk analyzer machines. Provides clear display of test results and system information.",
+    description: "Replacement LCD display module for compatible Ekomilk milk analyzer machines. Provides clear display of test results and system information.",
 
     keyFeatures: [
       "Clear LCD display",
@@ -690,7 +673,8 @@ export const spareParts: SparePart[] = [
       Compatibility: "Ekomilk Ultra / DPS / Pro",
       Backlight: "LED",
       Condition: "New"
-    }
+    },
+    
   },
 
   {
@@ -703,46 +687,42 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "3 Months",
 
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Milk_Analyzer_Keypad.webp",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Milk_Analyzer_Keypad.webp",
 
-   keywords: [
-  // Original Base Keywords
-  "ekomilk keypad",
-  "milk analyzer keypad",
-  "ekomilk keyboard",
-  "ekomilk ultra keypad",
-  "ekomilk pro keypad",
+    keywords: [
+      // Original Base Keywords
+      "ekomilk keypad",
+      "milk analyzer keypad",
+      "ekomilk keyboard",
+      "ekomilk ultra keypad",
+      "ekomilk pro keypad",
 
-  // Model & Version Specific Extensions
-  "ekomilk ultra pro keypad",
-  "advance milk ultra keypad",
+      // Model & Version Specific Extensions
+      "ekomilk ultra pro keypad",
+      "advance milk ultra keypad",
 
-  // Hardware & Component Types (Membrane / Switch / Overlay)
-  "ekomilk membrane keypad",
-  "milk analyzer membrane switch",
-  "ekomilk keypad sticker overlay",
-  "ekomilk display and keypad panel",
-  "milk testing machine key board",
+      // Hardware & Component Types (Membrane / Switch / Overlay)
+      "ekomilk membrane keypad",
+      "milk analyzer membrane switch",
+      "ekomilk keypad sticker overlay",
+      "ekomilk display and keypad panel",
+      "milk testing machine key board",
 
-  // Commercial & Replacement Terms
-  "ekomilk keypad price",
-  "ekomilk ultra keypad replacement",
-  "buy ekomilk keypad online",
-  "milk analyzer keypad repair",
-  "ekomilk spare parts keypad"
-],
+      // Commercial & Replacement Terms
+      "ekomilk keypad price",
+      "ekomilk ultra keypad replacement",
+      "buy ekomilk keypad online",
+      "milk analyzer keypad repair",
+      "ekomilk spare parts keypad"
+    ],
 
-    metaTitle:
-      "Ekomilk Keypad",
+    metaTitle: "Ekomilk Keypad",
 
-    metaDescription:
-      "Replacement Ekomilk membrane keypad compatible with Ultra, DPS and Pro milk analyzer machines.",
+    metaDescription: "Replacement Ekomilk membrane keypad compatible with Ultra, DPS and Pro milk analyzer machines.",
 
     alt: "Ekomilk Keypad",
 
-    description:
-      "Durable membrane keypad designed for compatible Ekomilk milk analyzer machines. Suitable for menu navigation and analyzer operation.",
+    description: "Durable membrane keypad designed for compatible Ekomilk milk analyzer machines. Suitable for menu navigation and analyzer operation.",
 
     keyFeatures: [
       "Membrane keypad design",
@@ -760,7 +740,8 @@ export const spareParts: SparePart[] = [
       Compatibility: "Ekomilk Ultra / DPS / Pro",
       Material: "Industrial Grade Membrane",
       Condition: "New"
-    }
+    },
+    updatedAt: "2026-12-10",
   },
 
   {
@@ -773,46 +754,41 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Ekomilk_Motor_PCB.webp",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Ekomilk_Motor_PCB.webp",
 
     keywords: [
-  // Original Base Keywords
-  "ekomilk motor pcb",
-  "motor control pcb",
-  "milk analyzer motor board",
-  "ekomilk ultra motor pcb",
-  "ekomilk ultra pro motor pcb",
+      // Original Base Keywords
+      "ekomilk motor pcb",
+      "motor control pcb",
+      "milk analyzer motor board",
+      "ekomilk ultra motor pcb",
+      "ekomilk ultra pro motor pcb",
 
-  // Model & Version Specific Extensions
+      // Model & Version Specific Extensions
+      "advance milk ultra motor pcb",
 
-  "advance milk ultra motor pcb",
+      // Technical & Functional Variants (Pump / Driver / Driver IC)
+      "ekomilk peristaltic pump motor pcb",
+      "milk analyzer motor driver circuit",
+      "12v motor control board for ekomilk",
+      "milk testing machine pump motor pcb",
+      "ekomilk suction pump control board",
 
-  // Technical & Functional Variants (Pump / Driver / Driver IC)
-  "ekomilk peristaltic pump motor pcb",
-  "milk analyzer motor driver circuit",
-  "12v motor control board for ekomilk",
-  "milk testing machine pump motor pcb",
-  "ekomilk suction pump control board",
+      // Commercial & Replacement Terms
+      "ekomilk motor pcb price",
+      "buy ekomilk motor control board",
+      "ekomilk motor board replacement",
+      "milk analyzer motor pcb repair",
+      "ekomilk spare parts motor pcb"
+    ],
 
-  // Commercial & Replacement Terms
-  "ekomilk motor pcb price",
-  "buy ekomilk motor control board",
-  "ekomilk motor board replacement",
-  "milk analyzer motor pcb repair",
-  "ekomilk spare parts motor pcb"
-],
+    metaTitle: "Ekomilk Motor PCB",
 
-    metaTitle:
-      "Ekomilk Motor PCB",
-
-    metaDescription:
-      "Ekomilk Motor PCB for Ultra and Ultra Pro milk analyzers. Replacement motor control board.",
+    metaDescription: "Ekomilk Motor PCB for Ultra and Ultra Pro milk analyzers. Replacement motor control board.",
 
     alt: "Ekomilk Motor PCB",
 
-    description:
-      "Replacement motor control PCB designed for compatible Ekomilk Ultra and Ultra Pro milk analyzer machines.",
+    description: "Replacement motor control PCB designed for compatible Ekomilk Ultra and Ultra Pro milk analyzer machines.",
 
     keyFeatures: [
       "Motor control PCB",
@@ -830,7 +806,8 @@ export const spareParts: SparePart[] = [
       Compatibility: "Ekomilk Ultra / Ultra Pro",
       Voltage: "12V DC",
       Condition: "New"
-    }
+    },
+    updatedAt: "2026-12-10",
   },
 
   {
@@ -843,47 +820,43 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Lactoscan_Motor.webp",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Lactoscan_Motor.webp",
 
     keywords: [
-  // Original Base Keywords
-  "lactoscan motor",
-  "lactoscan dc motor",
-  "milk analyzer motor",
-  "12v lactoscan motor",
-  "lactoscan spare parts",
+      // Original Base Keywords
+      "lactoscan motor",
+      "lactoscan dc motor",
+      "milk analyzer motor",
+      "12v lactoscan motor",
+      "lactoscan spare parts",
 
-  // Specific Functional Types (Pump, Peristaltic, Intake)
-  "lactoscan peristaltic pump motor",
-  "milk analyzer suction pump motor",
-  "lactoscan intake motor",
-  "milk analyzer cleaning pump motor",
+      // Specific Functional Types (Pump, Peristaltic, Intake)
+      "lactoscan peristaltic pump motor",
+      "milk analyzer suction pump motor",
+      "lactoscan intake motor",
+      "milk analyzer cleaning pump motor",
 
-  // Technical & Specification Variations
-  "12v dc motor for milk analyzer",
-  "lactoscan gear motor 12v",
-  "milk testing machine pump motor",
-  "ultrasonic milk analyzer sample pump motor",
+      // Technical & Specification Variations
+      "12v dc motor for milk analyzer",
+      "lactoscan gear motor 12v",
+      "milk testing machine pump motor",
+      "ultrasonic milk analyzer sample pump motor",
 
-  // Commercial & Model Compatibility
-  "lactoscan motor price",
-  "buy lactoscan motor online",
-  "lactoscan s motor replacement",
-  "lactoscan mcc motor",
-  "milk analyzer motor repair and replacement"
-],
+      // Commercial & Model Compatibility
+      "lactoscan motor price",
+      "buy lactoscan motor online",
+      "lactoscan s motor replacement",
+      "lactoscan mcc motor",
+      "milk analyzer motor repair and replacement"
+    ],
 
-    metaTitle:
-      "Lactoscan Motor",
+    metaTitle: "Lactoscan Motor",
 
-    metaDescription:
-      "12V DC replacement motor for compatible Lactoscan milk analyzer machines.",
+    metaDescription: "12V DC replacement motor for compatible Lactoscan milk analyzer machines.",
 
     alt: "Lactoscan Motor",
 
-    description:
-      "Replacement 12V DC geared motor for compatible Lactoscan milk analyzer machines, designed for reliable sample suction and smooth operation.",
+    description: "Replacement 12V DC geared motor for compatible Lactoscan milk analyzer machines, designed for reliable sample suction and smooth operation.",
 
     keyFeatures: [
       "12V DC geared motor",
@@ -902,7 +875,8 @@ export const spareParts: SparePart[] = [
       Voltage: "12V DC",
       MotorType: "DC Geared Motor",
       Condition: "New"
-    }
+    },
+    updatedAt: "2026-12-10",
   },
 
   {
@@ -915,53 +889,49 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Milk_Analyzer_Plastic_Body_Cabinet.webp",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Milk_Analyzer_Plastic_Body_Cabinet.webp",
 
-   keywords: [
-  // Original Base Keywords
-  "milk analyzer cabinet",
-  "ekomilk cabinet",
-  "milk analyzer body",
-  "milk analyzer housing",
-  "ekomilk plastic body",
-  "milk analyzer cover",
+    keywords: [
+      // Original Base Keywords
+      "milk analyzer cabinet",
+      "ekomilk cabinet",
+      "milk analyzer body",
+      "milk analyzer housing",
+      "ekomilk plastic body",
+      "milk analyzer cover",
 
-  // Material & Construction Types
-  "abs plastic milk analyzer body",
-  "stainless steel milk analyzer cabinet",
-  "ekomilk outer body case",
-  "milk testing machine plastic casing",
+      // Material & Construction Types
+      "abs plastic milk analyzer body",
+      "stainless steel milk analyzer cabinet",
+      "ekomilk outer body case",
+      "milk testing machine plastic casing",
 
-  // Specific Sub-Sections & Cover Parts
-  "milk analyzer top cover",
-  "ekomilk bottom base housing",
-  "milk analyzer front panel casing",
-  "milk tester handle and cabinet assembly",
+      // Specific Sub-Sections & Cover Parts
+      "milk analyzer top cover",
+      "ekomilk bottom base housing",
+      "milk analyzer front panel casing",
+      "milk tester handle and cabinet assembly",
 
-  // Model-Specific Enclosures
-  "ekomilk ultra cabinet",
-  "ekomilk ultra pro body housing",
-  "ekomilk bond body cabinet",
-  "advance milk analyzer outer case",
+      // Model-Specific Enclosures
+      "ekomilk ultra cabinet",
+      "ekomilk ultra pro body housing",
+      "ekomilk bond body cabinet",
+      "advance milk analyzer outer case",
 
-  // Commercial, Replacement & B2B Keywords
-  "milk analyzer cabinet price",
-  "ekomilk replacement body cover",
-  "buy milk testing machine outer cabinet",
-  "dairy milk tester spare body parts"
-],
+      // Commercial, Replacement & B2B Keywords
+      "milk analyzer cabinet price",
+      "ekomilk replacement body cover",
+      "buy milk testing machine outer cabinet",
+      "dairy milk tester spare body parts"
+    ],
 
-    metaTitle:
-      "Milk Analyzer Plastic Body Cabinet",
+    metaTitle: "Milk Analyzer Plastic Body Cabinet",
 
-    metaDescription:
-      "Durable replacement plastic body cabinet for compatible Ekomilk milk analyzer machines.",
+    metaDescription: "Durable replacement plastic body cabinet for compatible Ekomilk milk analyzer machines.",
 
     alt: "Milk Analyzer Plastic Body Cabinet",
 
-    description:
-      "Replacement ABS plastic outer cabinet designed for compatible Ekomilk milk analyzer machines. Helps protect internal components and restore the external housing.",
+    description: "Replacement ABS plastic outer cabinet designed for compatible Ekomilk milk analyzer machines. Helps protect internal components and restore the external housing.",
 
     keyFeatures: [
       "Durable ABS plastic body",
@@ -981,7 +951,8 @@ export const spareParts: SparePart[] = [
       Color: "White",
       Condition: "New",
       Installation: "Ready to Install"
-    }
+    },
+    updatedAt: "2026-12-10",
   },
 
   {
@@ -994,44 +965,40 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "1 Year",
 
-    photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Ekomilk_Ultra_Milk_Analyzer.webp",
+    photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Ekomilk_Ultra_Milk_Analyzer.webp",
 
     keywords: [
-  // Core Machine & Ultrasonic Search Terms
-  "ekomilk ultra",
-  "ekomilk ultra milk analyzer",
-  "milk analyzer",
-  "milk testing machine",
-  "ultrasonic milk analyzer",
-  "dairy milk analyzer",
+      // Core Machine & Ultrasonic Search Terms
+      "ekomilk ultra",
+      "ekomilk ultra milk analyzer",
+      "milk analyzer",
+      "milk testing machine",
+      "ultrasonic milk analyzer",
+      "dairy milk analyzer",
 
-  // Parameter-Specific (Fat, SNF, Testing)
-  "milk fat analyzer",
-  "snf analyzer",
-  "fat snf testing machine",
-  "automatic milk tester",
+      // Parameter-Specific (Fat, SNF, Testing)
+      "milk fat analyzer",
+      "snf analyzer",
+      "fat snf testing machine",
+      "automatic milk tester",
 
-  // High-Intent & Commercial Variations
-  "ekomilk ultra price",
-  "buy ekomilk ultra milk analyzer",
-  "milk analyzer machine price",
-  "dairy testing equipment suppliers",
+      // High-Intent & Commercial Variations
+      "ekomilk ultra price",
+      "buy ekomilk ultra milk analyzer",
+      "milk analyzer machine price",
+      "dairy testing equipment suppliers",
 
-  // Supplier / Brand Identifier
-  "jai shree equipment dairy"
-],
+      // Supplier / Brand Identifier
+      "jai shree equipment dairy"
+    ],
 
-    metaTitle:
-      "Ekomilk Ultra Milk Analyzer",
+    metaTitle: "Ekomilk Ultra Milk Analyzer",
 
-    metaDescription:
-      "Ekomilk Ultra ultrasonic milk analyzer for fast milk testing. Measures Fat, SNF, Density, Protein and other milk parameters.",
+    metaDescription: "Ekomilk Ultra ultrasonic milk analyzer for fast milk testing. Measures Fat, SNF, Density, Protein and other milk parameters.",
 
     alt: "Ekomilk Ultra Milk Analyzer",
 
-    description:
-      "High-performance ultrasonic milk analyzer designed for rapid milk quality testing. Measures Fat, SNF, Density, Protein, Lactose, Added Water, Salts, Freezing Point and Temperature.",
+    description: "High-performance ultrasonic milk analyzer designed for rapid milk quality testing. Measures Fat, SNF, Density, Protein, Lactose, Added Water, Salts, Freezing Point and Temperature.",
 
     keyFeatures: [
       "Ultrasonic milk analysis technology",
@@ -1050,15 +1017,15 @@ export const spareParts: SparePart[] = [
       ProductType: "Milk Analyzer",
       Model: "Ekomilk Ultra",
       Technology: "Ultrasonic",
-      Parameters:
-        "Fat, SNF, Density, Protein, Lactose, Added Water, Salts, Freezing Point, Temperature",
+      Parameters: "Fat, SNF, Density, Protein, Lactose, Added Water, Salts, Freezing Point, Temperature",
       TestingTime: "Approx. 30 Seconds",
       Display: "LCD Display",
       Interface: "USB / RS232",
       PowerSupply: "12V DC",
       Condition: "New",
       Warranty: "1 Year"
-    }
+    },
+   updatedAt: "2026-12-10",
   },
 {
   id: 15,
@@ -1070,43 +1037,38 @@ export const spareParts: SparePart[] = [
   stockStatus: "In Stock",
   warranty: "1 Year",
 
-  photo:
-    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1791967232/milk-analyzer-v22-pcb-board.webp",
+  photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1791967232/milk-analyzer-v22-pcb-board.webp",
 
   keywords: [
-  "milk analyzer v22 pcb board",
-  "latest version pcb-v22",
-  "advance milk ultra v22 pcb",
-  "milk analyzer latest version pcb board",
-  "all milk analyzer machine ultra pcb",
-  "new milk analyzer pcb board",
-  "ekomilk ultra v22 pcb board",
-  "ekomilk ultra v22 control board",
-  "ekomilk pcb",
-  "ekomilk motherboard",
-  "ekomilk ultra pro main pcb",
-  "ekomilk sensor pcb board",
-  "ekomilk pcb price",
-  "ekomilk ultra pcb price",
-  "buy milk analyzer pcb board",
-  "milk analyzer v22 pcb price",
-  "milk analyzer replacement motherboard",
-  "milk analyzer control board",
-  "milk analyzer spare parts",
-  "milk analyzer measuring sensor pcb",
-  "jai shree equipment dairy"
-],
-  metaTitle:
-    "Milk Analyzer V22 PCB Board",
+    "milk analyzer v22 pcb board",
+    "latest version pcb-v22",
+    "advance milk ultra v22 pcb",
+    "milk analyzer latest version pcb board",
+    "all milk analyzer machine ultra pcb",
+    "new milk analyzer pcb board",
+    "ekomilk ultra v22 pcb board",
+    "ekomilk ultra v22 control board",
+    "ekomilk pcb",
+    "ekomilk motherboard",
+    "ekomilk ultra pro main pcb",
+    "ekomilk sensor pcb board",
+    "ekomilk pcb price",
+    "ekomilk ultra pcb price",
+    "buy milk analyzer pcb board",
+    "milk analyzer v22 pcb price",
+    "milk analyzer replacement motherboard",
+    "milk analyzer control board",
+    "milk analyzer spare parts",
+    "milk analyzer measuring sensor pcb",
+    "jai shree equipment dairy"
+  ],
+  metaTitle: "Milk Analyzer V22 PCB Board",
 
-  metaDescription:
-    "Buy the latest version Milk Analyzer V22 PCB Board for compatible Ultra milk analyzer machines. Price ₹15,000 with a 1-year warranty. Contact Jai Shree Equipment Dairy to confirm compatibility.",
+  metaDescription: "Buy the latest version Milk Analyzer V22 PCB Board for compatible Ultra milk analyzer machines. Price ₹15,000 with a 1-year warranty. Contact Jai Shree Equipment Dairy to confirm compatibility.",
 
-  alt:
-    "Latest Version V22 PCB Control Board for Milk Analyzer Machine",
+  alt: "Latest Version V22 PCB Control Board for Milk Analyzer Machine",
 
-  description:
-    "New latest-version PCB control board for compatible milk analyzer machines, including applicable Ultra models using the PCB-V22 board. The Advance Milk Ultra V22 PCB board is available from Jai Shree Equipment Dairy for ₹15,000 with a 1-year warranty. Please confirm your machine model, PCB revision, voltage, and connector compatibility before ordering or installation.",
+  description: "New latest-version PCB control board for compatible milk analyzer machines, including applicable Ultra models using the PCB-V22 board. The Advance Milk Ultra V22 PCB board is available from Jai Shree Equipment Dairy for ₹15,000 with a 1-year warranty. Please confirm your machine model, PCB revision, voltage, and connector compatibility before ordering or installation.",
 
   keyFeatures: [
     "New latest-version PCB-V22 control board",
@@ -1125,19 +1087,16 @@ export const spareParts: SparePart[] = [
     ProductType: "PCB Control Board",
     Model: "Advance Milk Ultra V22",
     PCBVersion: "Latest Version PCB-V22",
-    Compatibility:
-      "Compatible models only; confirm exact machine model before ordering",
-    Voltage:
-      "Confirm from PCB label or manufacturer",
-    Interface:
-      "Confirm connector and board revision",
-    PrinterCompatibility:
-      "Confirm before ordering",
+    Compatibility: "Compatible models only; confirm exact machine model before ordering",
+    Voltage: "Confirm from PCB label or manufacturer",
+    Interface: "Confirm connector and board revision",
+    PrinterCompatibility: "Confirm before ordering",
     Condition: "New",
     StockStatus: "In Stock",
     Warranty: "1 Year",
     Price: "₹15,000"
-  }
+  },
+  updatedAt: "2026-12-10",
 },
 {
   id: 16,
@@ -1149,8 +1108,7 @@ export const spareParts: SparePart[] = [
   stockStatus: "In Stock",
   warranty: "6 Months",
 
-  photo:
-    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1793890931/lactoscan_milk_analyzer_sensor.webp",
+  photo: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1793890931/lactoscan_milk_analyzer_sensor.webp",
 
   keywords: [
     // Core & Base Keywords
@@ -1183,16 +1141,13 @@ export const spareParts: SparePart[] = [
     "milk analyzer sensor spare parts"
   ],
 
-  metaTitle:
-    "Lactoscan Milk Analyzer Sensor",
+  metaTitle: "Lactoscan Milk Analyzer Sensor",
 
-  metaDescription:
-    "Buy replacement Lactoscan Milk Analyzer Sensor for high-accuracy fat, SNF, and density testing. Compatible with Lactoscan S, SA, SL30, and MCC models.",
+  metaDescription: "Buy replacement Lactoscan Milk Analyzer Sensor for high-accuracy fat, SNF, and density testing. Compatible with Lactoscan S, SA, SL30, and MCC models.",
 
   alt: "Lactoscan Milk Analyzer Sensor",
 
-  description:
-    "High-accuracy replacement ultrasonic sensor designed for Lactoscan milk analyzer machines. Delivers precise detection of milk fat, SNF, and density with durable, laboratory-grade performance.",
+  description: "High-accuracy replacement ultrasonic sensor designed for Lactoscan milk analyzer machines. Delivers precise detection of milk fat, SNF, and density with durable, laboratory-grade performance.",
 
   keyFeatures: [
     "Ultrasonic multi-parameter sensing",
@@ -1213,6 +1168,7 @@ export const spareParts: SparePart[] = [
     Weight: "220 g",
     OperatingVoltage: "12V DC",
     Condition: "New"
-  }
+  },
+  updatedAt: "2026-12-10",
 },
 ];
