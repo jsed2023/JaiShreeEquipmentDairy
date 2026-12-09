@@ -4,7 +4,6 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import llms from "astro-llms-md";
-
 import fs from "node:fs";
 
 import {
@@ -15,7 +14,7 @@ import {
 } from "./src/config/products";
 
 import { siteConfig } from "./src/config/site";
-import { SparePart } from "./src/config/spareparts";
+import { spareParts } from "./src/config/spareparts";
 
 // Package version
 const packageData = JSON.parse(
@@ -25,34 +24,36 @@ const packageData = JSON.parse(
 // Website URL
 const SITE_URL = siteConfig.url.replace(/\/+$/, "");
 
+// Fallback date for all sitemap pages
+const SITE_LASTMOD = new Date(siteConfig.updatedAt);
+
 // Spare Parts category route
 const sparePartsRoute =
   siteConfig.navItems.find(
     (item) => item.label === "Spare Parts"
   )?.href || "/milk-testing-machine-spare-parts";
 
-// Store page URL and last modified date
+// Product lastmod map
 const productLastmod = new Map();
 
 // Normalize URL path
 function normalizePath(path) {
-  return path
-    .split("?")[0]
-    .split("#")[0]
-    .replace(/\/+$/, "") || "/";
+  return (
+    path
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\/+$/, "") || "/"
+  );
 }
 
-// Add products to lastmod map
+// Add product-specific lastmod dates
 function addLastmod(items, categoryPath) {
   if (!Array.isArray(items)) return;
 
   for (const item of items) {
-    if (!item || !item.updatedAt) continue;
+    if (!item || !item.updatedAt || !item.url) continue;
 
-    const itemUrl = item.url || item.href;
-
-    if (!itemUrl) continue;
-
+    const itemUrl = item.url;
     let pathname;
 
     if (
@@ -77,16 +78,13 @@ function addLastmod(items, categoryPath) {
   }
 }
 
-// Product category routes
+// Product category dates
 addLastmod(
   automaticMilkCollectionSystem,
   "/automatic-milk-collection-system"
 );
 
-addLastmod(
-  creamSeparatorMachine,
-  "/dairy-equipment"
-);
+addLastmod(creamSeparatorMachine, "/dairy-equipment");
 
 addLastmod(
   MilkAnalyzerMachines,
@@ -98,15 +96,7 @@ addLastmod(
   "/milk-testing-equipment"
 );
 
-// Spare Parts data
-// Supports an array or an object containing product records.
-const sparePartItems = Array.isArray(SparePart)
-  ? SparePart
-  : Object.values(SparePart || {}).flatMap((value) =>
-      Array.isArray(value) ? value : [value]
-    );
-
-addLastmod(sparePartItems, sparePartsRoute);
+addLastmod(spareParts, sparePartsRoute);
 
 // Astro configuration
 export default defineConfig({
@@ -127,16 +117,23 @@ export default defineConfig({
           new URL(item.url).pathname
         );
 
-        const updatedAt = productLastmod.get(pathname);
+        // Product-specific date takes priority
+        const productDate = productLastmod.get(pathname);
 
-        if (updatedAt) {
-          return {
-            ...item,
-            lastmod: updatedAt,
-          };
-        }
+        // Otherwise use existing sitemap date or site date
+        const lastmod =
+          productDate ||
+          item.lastmod ||
+          (
+            !Number.isNaN(SITE_LASTMOD.getTime())
+              ? SITE_LASTMOD.toISOString()
+              : undefined
+          );
 
-        return item;
+        return {
+          ...item,
+          ...(lastmod ? { lastmod } : {}),
+        };
       },
     }),
 
