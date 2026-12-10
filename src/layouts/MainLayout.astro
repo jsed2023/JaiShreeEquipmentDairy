@@ -1,4 +1,3 @@
-
 ---
 import "@/styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
@@ -9,7 +8,7 @@ import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import PageLoader from "@/components/PageLoader.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import ProductTools from "@/components/webmcp/ProductTools";
-import { metaKeywords, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 
 interface Props {
   title?: string;
@@ -42,28 +41,33 @@ const {
 } = Astro.props;
 
 // ========================================
-// SEO KEYWORDS
-// ========================================
-
-const keywordData = metaKeywords?.[0];
-
-const finalKeywords = Array.isArray(keywords)
-  ? keywords.join(", ")
-  : keywords || keywordData?.keywords || "";
-
-// ========================================
-// PAGE TITLE
-// ========================================
-
-const pageTitle = title.includes(siteConfig.name)
-  ? title
-  : `${title} - ${siteConfig.name}`;
-
-// ========================================
-// SITE URL
+// SITE CONFIGURATION
 // ========================================
 
 const siteUrl = siteConfig.url.replace(/\/+$/, "");
+const siteName = siteConfig.name;
+
+// ========================================
+// SEO TITLE
+// ========================================
+
+const pageTitle = title.toLowerCase().includes(siteName.toLowerCase())
+  ? title
+  : `${title} | ${siteName}`;
+
+// ========================================
+// META DESCRIPTION
+// ========================================
+
+const finalDescription = description.trim();
+
+// ========================================
+// KEYWORDS
+// ========================================
+
+const finalKeywords = Array.isArray(keywords)
+  ? keywords.join(", ")
+  : keywords || "";
 
 // ========================================
 // CANONICAL URL
@@ -73,11 +77,9 @@ const rawCanonical = canonical
   ? new URL(canonical, `${siteUrl}/`)
   : new URL(Astro.url.pathname, `${siteUrl}/`);
 
-// Remove query parameters and hash
 rawCanonical.search = "";
 rawCanonical.hash = "";
 
-// Remove trailing slash except homepage
 if (rawCanonical.pathname !== "/") {
   rawCanonical.pathname = rawCanonical.pathname.replace(/\/+$/, "");
 }
@@ -89,11 +91,15 @@ const canonicalUrl = rawCanonical.href;
 // ========================================
 
 const finalOgTitle = ogTitle || pageTitle;
-const finalOgDescription = ogDescription || description;
+const finalOgDescription = ogDescription || finalDescription;
 
-const finalOgImage =
-  ogImage ||
+const defaultOgImage =
   "https://res.cloudinary.com/dddhtbuzs/image/upload/f_auto,q_auto,w_1200/v1728902101/bp2mmtxztn5xuzjdeuop.png";
+
+const finalOgImage = new URL(
+  ogImage || defaultOgImage,
+  `${siteUrl}/`,
+).href;
 
 // ========================================
 // ROBOTS
@@ -101,13 +107,13 @@ const finalOgImage =
 
 const finalRobots = noindex
   ? "noindex, nofollow"
-  : robots || "index, follow";
+  : robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 // ========================================
 // SITEMAP
 // ========================================
 
-const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
+const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 ---
 
 <!doctype html>
@@ -126,8 +132,9 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
     <!-- Primary SEO -->
     <title>{pageTitle}</title>
 
-    <meta name="description" content={description} />
+    <meta name="description" content={finalDescription} />
     <meta name="robots" content={finalRobots} />
+    <meta name="googlebot" content={finalRobots} />
     <meta name="author" content={author} />
 
     {finalKeywords && (
@@ -136,10 +143,13 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
 
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Canonical URL -->
+    <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Google Search Console Verification -->
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href={sitemapUrl} />
+
+    <!-- Google Search Console -->
     <meta
       name="google-site-verification"
       content="szRN11DRRCd9NtuijX2dAAtPfaV_EGAfuwSv_iM7t94"
@@ -150,42 +160,29 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
-    <!-- ARD Discovery -->
-    <link rel="ard" href="/.well-known/ard.json" />
-
-   <link
-  rel="sitemap"
-  type="application/xml"
-  href={`${siteUrl}/sitemap-index.xml`}
-/>
-
-    <!-- Open Graph SEO -->
+    <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={finalOgTitle} />
     <meta property="og:description" content={finalOgDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={finalOgImage} />
-    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:image:alt" content={finalOgTitle} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
-    <!-- Twitter SEO -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={finalOgTitle} />
     <meta name="twitter:description" content={finalOgDescription} />
     <meta name="twitter:image" content={finalOgImage} />
-    <meta name="twitter:image:alt" content={pageTitle} />
+    <meta name="twitter:image:alt" content={finalOgTitle} />
 
-    <!-- PWA Manifest -->
+    <!-- PWA -->
     <link rel="manifest" href="/manifest.webmanifest" />
-
     <meta name="theme-color" content="#ffffff" />
-    <meta
-      name="application-name"
-      content="Jai Shree Equipment Dairy"
-    />
+    <meta name="application-name" content={siteName} />
     <meta name="color-scheme" content="light dark" />
 
     <!-- Theme Initialization -->
@@ -237,7 +234,6 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
               l !== "dataLayer" ? "&l=" + l : "";
 
             script.async = true;
-
             script.src =
               "https://www.googletagmanager.com/gtm.js?id=" +
               i +
@@ -273,16 +269,16 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
       gtag("config", "G-RBFDTF7PWV");
     </script>
 
-    <!-- Local Business Structured Data -->
+    <!-- Local Business Schema -->
     <LocalBusinessSchema />
 
-    <!-- Page Specific Head Content -->
+    <!-- Page Specific SEO -->
     <slot name="head" />
   </head>
 
   <body class="min-h-screen bg-background text-foreground antialiased">
 
-    <!-- Google Tag Manager NoScript -->
+    <!-- GTM NoScript -->
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-P3FFNTJ9"
@@ -298,26 +294,22 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
       Skip to main content
     </a>
 
-    <!-- Main Website -->
+    <!-- Website -->
     <PageLoader>
       <div class="relative flex min-h-screen flex-col">
 
         <Navbar />
 
         <main id="main-content" class="grow w-full">
-          <div
-            class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8"
-          >
+          <div class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
             <slot />
           </div>
         </main>
 
-        <!-- Product Tools -->
         <ProductTools client:load />
 
         <Footer />
 
-        <!-- WhatsApp -->
         <WhatsAppButton />
 
       </div>
