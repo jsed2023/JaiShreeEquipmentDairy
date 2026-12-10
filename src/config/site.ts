@@ -23,7 +23,7 @@ export const siteConfig = {
   description:
     "Established in 2020 by Akshay Choudhary, Sri Ganganagar-based Jai Shree Equipment Dairy supplies milk testing machines and dairy equipment across Rajasthan.",
   url: "https://jaishreeequipmentdairy.co.in",
-  updatedAt: "2026-12-10",
+  lastModified: "2026-12-10",
   navItems: [
     {
       label: "Home",
