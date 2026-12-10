@@ -32,7 +32,6 @@ import {
   ShieldCheck,
   HeartHandshake,
   FileText,
-  BadgeIndianRupee,
 } from "lucide-react";
 
 import type {
