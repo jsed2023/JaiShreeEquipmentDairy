@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import llms from "astro-llms-md";
 import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -16,6 +17,14 @@ import {
 
 import { siteConfig } from "./src/config/site";
 import { spareParts } from "./src/config/spareparts";
+
+// ========================================
+// PROJECT ROOT
+// ========================================
+
+const PROJECT_ROOT = fileURLToPath(
+  new URL(".", import.meta.url)
+);
 
 // ========================================
 // PACKAGE VERSION
@@ -40,9 +49,10 @@ const SITE_ORIGIN = new URL(SITE_URL).origin;
 // ========================================
 
 const productLastmod = new Map();
+const staticLastmod = new Map();
 
-function normalizePath(path) {
-  const cleanPath = path
+function normalizePath(urlPath) {
+  const cleanPath = urlPath
     .split("?")[0]
     .split("#")[0]
     .replace(/\/+$/, "");
@@ -114,6 +124,108 @@ function addLastmod(items, categoryPath) {
 }
 
 // ========================================
+// STATIC PAGE LASTMOD HELPER
+// ========================================
+
+function getStaticPageLastmod() {
+  const pagesDirectory = path.join(
+    PROJECT_ROOT,
+    "src",
+    "pages"
+  );
+
+  if (!fs.existsSync(pagesDirectory)) {
+    return;
+  }
+
+  const supportedExtensions = [
+    ".astro",
+    ".html",
+    ".md",
+    ".mdx",
+  ];
+
+  function scanDirectory(directory) {
+    const entries = fs.readdirSync(directory, {
+      withFileTypes: true,
+    });
+
+    for (const entry of entries) {
+      const fullPath = path.join(
+        directory,
+        entry.name
+      );
+
+      if (entry.isDirectory()) {
+        scanDirectory(fullPath);
+        continue;
+      }
+
+      if (!entry.isFile()) continue;
+
+      const extension = path.extname(entry.name);
+
+      if (!supportedExtensions.includes(extension)) {
+        continue;
+      }
+
+      let relativePath = path.relative(
+        pagesDirectory,
+        fullPath
+      );
+
+      relativePath = relativePath.replace(/\\/g, "/");
+
+      // Ignore private and special Astro routes
+      if (
+        relativePath.startsWith("_") ||
+        relativePath.split("/").some(
+          (part) => part.startsWith("_")
+        )
+      ) {
+        continue;
+      }
+
+      let routePath = relativePath.replace(
+        /\.(astro|html|md|mdx)$/i,
+        ""
+      );
+
+      // index.astro -> /
+      if (
+        routePath === "index" ||
+        routePath.endsWith("/index")
+      ) {
+        routePath = routePath.replace(/\/index$/, "");
+      }
+
+      // Astro dynamic routes cannot be mapped
+      // automatically from filenames.
+      if (
+        routePath
+          .split("/")
+          .some((part) => part.startsWith("["))
+      ) {
+        continue;
+      }
+
+      const pathname = normalizePath(
+        `/${routePath}`
+      );
+
+      const stats = fs.statSync(fullPath);
+
+      staticLastmod.set(
+        pathname,
+        stats.mtime
+      );
+    }
+  }
+
+  scanDirectory(pagesDirectory);
+}
+
+// ========================================
 // PRODUCT CATEGORIES
 // ========================================
 
@@ -152,11 +264,16 @@ addLastmod(
 );
 
 // ========================================
+// COLLECT STATIC PAGE DATES
+// ========================================
+
+getStaticPageLastmod();
+
+// ========================================
 // ASTRO CONFIGURATION
 // ========================================
 
 export default defineConfig({
-
   site: SITE_URL,
 
   trailingSlash: "never",
@@ -179,9 +296,8 @@ export default defineConfig({
         );
 
         // Exclude Google verification file
-        return !pathname.startsWith(
-          "googlebfb8d557a6978b01"
-        );
+        return pathname !==
+          "/googlebfb8d557a6978b01.html";
       },
 
       serialize(item) {
@@ -192,11 +308,16 @@ export default defineConfig({
         const productDate =
           productLastmod.get(pathname);
 
+        const staticDate =
+          staticLastmod.get(pathname);
+
         const existingDate =
           parseDate(item.lastmod);
 
         const lastmod =
-          productDate || existingDate;
+          productDate ||
+          staticDate ||
+          existingDate;
 
         return {
           ...item,
@@ -236,9 +357,12 @@ export default defineConfig({
         packageData.version
       ),
     },
+
     resolve: {
       alias: {
-        "@": fileURLToPath(new URL("./src", import.meta.url)),
+        "@": fileURLToPath(
+          new URL("./src", import.meta.url)
+        ),
       },
     },
   },
@@ -260,5 +384,4 @@ export default defineConfig({
       },
     ],
   },
-
 });
