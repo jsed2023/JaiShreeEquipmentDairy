@@ -179,7 +179,7 @@ export default defineConfig({
 
         // Exclude Google verification file
         return !pathname.startsWith(
-          "/googlebfb8d557a6978b01"
+          "googlebfb8d557a6978b01"
         );
       },
 
