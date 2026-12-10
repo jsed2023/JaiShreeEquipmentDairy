@@ -1,5 +1,5 @@
 import type { Products } from "@/types";
-import { cld } from "@/utils/cloudinary";
+import { cld } from "../utils/cloudinary";
 export type Product = {
   url: string;
   category:
