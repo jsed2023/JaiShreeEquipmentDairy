@@ -34,16 +34,16 @@ const packageData = JSON.parse(
 const SITE_URL = siteConfig.url.replace(/\/+$/, "");
 
 // ========================================
-// PRODUCT LASTMOD MAP
+// SITEMAP LASTMOD MAP
 // ========================================
 
-const productLastmod = new Map<string, Date>();
+const productLastmod = new Map();
 
 // ========================================
 // NORMALIZE URL PATH
 // ========================================
 
-function normalizePath(path: string): string {
+function normalizePath(path) {
   const cleanPath = path
     .split("?")[0]
     .split("#")[0]
@@ -56,10 +56,10 @@ function normalizePath(path: string): string {
 // SAFE DATE PARSER
 // ========================================
 
-function parseDate(value: unknown): Date | undefined {
+function parseDate(value) {
   if (!value) return undefined;
 
-  const date = new Date(value as string);
+  const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
     return undefined;
@@ -72,38 +72,38 @@ function parseDate(value: unknown): Date | undefined {
 // ADD PRODUCT LASTMOD DATES
 // ========================================
 
-function addLastmod(
-  items: unknown,
-  categoryPath: string
-): void {
+function addLastmod(items, categoryPath) {
   if (!Array.isArray(items)) return;
 
   for (const item of items) {
     if (!item || typeof item !== "object") continue;
 
-    const product = item as {
-      url?: string;
-      updatedAt?: string;
-    };
+    if (!item.url || !item.updatedAt) continue;
 
-    if (!product.url || !product.updatedAt) continue;
-
-    let pathname: string;
+    let pathname;
 
     try {
       if (
-        product.url.startsWith("http://") ||
-        product.url.startsWith("https://")
+        item.url.startsWith("http://") ||
+        item.url.startsWith("https://")
       ) {
-        pathname = new URL(product.url).pathname;
-      } else if (product.url.startsWith("/")) {
-        pathname = new URL(product.url, SITE_URL).pathname;
+        const productUrl = new URL(item.url);
+
+        // Only include URLs from this website
+        if (productUrl.origin !== SITE_URL) continue;
+
+        pathname = productUrl.pathname;
+      } else if (item.url.startsWith("/")) {
+        pathname = new URL(
+          item.url,
+          `${SITE_URL}/`
+        ).pathname;
       } else {
         const categoryBase =
           `${SITE_URL}${categoryPath.replace(/\/+$/, "")}/`;
 
         pathname = new URL(
-          product.url,
+          item.url,
           categoryBase
         ).pathname;
       }
@@ -111,7 +111,7 @@ function addLastmod(
       continue;
     }
 
-    const updatedDate = parseDate(product.updatedAt);
+    const updatedDate = parseDate(item.updatedAt);
 
     if (!updatedDate) continue;
 
@@ -123,45 +123,34 @@ function addLastmod(
 }
 
 // ========================================
-// AUTOMATIC MILK COLLECTION SYSTEM
+// PRODUCT CATEGORY LASTMOD DATES
 // ========================================
 
+// Automatic Milk Collection System
 addLastmod(
   automaticMilkCollectionSystem,
   "/automatic-milk-collection-system"
 );
 
-// ========================================
-// DAIRY EQUIPMENT
-// ========================================
-
+// Cream Separator and Dairy Equipment
 addLastmod(
   creamSeparatorMachine,
   "/dairy-equipment"
 );
 
-// ========================================
-// MILK ANALYZER MACHINES
-// ========================================
-
+// Milk Analyzer Machines
 addLastmod(
   MilkAnalyzerMachines,
   "/milk-analyzer-machines"
 );
 
-// ========================================
-// MILK TESTING EQUIPMENT
-// ========================================
-
+// Milk Testing Equipment
 addLastmod(
   MilkTestingEquipment,
   "/milk-testing-equipment"
 );
 
-// ========================================
-// SPARE PARTS
-// ========================================
-
+// Spare Parts
 const sparePartsRoute =
   siteConfig.navItems.find(
     (item) => item.label === "Spare Parts"
@@ -177,13 +166,13 @@ addLastmod(
 // ========================================
 
 export default defineConfig({
-  // Website base URL
+  // Website URL
   site: SITE_URL,
 
   // Clean URLs without trailing slash
   trailingSlash: "never",
 
-  // Static build format
+  // Static build
   build: {
     format: "file",
   },
@@ -205,17 +194,20 @@ export default defineConfig({
           new URL(item.url).pathname
         );
 
-        // Product-specific updatedAt takes priority
+        // Product-specific updatedAt priority
         const productDate = productLastmod.get(pathname);
 
-        // Preserve Astro-generated lastmod when available
+        // Preserve Astro-generated date if available
+        const existingDate = parseDate(item.lastmod);
+
         const lastmod =
-          productDate ||
-          parseDate(item.lastmod);
+          productDate || existingDate;
 
         return {
           ...item,
-          ...(lastmod ? { lastmod } : {}),
+          ...(lastmod
+            ? { lastmod: lastmod.toISOString() }
+            : {}),
         };
       },
     }),
