@@ -45,7 +45,7 @@ const SITE_URL = siteConfig.url.replace(/\/+$/, "");
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 
 // ========================================
-// SITEMAP LASTMOD
+// LASTMOD MAPS
 // ========================================
 
 const productLastmod = new Map();
@@ -124,7 +124,7 @@ function addLastmod(items, categoryPath) {
 }
 
 // ========================================
-// STATIC PAGE LASTMOD HELPER
+// STATIC PAGE LASTMOD
 // ========================================
 
 function getStaticPageLastmod() {
@@ -134,9 +134,7 @@ function getStaticPageLastmod() {
     "pages"
   );
 
-  if (!fs.existsSync(pagesDirectory)) {
-    return;
-  }
+  if (!fs.existsSync(pagesDirectory)) return;
 
   const supportedExtensions = [
     ".astro",
@@ -172,14 +170,13 @@ function getStaticPageLastmod() {
       let relativePath = path.relative(
         pagesDirectory,
         fullPath
-      );
+      ).replace(/\\/g, "/");
 
-      relativePath = relativePath.replace(/\\/g, "/");
+      const routeParts = relativePath.split("/");
 
-      // Ignore private and special Astro routes
+      // Ignore private routes
       if (
-        relativePath.startsWith("_") ||
-        relativePath.split("/").some(
+        routeParts.some(
           (part) => part.startsWith("_")
         )
       ) {
@@ -191,22 +188,21 @@ function getStaticPageLastmod() {
         ""
       );
 
-      // index.astro -> /
-      if (
-        routePath === "index" ||
-        routePath.endsWith("/index")
-      ) {
-        routePath = routePath.replace(/\/index$/, "");
-      }
-
-      // Astro dynamic routes cannot be mapped
-      // automatically from filenames.
+      // Ignore dynamic routes here.
       if (
         routePath
           .split("/")
           .some((part) => part.startsWith("["))
       ) {
         continue;
+      }
+
+      // index.astro -> /
+      if (
+        routePath === "index" ||
+        routePath.endsWith("/index")
+      ) {
+        routePath = routePath.replace(/\/index$/, "");
       }
 
       const pathname = normalizePath(
@@ -224,6 +220,46 @@ function getStaticPageLastmod() {
 
   scanDirectory(pagesDirectory);
 }
+
+// ========================================
+// SITE CONFIG NAVIGATION URLS
+// ========================================
+
+const siteConfigPages = new Set();
+
+function collectSiteConfigPages(items) {
+  if (!Array.isArray(items)) return;
+
+  for (const item of items) {
+    if (!item || typeof item !== "object") continue;
+
+    if (typeof item.href === "string") {
+      try {
+        const url = new URL(item.href, SITE_URL);
+
+        if (url.origin === SITE_ORIGIN) {
+          siteConfigPages.add(
+            normalizePath(url.pathname)
+          );
+        }
+      } catch {
+        // Ignore invalid URLs
+      }
+    }
+
+    // Nested navigation
+    if (Array.isArray(item.children)) {
+      collectSiteConfigPages(item.children);
+    }
+
+    if (Array.isArray(item.items)) {
+      collectSiteConfigPages(item.items);
+    }
+  }
+}
+
+// Collect navigation pages
+collectSiteConfigPages(siteConfig.navItems);
 
 // ========================================
 // PRODUCT CATEGORIES
@@ -282,10 +318,6 @@ export default defineConfig({
     format: "file",
   },
 
-  // ======================================
-  // ASTRO INTEGRATIONS
-  // ======================================
-
   integrations: [
     react(),
 
@@ -295,7 +327,6 @@ export default defineConfig({
           new URL(page).pathname
         );
 
-        // Exclude Google verification file
         return pathname !==
           "/googlebfb8d557a6978b01.html";
       },
@@ -328,10 +359,6 @@ export default defineConfig({
 
     llms(),
   ],
-
-  // ======================================
-  // VITE CONFIGURATION
-  // ======================================
 
   vite: {
     plugins: [
@@ -366,10 +393,6 @@ export default defineConfig({
       },
     },
   },
-
-  // ======================================
-  // IMAGE CONFIGURATION
-  // ======================================
 
   image: {
     domains: [
