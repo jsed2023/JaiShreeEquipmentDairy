@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import llms from "astro-llms-md";
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import {
   automaticMilkCollectionSystem,
