@@ -28,10 +28,11 @@ const packageData = JSON.parse(
 );
 
 // ========================================
-// WEBSITE URL
+// WEBSITE CONFIGURATION
 // ========================================
 
 const SITE_URL = siteConfig.url.replace(/\/+$/, "");
+const SITE_ORIGIN = new URL(SITE_URL).origin;
 
 // ========================================
 // SITEMAP LASTMOD MAP
@@ -59,7 +60,9 @@ function normalizePath(path) {
 function parseDate(value) {
   if (!value) return undefined;
 
-  const date = new Date(value);
+  const date = value instanceof Date
+    ? value
+    : new Date(value);
 
   if (Number.isNaN(date.getTime())) {
     return undefined;
@@ -76,21 +79,25 @@ function addLastmod(items, categoryPath) {
   if (!Array.isArray(items)) return;
 
   for (const item of items) {
-    if (!item || typeof item !== "object") continue;
-
-    if (!item.url || !item.updatedAt) continue;
+    if (
+      !item ||
+      typeof item !== "object" ||
+      !item.url ||
+      !item.updatedAt
+    ) {
+      continue;
+    }
 
     let pathname;
 
     try {
-      if (
-        item.url.startsWith("http://") ||
-        item.url.startsWith("https://")
-      ) {
+      if (/^https?:\/\//i.test(item.url)) {
         const productUrl = new URL(item.url);
 
-        // Only include URLs from this website
-        if (productUrl.origin !== SITE_URL) continue;
+        // Only website URLs
+        if (productUrl.origin !== SITE_ORIGIN) {
+          continue;
+        }
 
         pathname = productUrl.pathname;
       } else if (item.url.startsWith("/")) {
@@ -123,34 +130,33 @@ function addLastmod(items, categoryPath) {
 }
 
 // ========================================
-// PRODUCT CATEGORY LASTMOD DATES
+// PRODUCT LASTMOD REGISTRATION
 // ========================================
 
-// Automatic Milk Collection System
 addLastmod(
   automaticMilkCollectionSystem,
   "/automatic-milk-collection-system"
 );
 
-// Cream Separator and Dairy Equipment
 addLastmod(
   creamSeparatorMachine,
   "/dairy-equipment"
 );
 
-// Milk Analyzer Machines
 addLastmod(
   MilkAnalyzerMachines,
   "/milk-analyzer-machines"
 );
 
-// Milk Testing Equipment
 addLastmod(
   MilkTestingEquipment,
   "/milk-testing-equipment"
 );
 
-// Spare Parts
+// ========================================
+// SPARE PARTS LASTMOD
+// ========================================
+
 const sparePartsRoute =
   siteConfig.navItems.find(
     (item) => item.label === "Spare Parts"
@@ -166,56 +172,48 @@ addLastmod(
 // ========================================
 
 export default defineConfig({
-  // Website URL
+  // Official website URL
   site: SITE_URL,
 
-  // Clean URLs without trailing slash
+  // Clean URL configuration
   trailingSlash: "never",
 
-  // Static build
+  // Static website build
   build: {
     format: "file",
   },
 
   // ======================================
-  // INTEGRATIONS
+  // ASTRO INTEGRATIONS
   // ======================================
 
   integrations: [
     react(),
 
-    // ====================================
-    // XML SITEMAP
-    // ====================================
-
+    // XML Sitemap
     sitemap({
       serialize(item) {
         const pathname = normalizePath(
           new URL(item.url).pathname
         );
 
-        // Product-specific updatedAt priority
-        const productDate = productLastmod.get(pathname);
+        const productDate =
+          productLastmod.get(pathname);
 
-        // Preserve Astro-generated date if available
-        const existingDate = parseDate(item.lastmod);
+        const existingDate =
+          parseDate(item.lastmod);
 
         const lastmod =
           productDate || existingDate;
 
         return {
           ...item,
-          ...(lastmod
-            ? { lastmod: lastmod.toISOString() }
-            : {}),
+          ...(lastmod ? { lastmod } : {}),
         };
       },
     }),
 
-    // ====================================
-    // LLMS.MD
-    // ====================================
-
+    // LLM Discovery
     llms(),
   ],
 
@@ -230,6 +228,8 @@ export default defineConfig({
 
     build: {
       chunkSizeWarningLimit: 1000,
+      sourcemap: false,
+      cssMinify: true,
     },
 
     define: {
