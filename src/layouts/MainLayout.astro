@@ -1,3 +1,4 @@
+
 ---
 import "@/styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
@@ -40,29 +41,52 @@ const {
   noindex = false,
 } = Astro.props;
 
-const keywordData = metaKeywords[0];
+// ========================================
+// SEO KEYWORDS
+// ========================================
+
+const keywordData = metaKeywords?.[0];
 
 const finalKeywords = Array.isArray(keywords)
   ? keywords.join(", ")
   : keywords || keywordData?.keywords || "";
 
+// ========================================
+// PAGE TITLE
+// ========================================
+
 const pageTitle = title.includes(siteConfig.name)
   ? title
   : `${title} - ${siteConfig.name}`;
 
+// ========================================
+// SITE URL
+// ========================================
+
 const siteUrl = siteConfig.url.replace(/\/+$/, "");
 
-const rawCanonical = canonical
-  ? new URL(canonical, `${siteUrl}`)
-  : new URL(Astro.url.pathname, `${siteUrl}`);
+// ========================================
+// CANONICAL URL
+// ========================================
 
+const rawCanonical = canonical
+  ? new URL(canonical, `${siteUrl}/`)
+  : new URL(Astro.url.pathname, `${siteUrl}/`);
+
+// Remove query parameters and hash
 rawCanonical.search = "";
 rawCanonical.hash = "";
 
 // Remove trailing slash except homepage
-rawCanonical.pathname = rawCanonical.pathname.replace(/\/+$/, "");
+if (rawCanonical.pathname !== "/") {
+  rawCanonical.pathname = rawCanonical.pathname.replace(/\/+$/, "");
+}
 
 const canonicalUrl = rawCanonical.href;
+
+// ========================================
+// OPEN GRAPH
+// ========================================
 
 const finalOgTitle = ogTitle || pageTitle;
 const finalOgDescription = ogDescription || description;
@@ -71,7 +95,19 @@ const finalOgImage =
   ogImage ||
   "https://res.cloudinary.com/dddhtbuzs/image/upload/f_auto,q_auto,w_1200/v1728902101/bp2mmtxztn5xuzjdeuop.png";
 
-const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
+// ========================================
+// ROBOTS
+// ========================================
+
+const finalRobots = noindex
+  ? "noindex, nofollow"
+  : robots || "index, follow";
+
+// ========================================
+// SITEMAP
+// ========================================
+
+const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
 ---
 
 <!doctype html>
@@ -80,30 +116,36 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Cloudinary -->
+    <!-- Resource Optimization -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="dns-prefetch" href="//res.cloudinary.com" />
 
-    <!-- Google Fonts: Only if using Google Fonts CDN -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+    <!-- Primary SEO -->
     <title>{pageTitle}</title>
 
     <meta name="description" content={description} />
     <meta name="robots" content={finalRobots} />
     <meta name="author" content={author} />
 
-    {finalKeywords && <meta name="keywords" content={finalKeywords} />}
+    {finalKeywords && (
+      <meta name="keywords" content={finalKeywords} />
+    )}
 
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Canonical URL -->
     <link rel="canonical" href={canonicalUrl} />
 
+    <!-- Google Search Console Verification -->
     <meta
       name="google-site-verification"
       content="szRN11DRRCd9NtuijX2dAAtPfaV_EGAfuwSv_iM7t94"
     />
 
+    <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
@@ -111,12 +153,14 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
     <!-- ARD Discovery -->
     <link rel="ard" href="/.well-known/ard.json" />
 
+    <!-- Sitemap -->
     <link
       rel="sitemap"
       type="application/xml"
-      href={`${siteUrl}/sitemap-0.xml`}
+      href={sitemapUrl}
     />
 
+    <!-- Open Graph SEO -->
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content={siteConfig.name} />
@@ -128,28 +172,33 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
+    <!-- Twitter SEO -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={finalOgTitle} />
     <meta name="twitter:description" content={finalOgDescription} />
     <meta name="twitter:image" content={finalOgImage} />
     <meta name="twitter:image:alt" content={pageTitle} />
-    <link
-      rel="ard"
-      href="https://jaishreeequipmentdairy.co.in/.well-known/ard.json"
-    />
+
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.webmanifest" />
+
     <meta name="theme-color" content="#ffffff" />
-    <meta name="application-name" content="Jai Shree Equipment Dairy" />
+    <meta
+      name="application-name"
+      content="Jai Shree Equipment Dairy"
+    />
     <meta name="color-scheme" content="light dark" />
 
+    <!-- Theme Initialization -->
     <script is:inline>
       (() => {
         try {
           const savedTheme = localStorage.getItem("theme");
+
           const systemDark = window.matchMedia(
             "(prefers-color-scheme: dark)",
           ).matches;
+
           const theme =
             savedTheme === "light" || savedTheme === "dark"
               ? savedTheme
@@ -157,7 +206,11 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
                 ? "dark"
                 : "light";
 
-          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.classList.toggle(
+            "dark",
+            theme === "dark",
+          );
+
           document.documentElement.dataset.theme = theme;
         } catch {
           document.documentElement.classList.remove("dark");
@@ -172,6 +225,7 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
         setTimeout(() => {
           (function (w, d, s, l, i) {
             w[l] = w[l] || [];
+
             w[l].push({
               "gtm.start": new Date().getTime(),
               event: "gtm.js",
@@ -179,16 +233,22 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
 
             const firstScript = d.getElementsByTagName(s)[0];
             const script = d.createElement(s);
-            const dataLayerParam = l !== "dataLayer" ? "&l=" + l : "";
+
+            const dataLayerParam =
+              l !== "dataLayer" ? "&l=" + l : "";
 
             script.async = true;
+
             script.src =
               "https://www.googletagmanager.com/gtm.js?id=" +
               i +
               dataLayerParam;
 
             if (firstScript?.parentNode) {
-              firstScript.parentNode.insertBefore(script, firstScript);
+              firstScript.parentNode.insertBefore(
+                script,
+                firstScript,
+              );
             } else {
               d.head.appendChild(script);
             }
@@ -214,12 +274,16 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
       gtag("config", "G-RBFDTF7PWV");
     </script>
 
+    <!-- Local Business Structured Data -->
     <LocalBusinessSchema />
 
+    <!-- Page Specific Head Content -->
     <slot name="head" />
   </head>
 
   <body class="min-h-screen bg-background text-foreground antialiased">
+
+    <!-- Google Tag Manager NoScript -->
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-P3FFNTJ9"
@@ -230,30 +294,41 @@ const finalRobots = robots || (noindex ? "noindex, nofollow" : "index, follow");
       ></iframe>
     </noscript>
 
+    <!-- Accessibility -->
     <a href="#main-content" class="skip-to-content">
       Skip to main content
     </a>
 
+    <!-- Main Website -->
     <PageLoader>
       <div class="relative flex min-h-screen flex-col">
+
         <Navbar />
 
         <main id="main-content" class="grow w-full">
-          <div class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
+          <div
+            class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8"
+          >
             <slot />
           </div>
         </main>
 
+        <!-- Product Tools -->
         <ProductTools client:load />
+
         <Footer />
 
+        <!-- WhatsApp -->
         <WhatsAppButton />
+
       </div>
     </PageLoader>
+
     <!-- Vercel Analytics -->
     <Analytics />
 
     <!-- Vercel Speed Insights -->
     <SpeedInsights />
+
   </body>
 </html>
