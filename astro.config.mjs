@@ -235,6 +235,11 @@ export default defineConfig({
         packageData.version
       ),
     },
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
+      },
+    },
   },
 
   // ======================================
