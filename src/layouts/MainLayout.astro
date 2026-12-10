@@ -153,12 +153,11 @@ const sitemapUrl = `${siteUrl}/sitemap-0.xml`;
     <!-- ARD Discovery -->
     <link rel="ard" href="/.well-known/ard.json" />
 
-    <!-- Sitemap -->
-    <link
-      rel="sitemap"
-      type="application/xml"
-      href={sitemapUrl}
-    />
+   <link
+  rel="sitemap"
+  type="application/xml"
+  href={`${siteUrl}/sitemap-index.xml`}
+/>
 
     <!-- Open Graph SEO -->
     <meta property="og:type" content={ogType} />
