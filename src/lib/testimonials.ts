@@ -41,7 +41,7 @@ export const testimonials: Testimonial[] = [
     role: "Private Dairy Farm",
     location: "Anupgarh, Rajasthan",
     message:
-      "Vansun milking machines are working perfectly. Very satisfied with performance and after-sales support.",
+      "The milk analyzer and cream separator machines are working perfectly. Very satisfied with accuracy and after-sales support.",
     rating: 5,
   },
   {
