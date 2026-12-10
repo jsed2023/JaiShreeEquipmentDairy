@@ -6,10 +6,6 @@ import sitemap from "@astrojs/sitemap";
 import llms from "astro-llms-md";
 import fs from "node:fs";
 
-// ========================================
-// PRODUCT DATA IMPORTS
-// ========================================
-
 import {
   automaticMilkCollectionSystem,
   creamSeparatorMachine,
@@ -32,21 +28,17 @@ const packageData = JSON.parse(
 );
 
 // ========================================
-// WEBSITE CONFIGURATION
+// WEBSITE URL
 // ========================================
 
 const SITE_URL = siteConfig.url.replace(/\/+$/, "");
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 
 // ========================================
-// SITEMAP LASTMOD MAP
+// SITEMAP LASTMOD
 // ========================================
 
 const productLastmod = new Map();
-
-// ========================================
-// NORMALIZE URL PATH
-// ========================================
 
 function normalizePath(path) {
   const cleanPath = path
@@ -57,10 +49,6 @@ function normalizePath(path) {
   return cleanPath || "/";
 }
 
-// ========================================
-// SAFE DATE PARSER
-// ========================================
-
 function parseDate(value) {
   if (!value) return undefined;
 
@@ -69,15 +57,13 @@ function parseDate(value) {
       ? value
       : new Date(value);
 
-  if (Number.isNaN(date.getTime())) {
-    return undefined;
-  }
-
-  return date;
+  return Number.isNaN(date.getTime())
+    ? undefined
+    : date;
 }
 
 // ========================================
-// ADD PRODUCT LASTMOD DATES
+// PRODUCT LASTMOD HELPER
 // ========================================
 
 function addLastmod(items, categoryPath) {
@@ -93,49 +79,41 @@ function addLastmod(items, categoryPath) {
       continue;
     }
 
-    let pathname;
-
     try {
-      if (/^https?:\/\//i.test(item.url)) {
-        const productUrl = new URL(item.url);
+      let pathname;
 
-        // Only allow this website's URLs
-        if (productUrl.origin !== SITE_ORIGIN) {
+      if (/^https?:\/\//i.test(item.url)) {
+        const parsedUrl = new URL(item.url);
+
+        if (parsedUrl.origin !== SITE_ORIGIN) {
           continue;
         }
 
-        pathname = productUrl.pathname;
-      } else if (item.url.startsWith("/")) {
-        pathname = new URL(
-          item.url,
-          `${SITE_URL}/`
-        ).pathname;
+        pathname = parsedUrl.pathname;
       } else {
-        const categoryBase =
-          `${SITE_URL}${categoryPath.replace(/\/+$/, "")}/`;
+        const baseUrl = item.url.startsWith("/")
+          ? `${SITE_URL}/`
+          : `${SITE_URL}${categoryPath.replace(/\/+$/, "")}/`;
 
-        pathname = new URL(
-          item.url,
-          categoryBase
-        ).pathname;
+        pathname = new URL(item.url, baseUrl).pathname;
+      }
+
+      const updatedDate = parseDate(item.updatedAt);
+
+      if (updatedDate) {
+        productLastmod.set(
+          normalizePath(pathname),
+          updatedDate
+        );
       }
     } catch {
-      continue;
+      // Ignore invalid product URLs
     }
-
-    const updatedDate = parseDate(item.updatedAt);
-
-    if (!updatedDate) continue;
-
-    productLastmod.set(
-      normalizePath(pathname),
-      updatedDate
-    );
   }
 }
 
 // ========================================
-// AUTOMATIC MILK COLLECTION SYSTEM
+// PRODUCT CATEGORIES
 // ========================================
 
 addLastmod(
@@ -143,27 +121,15 @@ addLastmod(
   "/automatic-milk-collection-system"
 );
 
-// ========================================
-// CREAM SEPARATOR / DAIRY EQUIPMENT
-// ========================================
-
 addLastmod(
   creamSeparatorMachine,
   "/dairy-equipment"
 );
 
-// ========================================
-// MILK ANALYZER MACHINES
-// ========================================
-
 addLastmod(
   MilkAnalyzerMachines,
   "/milk-analyzer-machines"
 );
-
-// ========================================
-// MILK TESTING EQUIPMENT
-// ========================================
 
 addLastmod(
   MilkTestingEquipment,
@@ -175,7 +141,7 @@ addLastmod(
 // ========================================
 
 const sparePartsRoute =
-  siteConfig.navItems.find(
+  siteConfig.navItems?.find(
     (item) => item.label === "Spare Parts"
   )?.href || "/milk-testing-machine-spare-parts";
 
@@ -185,23 +151,14 @@ addLastmod(
 );
 
 // ========================================
-// ASTRO + VITE CONFIGURATION
+// ASTRO CONFIGURATION
 // ========================================
 
 export default defineConfig({
 
-  // ======================================
-  // WEBSITE URL
-  // ======================================
-
   site: SITE_URL,
 
-  // Clean URLs
   trailingSlash: "never",
-
-  // ======================================
-  // BUILD CONFIGURATION
-  // ======================================
 
   build: {
     format: "file",
@@ -212,23 +169,28 @@ export default defineConfig({
   // ======================================
 
   integrations: [
-
-    // React 19 Integration
     react(),
 
-    // Automatic XML Sitemap
     sitemap({
+      filter: (page) => {
+        const pathname = normalizePath(
+          new URL(page).pathname
+        );
+
+        // Exclude Google verification file
+        return !pathname.startsWith(
+          "/googlebfb8d557a6978b01"
+        );
+      },
 
       serialize(item) {
         const pathname = normalizePath(
           new URL(item.url).pathname
         );
 
-        // Product updatedAt priority
         const productDate =
           productLastmod.get(pathname);
 
-        // Existing Astro lastmod
         const existingDate =
           parseDate(item.lastmod);
 
@@ -240,12 +202,9 @@ export default defineConfig({
           ...(lastmod ? { lastmod } : {}),
         };
       },
-
     }),
 
-    // LLM Discovery
     llms(),
-
   ],
 
   // ======================================
@@ -253,13 +212,10 @@ export default defineConfig({
   // ======================================
 
   vite: {
-
-    // Tailwind CSS 4
     plugins: [
       tailwindcss(),
     ],
 
-    // Development dependency optimization
     optimizeDeps: {
       include: [
         "react",
@@ -268,20 +224,17 @@ export default defineConfig({
       ],
     },
 
-    // Production build
     build: {
-      chunkSizeWarningLimit: 1000,
+      chunkSizeWarningLimit: 1500,
       sourcemap: false,
       cssMinify: true,
     },
 
-    // Build version
     define: {
       __BUILD_VERSION__: JSON.stringify(
         packageData.version
       ),
     },
-
   },
 
   // ======================================
@@ -289,7 +242,6 @@ export default defineConfig({
   // ======================================
 
   image: {
-
     domains: [
       "res.cloudinary.com",
     ],
@@ -301,7 +253,6 @@ export default defineConfig({
         pathname: "/dddhtbuzs/**",
       },
     ],
-
   },
 
 });
