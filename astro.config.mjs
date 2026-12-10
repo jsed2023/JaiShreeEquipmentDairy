@@ -6,6 +6,10 @@ import sitemap from "@astrojs/sitemap";
 import llms from "astro-llms-md";
 import fs from "node:fs";
 
+// ========================================
+// PRODUCT DATA IMPORTS
+// ========================================
+
 import {
   automaticMilkCollectionSystem,
   creamSeparatorMachine,
@@ -60,9 +64,10 @@ function normalizePath(path) {
 function parseDate(value) {
   if (!value) return undefined;
 
-  const date = value instanceof Date
-    ? value
-    : new Date(value);
+  const date =
+    value instanceof Date
+      ? value
+      : new Date(value);
 
   if (Number.isNaN(date.getTime())) {
     return undefined;
@@ -94,7 +99,7 @@ function addLastmod(items, categoryPath) {
       if (/^https?:\/\//i.test(item.url)) {
         const productUrl = new URL(item.url);
 
-        // Only website URLs
+        // Only allow this website's URLs
         if (productUrl.origin !== SITE_ORIGIN) {
           continue;
         }
@@ -130,7 +135,7 @@ function addLastmod(items, categoryPath) {
 }
 
 // ========================================
-// PRODUCT LASTMOD REGISTRATION
+// AUTOMATIC MILK COLLECTION SYSTEM
 // ========================================
 
 addLastmod(
@@ -138,15 +143,27 @@ addLastmod(
   "/automatic-milk-collection-system"
 );
 
+// ========================================
+// CREAM SEPARATOR / DAIRY EQUIPMENT
+// ========================================
+
 addLastmod(
   creamSeparatorMachine,
   "/dairy-equipment"
 );
 
+// ========================================
+// MILK ANALYZER MACHINES
+// ========================================
+
 addLastmod(
   MilkAnalyzerMachines,
   "/milk-analyzer-machines"
 );
+
+// ========================================
+// MILK TESTING EQUIPMENT
+// ========================================
 
 addLastmod(
   MilkTestingEquipment,
@@ -154,7 +171,7 @@ addLastmod(
 );
 
 // ========================================
-// SPARE PARTS LASTMOD
+// SPARE PARTS
 // ========================================
 
 const sparePartsRoute =
@@ -168,17 +185,24 @@ addLastmod(
 );
 
 // ========================================
-// ASTRO CONFIGURATION
+// ASTRO + VITE CONFIGURATION
 // ========================================
 
 export default defineConfig({
-  // Official website URL
+
+  // ======================================
+  // WEBSITE URL
+  // ======================================
+
   site: SITE_URL,
 
-  // Clean URL configuration
+  // Clean URLs
   trailingSlash: "never",
 
-  // Static website build
+  // ======================================
+  // BUILD CONFIGURATION
+  // ======================================
+
   build: {
     format: "file",
   },
@@ -188,18 +212,23 @@ export default defineConfig({
   // ======================================
 
   integrations: [
+
+    // React 19 Integration
     react(),
 
-    // XML Sitemap
+    // Automatic XML Sitemap
     sitemap({
+
       serialize(item) {
         const pathname = normalizePath(
           new URL(item.url).pathname
         );
 
+        // Product updatedAt priority
         const productDate =
           productLastmod.get(pathname);
 
+        // Existing Astro lastmod
         const existingDate =
           parseDate(item.lastmod);
 
@@ -211,10 +240,12 @@ export default defineConfig({
           ...(lastmod ? { lastmod } : {}),
         };
       },
+
     }),
 
     // LLM Discovery
     llms(),
+
   ],
 
   // ======================================
@@ -222,21 +253,35 @@ export default defineConfig({
   // ======================================
 
   vite: {
+
+    // Tailwind CSS 4
     plugins: [
       tailwindcss(),
     ],
 
+    // Development dependency optimization
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "lucide-react",
+      ],
+    },
+
+    // Production build
     build: {
       chunkSizeWarningLimit: 1000,
       sourcemap: false,
       cssMinify: true,
     },
 
+    // Build version
     define: {
       __BUILD_VERSION__: JSON.stringify(
         packageData.version
       ),
     },
+
   },
 
   // ======================================
@@ -244,6 +289,7 @@ export default defineConfig({
   // ======================================
 
   image: {
+
     domains: [
       "res.cloudinary.com",
     ],
@@ -255,5 +301,7 @@ export default defineConfig({
         pathname: "/dddhtbuzs/**",
       },
     ],
+
   },
+
 });
