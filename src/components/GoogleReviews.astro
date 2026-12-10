@@ -1,0 +1,195 @@
+
+---
+const apiUrl = "/api/google-reviews";
+---
+
+<section class="google-reviews">
+  <div class="heading">
+    <span>GOOGLE REVIEWS</span>
+    <h2>What Our Customers Say</h2>
+    <p>Real feedback from our customers.</p>
+  </div>
+
+  <div id="google-review-summary"></div>
+
+  <div id="google-review-list" class="review-grid">
+    <p>Loading Google Reviews...</p>
+  </div>
+
+  <div class="footer">
+    <a
+      id="google-review-link"
+      href="https://www.google.com/maps"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View on Google Maps →
+    </a>
+    <span>Reviews provided by Google</span>
+  </div>
+</section>
+
+<script>
+  interface Review {
+    id: string;
+    name: string;
+    photo: string;
+    rating: number;
+    message: string;
+    date: string;
+  }
+
+  interface ReviewData {
+    rating: number | null;
+    totalReviews: number;
+    googleMapsUrl: string;
+    reviews: Review[];
+  }
+
+  async function loadGoogleReviews() {
+    const list = document.querySelector("#google-review-list");
+    const summary = document.querySelector("#google-review-summary");
+    const link = document.querySelector<HTMLAnchorElement>(
+      "#google-review-link"
+    );
+
+    if (!list || !summary || !link) return;
+
+    try {
+      const response = await fetch("/api/google-reviews");
+
+      if (!response.ok) throw new Error("Reviews unavailable");
+
+      const data: ReviewData = await response.json();
+
+      summary.textContent =
+        `${data.rating?.toFixed(1) ?? "—"} ★ | ${data.totalReviews} Google ratings`;
+
+      if (data.googleMapsUrl) link.href = data.googleMapsUrl;
+
+      if (!data.reviews.length) {
+        list.textContent = "No Google reviews available.";
+        return;
+      }
+
+      list.replaceChildren();
+
+      data.reviews.forEach((review) => {
+        const card = document.createElement("article");
+        card.className = "review-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = review.name;
+
+        const date = document.createElement("span");
+        date.textContent = review.date;
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+        stars.textContent = "★".repeat(review.rating) +
+          "☆".repeat(5 - review.rating);
+
+        const message = document.createElement("p");
+        message.textContent = review.message || "Star rating only.";
+
+        card.append(heading, date, stars, message);
+        list.append(card);
+      });
+    } catch {
+      list.textContent = "Google reviews could not be loaded.";
+    }
+  }
+
+  loadGoogleReviews();
+</script>
+
+<style>
+  .google-reviews {
+    padding: 55px 20px;
+    background: #f8fafc;
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .heading span {
+    color: #d97706;
+    font-weight: 700;
+  }
+
+  .heading h2 {
+    color: #172033;
+    font-size: 32px;
+    margin: 12px 0;
+  }
+
+  #google-review-summary {
+    text-align: center;
+    font-weight: 700;
+    color: #d97706;
+    margin-bottom: 25px;
+  }
+
+  .review-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .review-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+  }
+
+  .review-card h3 {
+    margin: 0 0 5px;
+    color: #172033;
+  }
+
+  .review-card span {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .stars {
+    color: #f59e0b;
+    margin: 12px 0;
+  }
+
+  .review-card p {
+    color: #475569;
+    line-height: 1.7;
+  }
+
+  .footer {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .footer a {
+    color: #2563eb;
+  }
+
+  @media (max-width: 768px) {
+    .review-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 550px) {
+    .review-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
