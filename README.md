@@ -82,7 +82,7 @@ npm run dev
 
 The website will be available at:
 
-**http://localhost:4321**
+**<http://localhost:4321>**
 
 ---
 
@@ -128,7 +128,7 @@ JaiShreeEquipmentDairy-main/
 
 ## 📍 Location
 
-**Jai Shree Equipment Dairy**
+Jai Shree Equipment Dairy
 
 Sri Ganganagar, Rajasthan, India 🇮🇳
 
@@ -136,9 +136,9 @@ Sri Ganganagar, Rajasthan, India 🇮🇳
 
 ## 📞 Contact
 
-- 📧 Email: choudharydairy@outlook.com
+- 📧 Email: <choudharydairy@outlook.com>
 - 📱 Phone: +91 73750 82341
-- 🌐 Website: https://jaishreeequipmentdairy.co.in
+- 🌐 Website: <https://jaishreeequipmentdairy.co.in>
 
 ---
 

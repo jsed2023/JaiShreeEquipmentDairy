@@ -191,7 +191,13 @@ export default defineConfig({
       },
     }),
 
-    llms(),
+    // LLM files configuration
+    llms({
+      exclude: [
+        "googlebfb8d557a6978b01",
+        "googlebfb8d557a6978b01.html",
+      ],
+    }),
   ],
 
   // ======================================

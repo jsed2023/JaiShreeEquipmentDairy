@@ -106,7 +106,7 @@ The project uses `@astrojs/sitemap` to generate sitemap files during production 
 
 Sitemap index:
 
-https://jaishreeequipmentdairy.co.in/sitemap.xml
+https://jaishreeequipmentdairy.co.in/sitemap-0.xml
 
 ## Deployment
 
