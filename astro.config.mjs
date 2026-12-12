@@ -32,6 +32,7 @@ const packageData = JSON.parse(
 // WEBSITE URL
 // ========================================
 
+// Remove trailing slash from the website URL.
 const SITE_URL = siteConfig.url.replace(/\/+$/, "");
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 
@@ -107,6 +108,7 @@ function validateProductUrls(items, categoryPath) {
         pathname = new URL(item.url, baseUrl).pathname;
       }
 
+      // Normalize path for consistent URL handling.
       normalizePath(pathname);
     } catch {
       // Ignore invalid product URLs.
@@ -157,10 +159,15 @@ validateProductUrls(
 // ========================================
 
 export default defineConfig({
+  // Website origin without trailing slash.
   site: SITE_URL,
 
+  // Generate URLs without trailing slash.
   trailingSlash: "never",
 
+  // Keep file-based output.
+  // Vercel cleanUrls will serve HTML pages
+  // without showing .html in public URLs.
   build: {
     format: "file",
   },
@@ -179,8 +186,10 @@ export default defineConfig({
         );
 
         // Exclude Google verification file.
-        return pathname !==
-          "/googlebfb8d557a6978b01.html";
+        return (
+          pathname !==
+          "/googlebfb8d557a6978b01.html"
+        );
       },
 
       serialize(item) {
@@ -191,7 +200,7 @@ export default defineConfig({
       },
     }),
 
-    // LLM files configuration
+    // LLM files configuration.
     llms({
       exclude: [
         "googlebfb8d557a6978b01",
