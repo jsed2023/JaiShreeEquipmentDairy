@@ -33,7 +33,7 @@ const keywords = product.keywords || [];
 
 <ProductLayout
   productName={product.name}
-  description={description}
+  description={product.metaDescription || product.smallDesc}
   productUrl={`/automatic-milk-collection-system/${product.url}`}
   keywords={keywords}
   ogImage={ogImage}
