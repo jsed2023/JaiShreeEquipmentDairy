@@ -1,39 +1,46 @@
-
 import { Image } from "@/components/Image";
 import { cld, cldSrcSet } from "@/utils/cloudinary";
 
 const imageData = [
   {
-    src: "v1757013349/Advance_Milk_Analyzer_plus.png",
-    alt: "Advance Milk Analyzer Plus",
-  },
-  {
-    src: "v1766063713/advance_milk_analyzer_max.png",
+    name: "Advance Milk Analyzer Max",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261088/advance_milk_analyzer_max.webp",
     alt: "Advance Milk Analyzer Max",
   },
   {
-    src: "v1728902682/Advance Milk Analyzer.jpg",
-    alt: "Advance Milk Analyzer",
+    name: "Advance Milk Bond Machine",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261020/Advance_Milk_Bond_Machine.webp",
+    alt: "Advance Milk Bond Machine",
   },
   {
-    src: "v1736160426/DPU_Milk_Collection_Unit_(DAIRY KHATA).png",
+    name: "Advance Milk Analyzer Plus",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261019/Advance_Milk_Analyzer.webp",
+    alt: "Advance Milk Analyzer Plus",
+  },
+  {
+    name: "DPU Milk Collection Unit",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261024/DPU_Milk_collection_unit_DAIRY_KHATA.webp",
     alt: "DPU Milk Collection Unit Dairy Khata",
   },
   {
-    src: "v1731934091/Paras_Milk_Cream_Separator_AED_165_LHP.jpg",
+    name: "Paras Milk Cream Separator 165 LPH",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261029/Paras_Milk_Cream_Separator_AED_165_LHP.webp",
     alt: "Paras Milk Cream Separator AED 165 LPH",
   },
   {
-    src: "v1766085143/KREI_Ultrasonic_Milk_Stirrer.jpg",
+    name: "KREI Ultrasonic Milk Stirrer",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261023/Digital_Ultrasonic_Milk_Stirrer.webp",
     alt: "KREI Ultrasonic Milk Stirrer",
   },
   {
-    src: "v1765479086/Advance_Milk_Analyzer_Pro20.png",
+    name: "Advance Milk Analyzer Pro 20",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261091/Advance_Milk_Analyzer_Pro20_yhlwan.webp",
     alt: "Advance Milk Analyzer Pro 20",
   },
   {
-    src: "v1766061561/Ekomilk-Ultra-Analyzer.jpg",
-    alt: "Ekomilk Ultra Milk Analyzer",
+    name: "Ekomilk Ultra Milk Analyzer",
+    src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261027/Ekomilk_Ultra_Analyzer_Mb.webp",
+    alt: "Ekomilk Ultra Milk Analyzer Mb",
   },
 ] as const;
 
@@ -52,24 +59,18 @@ const imageOptions = {
 };
 
 const images = imageData.map((item) => ({
-  alt: item.alt,
-
+  ...item,
   src: cld(item.src, {
     ...imageOptions,
     width: IMAGE_WIDTH,
   }),
-
-  srcSet: cldSrcSet(
-    item.src,
-    imageWidths,
-    imageOptions
-  ),
+  srcSet: cldSrcSet(item.src, imageWidths, imageOptions),
 }));
 
 export default function GalleryCarousel() {
   return (
     <section
-      className="bg-white py-10"
+      className="overflow-hidden bg-white py-10"
       aria-labelledby="company-gallery-title"
     >
       <h2
@@ -80,32 +81,45 @@ export default function GalleryCarousel() {
       </h2>
 
       <div
-        className="overflow-hidden bg-white"
+        className="gallery-marquee overflow-hidden"
         aria-label="Dairy equipment product images"
       >
         <div className="gallery-marquee-track flex w-max gap-6 motion-reduce:animate-none">
 
-          {/* Original images */}
-          <div className="flex shrink-0 gap-6">
-            {images.map((image) => (
-              <div
-                key={image.alt}
-                className="flex h-85 w-105 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2"
-              >
-                <Image
-                  src={image.src}
-                  srcSet={image.srcSet}
-                  alt={image.alt}
-                  width={IMAGE_WIDTH}
-                  height={IMAGE_HEIGHT}
-                  loading="lazy"
-                  sizes="(max-width: 640px) 90vw, 420px"
-                  decoding="async"
-                  className="h-full w-full bg-white object-contain transition-transform duration-300 hover:scale-105"
-                />
-              </div>
-            ))}
-          </div>
+          {[0, 1].map((group) => (
+            <div
+              key={group}
+              className="flex shrink-0 gap-6"
+              aria-hidden={group === 1}
+            >
+              {images.map((image) => (
+                <div
+                  key={`${group}-${image.alt}`}
+                  className="flex h-105 w-[320px] shrink-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition-shadow duration-300 hover:shadow-lg"
+                >
+                  <div className="flex h-80 w-full items-center justify-center overflow-hidden rounded-lg bg-white">
+                    <Image
+                      src={image.src}
+                      srcSet={image.srcSet}
+                      alt={image.alt}
+                      width={IMAGE_WIDTH}
+                      height={IMAGE_HEIGHT}
+                      loading="lazy"
+                      sizes="320px"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 items-center justify-center px-2 text-center">
+                    <h3 className="line-clamp-2 text-base font-semibold text-gray-800">
+                      {image.name}
+                    </h3>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
 
         </div>
       </div>

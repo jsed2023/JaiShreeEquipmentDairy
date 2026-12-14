@@ -12,7 +12,7 @@ export const spareParts: SparePart[] = [
     warranty: "6 Months",
     updatedAt: "2026-12-10",
     photo: cld(
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848853/Ekomilk_Motor_Assembly_Complete.webp",
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261061/Ekomilk_Motor_Assembly_Complete_k058of.webp",
     ),
 
     keywords: [
@@ -93,8 +93,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Ekomilk_Analyzer_Sensor.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261057/Ekomilk_Analyzer_Sensor_mvzomw.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -169,8 +170,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "1 Year",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848855/Ekomilk_Ultra_V17_PCB_Control_Board.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261063/Ekomilk_Ultra_V17_PCB_Control_Board_kghqk6.webp",
+    ),
 
     keywords: [
       "ekomilk pcb",
@@ -230,8 +232,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Thermal_Printer.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261071/Thermal_Printer.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -323,8 +326,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "No Warranty",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848850/Ekomilk_Syringes_Beakers_Plungers.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261062/Ekomilk_Syringes_Beakers_Plungers_nothhr.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -402,8 +406,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "No Warranty",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848852/Ekomilk_Daily_Cleaning_Solution_200_ml.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261058/Ekomilk_Daily_Cleaning_Solution_200_ml_hvzk4q.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -473,8 +478,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "No Warranty",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848852/Ekomilk_Weekly_Cleaning_Solution_200_ml.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261065/Ekomilk_Weekly_Cleaning_Solution_200_ml_mfpctp.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -544,8 +550,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "1 Year",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848851/Lactoscan_Milk_Analyzer_PCB_Board.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261066/Lactoscan_Milk_Analyzer_PCB_Board_qyvrxj.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -623,8 +630,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
     updatedAt: "2026-12-10",
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848853/Ekomilk_LCD_Display.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261059/Ekomilk_LCD_Display_q0fq63.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -696,7 +704,7 @@ export const spareParts: SparePart[] = [
     warranty: "3 Months",
 
     photo:
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Milk_Analyzer_Keypad.webp",
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261069/Milk_Analyzer_Keypad_pmb9xt.webp",
 
     keywords: [
       // Original Base Keywords
@@ -765,8 +773,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Ekomilk_Motor_PCB.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261062/Ekomilk_Motor_PCB_m4eie1.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -834,8 +843,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1781848854/Lactoscan_Motor.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261068/Lactoscan_Motor_n00t4z.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -906,8 +916,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Milk_Analyzer_Plastic_Body_Cabinet.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261063/Ekomilk_Ultra_Milk_Analyzer_eneelg.webp",
+    ),
 
     keywords: [
       // Original Base Keywords
@@ -985,8 +996,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "1 Year",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1784890742/Ekomilk_Ultra_Milk_Analyzer.webp",),
+    photo: cld(
+  "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261063/Ekomilk_Ultra_Milk_Analyzer_eneelg.webp"
+),
 
     keywords: [
       // Core Machine & Ultrasonic Search Terms
@@ -1061,8 +1073,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "1 Year",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1791967232/milk-analyzer-v22-pcb-board.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261070/milk-analyzer-v22-pcb-board_oldtej.webp",
+    ),
 
     keywords: [
       "milk analyzer v22 pcb board",
@@ -1136,8 +1149,9 @@ export const spareParts: SparePart[] = [
     stockStatus: "In Stock",
     warranty: "6 Months",
 
-    photo:
-      cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1793890931/lactoscan_milk_analyzer_sensor.webp",),
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261067/lactoscan_milk_analyzer_sensor_smxgdo.webp",
+    ),
 
     keywords: [
       // Core & Base Keywords
@@ -1201,5 +1215,75 @@ export const spareParts: SparePart[] = [
       Condition: "New",
     },
     updatedAt: "2026-12-10",
+  },
+  {
+    id: 17,
+    url: "lactoscan-milk-analyzer-cleaning-solution",
+    name: "Lactoscan Milk Analyzer Cleaning Solution",
+    sku: "LMACS",
+    price: "₹450",
+    category: "Cleaning Solution",
+    stockStatus: "In Stock",
+    warranty: "No Warranty",
+    updatedAt: "2026-12-10",
+    photo: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261065/Lactoscan_Milk_Analyzer_Cleaning_Solutions_uhw0lf.webp",
+    ),
+
+    keywords: [
+      // Original Base Keywords
+      "Lactoscan Milk Analyzer cleaning solution",
+      "deep cleaning solution",
+      "milk analyzer cleaner",
+      "protein deposit remover",
+      "mineral deposit remover",
+
+      // Chemical & Formulation Types (Alkaline & Acidic Cleaners)
+      "Lactoscan daily cleaning solution",
+      "milk analyzer alkaline cleaner",
+      "milk analyzer acidic cleaner",
+      "milkstone remover solution",
+      "ultrasonic milk analyzer cleaning fluid",
+
+      // Function & Maintenance Specific Queries
+      "milk analyzer sensor cleaning liquid",
+      "dairy analyzer pump flush chemical",
+      "milk testing machine deep wash chemical",
+      "protein residue cleaning solution milk analyzer",
+
+      // Commercial & Purchase Keywords
+      "Lactoscan cleaning solution price",
+      "buy milk analyzer cleaning solution",
+      "milk analyzer cleaning chemical 200 ml",
+      "Lactoscan cleaning solution concentrate",
+      "milk analyzer cleaning kit",
+    ],
+
+    metaTitle: "Lactoscan Milk Analyze Cleaning Solution",
+
+    metaDescription:
+      "Lactoscan Milk Analyzer Cleaning Solution  for deep cleaning and maintenance of milk analyzer machines.",
+
+    alt: "Lactoscan Milk Analyzer Cleaning Solution",
+
+    description:
+      "Deep cleaning solution designed to help remove protein, fat and mineral deposits from compatible milk analyzer machines.",
+
+    keyFeatures: [
+      "Designed for weekly cleaning",
+      "Helps remove protein deposits",
+      "Helps remove fat buildup",
+      "Helps remove mineral deposits",
+      "Supports sensor performance",
+      "Helps maintain analyzer accuracy",
+      "Suitable for compatible milk analyzers",
+    ],
+
+    specifications: {
+      Quantity: "100 ml",
+      Usage: " Lactoscan Deep Cleaning",
+      Form: "Liquid",
+      ShelfLife: "3 Months",
+    },
   },
 ];

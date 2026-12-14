@@ -14,7 +14,7 @@ export default function MilkRateChartPage() {
   const [error, setError] = useState("");
 
   const logoUrl =
-    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1765321597/milk.jpg";
+    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261101/milk-logo_owp6uw.webp";
 
   // Excel column width -> pixels
   const excelWidthToPx = (wch: number) =>
