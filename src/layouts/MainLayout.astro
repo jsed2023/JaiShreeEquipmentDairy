@@ -69,9 +69,10 @@ const finalKeywords = Array.isArray(keywords)
   ? keywords.join(", ")
   : keywords || "";
 
-// ========================================
-// CANONICAL URL
-// ========================================
+
+ // ========================================
+ // CANONICAL URL
+ // ========================================
 
 const rawCanonical = canonical
   ? new URL(canonical, `${siteUrl}/`)
@@ -80,11 +81,12 @@ const rawCanonical = canonical
 rawCanonical.search = "";
 rawCanonical.hash = "";
 
-if (rawCanonical.pathname !== "/") {
-  rawCanonical.pathname = rawCanonical.pathname.replace(/\/+$/, "");
-}
+// Remove /index.html and trailing slashes
+let canonicalPath = rawCanonical.pathname
+  .replace(/\/index\.html$/i, "")
+  .replace(/\/+$/, "");
 
-const canonicalUrl = rawCanonical.href;
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
 
 // ========================================
 // OPEN GRAPH
@@ -93,13 +95,9 @@ const canonicalUrl = rawCanonical.href;
 const finalOgTitle = ogTitle || pageTitle;
 const finalOgDescription = ogDescription || finalDescription;
 
-const defaultOgImage =
-  "https://res.cloudinary.com/dddhtbuzs/image/upload/f_auto,q_auto,w_1200/v1728902101/bp2mmtxztn5xuzjdeuop.png";
+const defaultOgImage = "/logo.png";
 
-const finalOgImage = new URL(
-  ogImage || defaultOgImage,
-  `${siteUrl}/`,
-).href;
+const finalOgImage = new URL(ogImage || defaultOgImage, `${siteUrl}/`).href;
 
 // ========================================
 // ROBOTS
@@ -107,7 +105,8 @@ const finalOgImage = new URL(
 
 const finalRobots = noindex
   ? "noindex, nofollow"
-  : robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  : robots ||
+    "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 // ========================================
 // SITEMAP
@@ -131,15 +130,12 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 
     <!-- Primary SEO -->
     <title>{pageTitle}</title>
-
     <meta name="description" content={finalDescription} />
     <meta name="robots" content={finalRobots} />
     <meta name="googlebot" content={finalRobots} />
     <meta name="author" content={author} />
 
-    {finalKeywords && (
-      <meta name="keywords" content={finalKeywords} />
-    )}
+    {finalKeywords && <meta name="keywords" content={finalKeywords} />}
 
     <meta name="generator" content={Astro.generator} />
 
@@ -202,10 +198,7 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
                 ? "dark"
                 : "light";
 
-          document.documentElement.classList.toggle(
-            "dark",
-            theme === "dark",
-          );
+          document.documentElement.classList.toggle("dark", theme === "dark");
 
           document.documentElement.dataset.theme = theme;
         } catch {
@@ -230,8 +223,7 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
             const firstScript = d.getElementsByTagName(s)[0];
             const script = d.createElement(s);
 
-            const dataLayerParam =
-              l !== "dataLayer" ? "&l=" + l : "";
+            const dataLayerParam = l !== "dataLayer" ? "&l=" + l : "";
 
             script.async = true;
             script.src =
@@ -240,10 +232,7 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
               dataLayerParam;
 
             if (firstScript?.parentNode) {
-              firstScript.parentNode.insertBefore(
-                script,
-                firstScript,
-              );
+              firstScript.parentNode.insertBefore(script, firstScript);
             } else {
               d.head.appendChild(script);
             }
@@ -277,7 +266,6 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
   </head>
 
   <body class="min-h-screen bg-background text-foreground antialiased">
-
     <!-- GTM NoScript -->
     <noscript>
       <iframe
@@ -297,7 +285,6 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
     <!-- Website -->
     <PageLoader>
       <div class="relative flex min-h-screen flex-col">
-
         <Navbar />
 
         <main id="main-content" class="grow w-full">
@@ -311,7 +298,6 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
         <Footer />
 
         <WhatsAppButton />
-
       </div>
     </PageLoader>
 
@@ -320,6 +306,5 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 
     <!-- Vercel Speed Insights -->
     <SpeedInsights />
-
   </body>
 </html>
