@@ -1,0 +1,53 @@
+
+<div class="loader-container" role="status" aria-label="Loading">
+  <div class="loader-spinner" aria-hidden="true"></div>
+
+  <img
+    src="/logo.webp"
+    alt=""
+    width="48"
+    height="24"
+    class="loader-logo"
+    loading="eager"
+    decoding="async"
+  />
+</div>
+
+<style>
+  .loader-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+  }
+
+  .loader-spinner {
+    width: 80px;
+    height: 80px;
+    border: 4px solid #d1d5db;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: jsed-spin 1s linear infinite;
+  }
+
+  .loader-logo {
+    position: absolute;
+    width: 48px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  @keyframes jsed-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader-spinner {
+      animation: none;
+    }
+  }
+</style>
