@@ -2,6 +2,7 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/dairy-equipment/ProductDetail";
 import { creamSeparatorMachine } from "@/config/products";
+import ProductTools from "@/components/webmcp/ProductTools";
 
 export function getStaticPaths() {
   return creamSeparatorMachine.map((product) => ({
@@ -23,8 +24,5 @@ const { product } = Astro.props;
   productUrl={`/dairy-equipment/${product.url}`}
   keywords={product.keywords || ""}
 >
-  <ProductDetail
-    client:load
-    productSlug={product.url}
-  />
+  <ProductTools client:load />
 </ProductLayout>

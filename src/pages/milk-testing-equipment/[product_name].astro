@@ -2,6 +2,7 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/milk-testing-equipment/ProductDetail";
 import { MilkTestingEquipment } from "@/config/products";
+import ProductTools from "@/components/webmcp/ProductTools";
 
 export function getStaticPaths() {
   return MilkTestingEquipment.map((product) => ({
@@ -38,8 +39,5 @@ const keywords = product.keywords || [];
   keywords={keywords}
   ogImage={ogImage}
 >
-  <ProductDetail
-    client:load
-    productSlug={product.url}
-  />
+  <ProductTools client:load />
 </ProductLayout>

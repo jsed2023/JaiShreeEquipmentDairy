@@ -11,6 +11,7 @@ import { spareParts } from "@/config/spareparts";
 import ProductSearchTool from "./ProductSearchTool";
 import ProductDetailsTool from "./ProductDetailsTool";
 import SparePartsTools from "./SparePartsTools";
+import ProductEnquiryTool from "./ProductEnquiryTool";
 
 const allProducts = [
   ...automaticMilkCollectionSystem,
@@ -22,12 +23,13 @@ const allProducts = [
 export default function ProductTools() {
   return (
     <>
-      {/* Dairy Equipment Product Tools */}
       <ProductSearchTool products={allProducts} />
+
       <ProductDetailsTool products={allProducts} />
 
-      {/* Spare Parts Tools */}
       <SparePartsTools spareParts={spareParts} />
+
+      <ProductEnquiryTool />
     </>
   );
 }

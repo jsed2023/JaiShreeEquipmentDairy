@@ -1,7 +1,9 @@
+
 import { useWebMCP } from "use-webmcp-tool";
 import type { SparePart } from "@/types";
+import { WEBSITE_URL } from "@/config/webmcp";
 
-type SparePartsToolsProps = {
+type Props = {
   spareParts: SparePart[];
 };
 
@@ -14,33 +16,52 @@ type DetailsInput = {
   sparePartSlug: string;
 };
 
-export default function SparePartsTools({ spareParts }: SparePartsToolsProps) {
-  // Tool 1: Search Spare Parts
+function searchMatches(text: string, query: string) {
+  const words = query
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const normalized = text.toLowerCase();
+
+  return words.every((word) => normalized.includes(word));
+}
+
+export default function SparePartsTools({ spareParts }: Props) {
+
+  // TOOL 1: Search spare parts
   useWebMCP({
     name: "search_spare_parts",
+
     description:
-      "Search Jai Shree Equipment Dairy spare parts catalog by product name, SKU, keyword, brand, or category. Returns matching spare parts with price, stock status, warranty, and product information.",
+      "Search Jai Shree Equipment Dairy's spare parts catalogue by name, SKU, model, brand, keyword or category. Use when customers want replacement parts or components.",
+
     inputSchema: {
       type: "object",
       properties: {
         query: {
           type: "string",
-          description: "Spare part name, SKU, model, brand, or search keyword.",
+          minLength: 1,
+          maxLength: 200,
+          description: "Spare part name, SKU, model or search keyword.",
         },
         category: {
           type: "string",
-          description: "Optional spare part category filter.",
+          maxLength: 150,
+          description: "Optional spare parts category.",
         },
       },
       required: ["query"],
+      additionalProperties: false,
     },
+
     annotations: {
       readOnlyHint: true,
     },
-    execute: async ({ query, category }: SearchInput) => {
-      const searchTerm = query.trim().toLowerCase();
 
-      if (!searchTerm) {
+    execute: async ({ query, category }: SearchInput) => {
+      if (typeof query !== "string" || !query.trim()) {
         return {
           success: false,
           error: "Please provide a spare part search query.",
@@ -58,14 +79,20 @@ export default function SparePartsTools({ spareParts }: SparePartsToolsProps) {
             ...(part.keywords || []),
             ...(part.keyFeatures || []),
           ]
-            .filter((value): value is string => typeof value === "string")
-            .join(" ")
-            .toLowerCase();
+            .filter(
+              (value): value is string =>
+                typeof value === "string"
+            )
+            .join(" ");
 
           const matchesCategory =
-            !category || part.category.toLowerCase() === category.toLowerCase();
+            !category ||
+            part.category.toLowerCase() === category.toLowerCase();
 
-          return matchesCategory && searchableText.includes(searchTerm);
+          return (
+            matchesCategory &&
+            searchMatches(searchableText, query)
+          );
         })
         .slice(0, 20)
         .map((part) => ({
@@ -79,7 +106,6 @@ export default function SparePartsTools({ spareParts }: SparePartsToolsProps) {
           warranty: part.warranty,
           photo: part.photo,
           description: part.description,
-          keywords: part.keywords,
         }));
 
       return {
@@ -91,43 +117,67 @@ export default function SparePartsTools({ spareParts }: SparePartsToolsProps) {
           : "No matching spare parts found.",
       };
     },
+
+    onError: (error) => {
+      console.error("WebMCP spare parts search error:", error);
+    },
   });
 
-  // Tool 2: Get Spare Part Details
+  // TOOL 2: Spare part details
   useWebMCP({
     name: "get_spare_part_details",
+
     description:
-      "Get complete spare part information from Jai Shree Equipment Dairy using the exact spare part URL slug. Returns SKU, price, stock status, warranty, features, specifications, description, image, and keywords.",
+      "Retrieve complete information about a specific Jai Shree Equipment Dairy spare part, including SKU, price, stock, warranty, specifications and features.",
+
     inputSchema: {
       type: "object",
       properties: {
         sparePartSlug: {
           type: "string",
+          minLength: 1,
+          maxLength: 200,
           description:
-            "Exact spare part URL slug, for example ekomilk-motor-assembly-complete.",
+            "Exact spare part URL slug obtained from search_spare_parts.",
         },
       },
       required: ["sparePartSlug"],
+      additionalProperties: false,
     },
+
     annotations: {
       readOnlyHint: true,
     },
+
     execute: async ({ sparePartSlug }: DetailsInput) => {
+      if (
+        typeof sparePartSlug !== "string" ||
+        !sparePartSlug.trim()
+      ) {
+        return {
+          success: false,
+          error: "A valid spare part slug is required.",
+        };
+      }
+
       const slug = sparePartSlug.trim().toLowerCase();
 
-      const part = spareParts.find((item) => item.url.toLowerCase() === slug);
+      const part = spareParts.find(
+        (item) => item.url.toLowerCase() === slug
+      );
 
       if (!part) {
         return {
           success: false,
           error: "Spare part not found.",
           message:
-            "Search the spare parts catalog to find the correct spare part slug.",
+            "Search the spare parts catalogue to find the correct slug.",
         };
       }
 
       return {
         success: true,
+
         sparePart: {
           id: part.id,
           name: part.name,
@@ -148,6 +198,10 @@ export default function SparePartsTools({ spareParts }: SparePartsToolsProps) {
           packageIncludes: part.packageIncludes || [],
         },
       };
+    },
+
+    onError: (error) => {
+      console.error("WebMCP spare part details error:", error);
     },
   });
 

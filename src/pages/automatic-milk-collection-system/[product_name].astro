@@ -2,7 +2,7 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/automatic-milk-collection-system/ProductDetail";
 import { automaticMilkCollectionSystem } from "@/config/products";
-
+import ProductTools from "@/components/webmcp/ProductTools";
 export function getStaticPaths() {
   return automaticMilkCollectionSystem.map((product) => ({
     params: {
@@ -38,8 +38,5 @@ const keywords = product.keywords || [];
   keywords={keywords}
   ogImage={ogImage}
 >
-  <ProductDetail
-    client:load
-    productSlug={product.url}
-  />
+  <ProductTools client:load />
 </ProductLayout>
