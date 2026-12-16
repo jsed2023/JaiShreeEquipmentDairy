@@ -7,7 +7,6 @@ import LocalBusinessSchema from "@/components/LocalBusinessSchema.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import PageLoader from "@/components/PageLoader.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
-import ProductTools from "@/components/webmcp/ProductTools";
 import { siteConfig } from "@/config/site";
 
 interface Props {
@@ -292,8 +291,6 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
             <slot />
           </div>
         </main>
-
-        <ProductTools client:load />
 
         <Footer />
 
