@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import type {
@@ -202,43 +203,44 @@ export default function ProductDetail({
         {/* PRODUCT TABS */}
         <div className="mt-6">
           <div
+            className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4"
             role="tablist"
             aria-label="Product information"
-            className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4"
           >
-            {tabs.map((tab, index) => (
+            {tabs.map((tab) => (
               <button
                 key={tab}
-                id={`product-tab-${index}`}
+                id={`product-tab-${product.id}-${tab.toLowerCase()}`}
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab}
-                aria-controls="product-tabpanel"
+                aria-controls={`product-tabpanel-${product.id}`}
                 tabIndex={activeTab === tab ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={(event) => {
-                  let nextIndex = index;
+                  const currentIndex = tabs.indexOf(activeTab);
+                  let nextIndex = currentIndex;
 
-                  switch (event.key) {
-                    case "ArrowRight":
-                      nextIndex = (index + 1) % tabs.length;
-                      break;
-                    case "ArrowLeft":
-                      nextIndex = (index - 1 + tabs.length) % tabs.length;
-                      break;
-                    case "Home":
-                      nextIndex = 0;
-                      break;
-                    case "End":
-                      nextIndex = tabs.length - 1;
-                      break;
-                    default:
-                      return;
+                  if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+                    nextIndex = (currentIndex + 1) % tabs.length;
+                  } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+                    nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                  } else if (event.key === "Home") {
+                    nextIndex = 0;
+                  } else if (event.key === "End") {
+                    nextIndex = tabs.length - 1;
+                  } else {
+                    return;
                   }
 
                   event.preventDefault();
-                  setActiveTab(tabs[nextIndex]);
-                  document.getElementById(`product-tab-${nextIndex}`)?.focus();
+                  const nextTab = tabs[nextIndex];
+                  if (!nextTab) return;
+
+                  setActiveTab(nextTab);
+                  document
+                    .getElementById(`product-tab-${product.id}-${nextTab.toLowerCase()}`)
+                    ?.focus();
                 }}
                 className={`rounded-t-lg px-3 py-3 text-sm font-semibold transition-colors sm:text-base ${
                   activeTab === tab
@@ -253,10 +255,10 @@ export default function ProductDetail({
 
           {/* TAB CONTENT */}
           <div
-            id="product-tabpanel"
+            id={`product-tabpanel-${product.id}`}
             className="mt-6 min-h-40"
             role="tabpanel"
-            aria-labelledby={`product-tab-${tabs.indexOf(activeTab)}`}
+            aria-labelledby={`product-tab-${product.id}-${activeTab.toLowerCase()}`}
             tabIndex={0}
           >
             {/* FEATURES TAB */}

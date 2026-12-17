@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import type { ModalData, SpecsRow } from "@/types";
@@ -31,7 +32,9 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
   });
 
   // Find product by URL slug
-  const normalizedSlug = decodeURIComponent(productSlug).trim().toLowerCase();
+  const normalizedSlug = decodeURIComponent(productSlug)
+    .trim()
+    .toLowerCase();
 
   const allMilkAnalyzerMachines = MilkAnalyzerMachines;
 
@@ -71,7 +74,7 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
 
   // Previous and next products
   const currentIndex = allMilkAnalyzerMachines.findIndex(
-    (item) => item.url.toLowerCase() === product.url.toLowerCase(),
+    (item) => item.url.trim().toLowerCase() === product.url.trim().toLowerCase(),
   );
 
   const prevProduct =
@@ -145,7 +148,10 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="sticky top-24">
-              <ImageSlider images={product.images} productName={product.name} />
+              <ImageSlider
+                images={product.images}
+                productName={product.name}
+              />
             </div>
           </div>
 
@@ -207,22 +213,30 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
                     case "ArrowRight":
                       nextIndex = (index + 1) % tabs.length;
                       break;
+
                     case "ArrowLeft":
                       nextIndex = (index - 1 + tabs.length) % tabs.length;
                       break;
+
                     case "Home":
                       nextIndex = 0;
                       break;
+
                     case "End":
                       nextIndex = tabs.length - 1;
                       break;
+
                     default:
                       return;
                   }
 
                   event.preventDefault();
+
                   setActiveTab(tabs[nextIndex]);
-                  document.getElementById(`product-tab-${nextIndex}`)?.focus();
+
+                  document
+                    .getElementById(`product-tab-${nextIndex}`)
+                    ?.focus();
                 }}
                 className={`rounded-t-lg px-3 py-3 text-sm font-semibold transition-colors sm:text-base ${
                   activeTab === tab
@@ -246,7 +260,9 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
             {/* FEATURES TAB */}
             {activeTab === "Features" && (
               <div>
-                <h2 className="mb-4 text-2xl font-bold">Product Features</h2>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Features
+                </h2>
 
                 {features.length > 0 ? (
                   <div className="overflow-x-auto">
@@ -330,11 +346,15 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
             {/* DESCRIPTION TAB */}
             {activeTab === "Description" && (
               <div>
-                <h2 className="mb-4 text-2xl font-bold">Product Description</h2>
+                <h2 className="mb-4 text-2xl font-bold">
+                  Product Description
+                </h2>
 
                 <div className="rounded-lg bg-white p-5 leading-7 text-stone-700 shadow-sm dark:bg-zinc-800 dark:text-gray-300">
                   {product.desc ? (
-                    <p className="whitespace-pre-line">{product.desc}</p>
+                    <p className="whitespace-pre-line">
+                      {product.desc}
+                    </p>
                   ) : (
                     <p>Product description is currently unavailable.</p>
                   )}
@@ -386,8 +406,8 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
             )}
           </div>
         </div>
-        {/* ACTION BUTTONS */}
 
+        {/* ACTION BUTTONS */}
         <div className="flex w-full flex-wrap justify-center gap-4 px-2 md:justify-end md:px-20">
           {product.moreDetails && (
             <button
@@ -410,17 +430,20 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
       </section>
 
       {/* FAQ */}
-
       <section className="mt-10 rounded-xl border border-gray-200 bg-linear-to-r from-blue-50 via-purple-50 to-cyan-50 p-6 dark:border-zinc-700 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 md:p-8">
-        <h2 className="mb-6 text-2xl font-bold">Frequently Asked Questions</h2>
+        <h2 className="mb-6 text-2xl font-bold">
+          Frequently Asked Questions
+        </h2>
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-lg font-semibold">What is {product.name}?</h3>
+            <h3 className="text-lg font-semibold">
+              What is {product.name}?
+            </h3>
 
             <p>
-              {product.name} is designed to support dairy operations through its
-              specified features and functionality.
+              {product.name} is designed to support dairy operations through
+              its specified features and functionality.
             </p>
           </div>
 
@@ -430,8 +453,8 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
             </h3>
 
             <p>
-              {product.name} is designed for its intended dairy application and
-              can be selected according to your equipment requirements.
+              {product.name} is designed for its intended dairy application
+              and can be selected according to your equipment requirements.
             </p>
           </div>
 
@@ -453,15 +476,14 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
             </h3>
 
             <p>
-              Contact us for information about installation guidance, technical
-              support, and after-sales service for {product.name}.
+              Contact us for information about installation guidance,
+              technical support, and after-sales service for {product.name}.
             </p>
           </div>
         </div>
       </section>
 
       {/* PREVIOUS / NEXT */}
-
       <nav className="mt-10 w-full" aria-label="Product navigation">
         <div className="flex w-full items-center justify-between">
           {prevProduct && prevUrl ? (
@@ -488,7 +510,9 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
         </div>
 
         <div className="mt-2 flex justify-between text-xs text-gray-600 dark:text-gray-400">
-          <div className="max-w-[45%] truncate">{prevProduct?.name}</div>
+          <div className="max-w-[45%] truncate">
+            {prevProduct?.name}
+          </div>
 
           <div className="max-w-[45%] truncate text-right">
             {nextProduct?.name}
@@ -497,7 +521,6 @@ export default function ProductDetail({ productSlug }: ProductDetailProps) {
       </nav>
 
       {/* BUY NOW / TECHNICAL DETAILS MODAL */}
-
       <BuyNowModal
         isModelOpen={isOpen}
         onClose={onClose}
