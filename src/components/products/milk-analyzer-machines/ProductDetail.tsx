@@ -1,10 +1,6 @@
-
 import { useState } from "react";
 
-import type {
-  ModalData,
-  SpecsRow,
-} from "@/types";
+import type { ModalData, SpecsRow } from "@/types";
 import ImageSlider from "@/components/imageSlider";
 import BuyNowModal from "@/components/buyNowModal";
 
@@ -23,9 +19,7 @@ const tabs = [
 
 type TabName = (typeof tabs)[number];
 
-export default function ProductDetail({
-  productSlug,
-}: ProductDetailProps) {
+export default function ProductDetail({ productSlug }: ProductDetailProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<TabName>("Features");
 
@@ -37,23 +31,19 @@ export default function ProductDetail({
   });
 
   // Find product by URL slug
-  const normalizedSlug = decodeURIComponent(productSlug)
-    .trim()
-    .toLowerCase();
+  const normalizedSlug = decodeURIComponent(productSlug).trim().toLowerCase();
 
   const allMilkAnalyzerMachines = MilkAnalyzerMachines;
 
   const product = allMilkAnalyzerMachines.find(
-    (item) => item.url.trim().toLowerCase() === normalizedSlug
+    (item) => item.url.trim().toLowerCase() === normalizedSlug,
   );
 
   // Product not found
   if (!product) {
     return (
       <section className="mx-auto my-10 max-w-3xl rounded-xl border border-gray-200 p-8 text-center dark:border-zinc-700">
-        <h1 className="text-2xl font-bold">
-          Product Not Found
-        </h1>
+        <h1 className="text-2xl font-bold">Product Not Found</h1>
 
         <p className="mt-3 text-gray-600 dark:text-gray-400">
           Sorry, the requested product could not be found.
@@ -75,24 +65,20 @@ export default function ProductDetail({
   const specifications: SpecsRow[] = product.specsTable ?? [];
 
   const applications =
-    "applications" in product &&
-    Array.isArray(product.applications)
+    "applications" in product && Array.isArray(product.applications)
       ? product.applications
       : [];
 
   // Previous and next products
   const currentIndex = allMilkAnalyzerMachines.findIndex(
-    (item) => item.url.toLowerCase() === product.url.toLowerCase()
+    (item) => item.url.toLowerCase() === product.url.toLowerCase(),
   );
 
   const prevProduct =
-    currentIndex > 0
-      ? allMilkAnalyzerMachines[currentIndex - 1]
-      : null;
+    currentIndex > 0 ? allMilkAnalyzerMachines[currentIndex - 1] : null;
 
   const nextProduct =
-    currentIndex >= 0 &&
-    currentIndex < allMilkAnalyzerMachines.length - 1
+    currentIndex >= 0 && currentIndex < allMilkAnalyzerMachines.length - 1
       ? allMilkAnalyzerMachines[currentIndex + 1]
       : null;
 
@@ -143,7 +129,6 @@ export default function ProductDetail({
         className="flex flex-col gap-y-10 rounded-md py-4 dark:bg-[#27272a] sm:p-4"
       >
         {/* PRODUCT HEADER */}
-
         <div className="flex flex-col gap-y-4">
           <div className="mx-auto inline-flex max-w-[95%] items-center justify-center rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-2.5 backdrop-blur-sm">
             <h1 className="animate-title-gradient bg-clip-text text-center text-lg font-bold text-transparent sm:text-xl md:text-2xl">
@@ -157,31 +142,19 @@ export default function ProductDetail({
         </div>
 
         {/* IMAGE AND PRODUCT DETAILS */}
-
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* PRODUCT IMAGE */}
-
           <div className="lg:col-span-4">
             <div className="sticky top-24">
-              <ImageSlider
-                images={product.images}
-                productName={product.name}
-              />
+              <ImageSlider images={product.images} productName={product.name} />
             </div>
           </div>
 
-          {/* PRODUCT INFORMATION */}
-
           <div className="lg:col-span-8">
-            <h2 className="text-3xl font-bold">
-              {product.name}
-            </h2>
+            <h2 className="text-3xl font-bold">{product.name}</h2>
 
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <p className="text-2xl font-bold text-blue-600 sm:text-3xl">
-                {product.price
-                  ? `₹ ${product.price}`
-                  : "Get Best Price"}
+                {product.price ? `₹ ${product.price}` : "Get Best Price"}
               </p>
 
               <button
@@ -200,7 +173,6 @@ export default function ProductDetail({
         </div>
 
         {/* FIXED RATE */}
-
         <div className="flex flex-wrap items-center justify-center gap-3 rounded-full border border-purple-400/30 bg-linear-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 px-5 py-3 text-center backdrop-blur-sm">
           <span className="bg-linear-to-r from-purple-600 to-cyan-500 bg-clip-text font-semibold text-transparent">
             Fixed Rate. No Bargaining.
@@ -211,17 +183,47 @@ export default function ProductDetail({
           </span>
         </div>
 
-       {/* PRODUCT TABS */}
+        {/* PRODUCT TABS */}
         <div className="mt-6">
-          {/* TAB BUTTONS */}
-          <div className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4">
-            {tabs.map((tab) => (
+          <div
+            role="tablist"
+            aria-label="Product information"
+            className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4"
+          >
+            {tabs.map((tab, index) => (
               <button
                 key={tab}
+                id={`product-tab-${index}`}
                 type="button"
-                onClick={() => setActiveTab(tab)}
-                aria-selected={activeTab === tab}
                 role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls="product-tabpanel"
+                tabIndex={activeTab === tab ? 0 : -1}
+                onClick={() => setActiveTab(tab)}
+                onKeyDown={(event) => {
+                  let nextIndex = index;
+
+                  switch (event.key) {
+                    case "ArrowRight":
+                      nextIndex = (index + 1) % tabs.length;
+                      break;
+                    case "ArrowLeft":
+                      nextIndex = (index - 1 + tabs.length) % tabs.length;
+                      break;
+                    case "Home":
+                      nextIndex = 0;
+                      break;
+                    case "End":
+                      nextIndex = tabs.length - 1;
+                      break;
+                    default:
+                      return;
+                  }
+
+                  event.preventDefault();
+                  setActiveTab(tabs[nextIndex]);
+                  document.getElementById(`product-tab-${nextIndex}`)?.focus();
+                }}
                 className={`rounded-t-lg px-3 py-3 text-sm font-semibold transition-colors sm:text-base ${
                   activeTab === tab
                     ? "border-b-2 border-blue-600 bg-blue-100 text-blue-700 dark:bg-zinc-700 dark:text-blue-400"
@@ -235,15 +237,16 @@ export default function ProductDetail({
 
           {/* TAB CONTENT */}
           <div
+            id="product-tabpanel"
             className="mt-6 min-h-40"
             role="tabpanel"
+            aria-labelledby={`product-tab-${tabs.indexOf(activeTab)}`}
+            tabIndex={0}
           >
             {/* FEATURES TAB */}
             {activeTab === "Features" && (
               <div>
-                <h2 className="mb-4 text-2xl font-bold">
-                  Product Features
-                </h2>
+                <h2 className="mb-4 text-2xl font-bold">Product Features</h2>
 
                 {features.length > 0 ? (
                   <div className="overflow-x-auto">
@@ -253,7 +256,6 @@ export default function ProductDetail({
                           <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
                             Feature
                           </th>
-
                           <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
                             Value
                           </th>
@@ -266,7 +268,6 @@ export default function ProductDetail({
                             <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
                               {feature.key}
                             </td>
-
                             <td className="border border-gray-300 p-3 dark:border-zinc-600">
                               {feature.value}
                             </td>
@@ -298,7 +299,6 @@ export default function ProductDetail({
                           <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
                             Specification
                           </th>
-
                           <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
                             Details
                           </th>
@@ -311,7 +311,6 @@ export default function ProductDetail({
                             <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
                               {row.label}
                             </td>
-
                             <td className="border border-gray-300 p-3 dark:border-zinc-600">
                               {row.value}
                             </td>
@@ -331,19 +330,13 @@ export default function ProductDetail({
             {/* DESCRIPTION TAB */}
             {activeTab === "Description" && (
               <div>
-                <h2 className="mb-4 text-2xl font-bold">
-                  Product Description
-                </h2>
+                <h2 className="mb-4 text-2xl font-bold">Product Description</h2>
 
                 <div className="rounded-lg bg-white p-5 leading-7 text-stone-700 shadow-sm dark:bg-zinc-800 dark:text-gray-300">
                   {product.desc ? (
-                    <p className="whitespace-pre-line">
-                      {product.desc}
-                    </p>
+                    <p className="whitespace-pre-line">{product.desc}</p>
                   ) : (
-                    <p>
-                      Product description is currently unavailable.
-                    </p>
+                    <p>Product description is currently unavailable.</p>
                   )}
                 </div>
               </div>
@@ -364,7 +357,6 @@ export default function ProductDetail({
                           <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
                             Application
                           </th>
-
                           <th className="border border-gray-300 p-3 text-left dark:border-zinc-600">
                             Usage
                           </th>
@@ -377,7 +369,6 @@ export default function ProductDetail({
                             <td className="border border-gray-300 p-3 font-semibold dark:border-zinc-600">
                               {application.name}
                             </td>
-
                             <td className="border border-gray-300 p-3 dark:border-zinc-600">
                               {application.usage}
                             </td>
@@ -395,7 +386,6 @@ export default function ProductDetail({
             )}
           </div>
         </div>
-
         {/* ACTION BUTTONS */}
 
         <div className="flex w-full flex-wrap justify-center gap-4 px-2 md:justify-end md:px-20">
@@ -422,19 +412,15 @@ export default function ProductDetail({
       {/* FAQ */}
 
       <section className="mt-10 rounded-xl border border-gray-200 bg-linear-to-r from-blue-50 via-purple-50 to-cyan-50 p-6 dark:border-zinc-700 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 md:p-8">
-        <h2 className="mb-6 text-2xl font-bold">
-          Frequently Asked Questions
-        </h2>
+        <h2 className="mb-6 text-2xl font-bold">Frequently Asked Questions</h2>
 
         <div className="space-y-6">
           <div>
-            <h3 className="text-lg font-semibold">
-              What is {product.name}?
-            </h3>
+            <h3 className="text-lg font-semibold">What is {product.name}?</h3>
 
             <p>
-              {product.name} is designed to support dairy operations
-              through its specified features and functionality.
+              {product.name} is designed to support dairy operations through its
+              specified features and functionality.
             </p>
           </div>
 
@@ -444,9 +430,8 @@ export default function ProductDetail({
             </h3>
 
             <p>
-              {product.name} is designed for its intended dairy
-              application and can be selected according to your
-              equipment requirements.
+              {product.name} is designed for its intended dairy application and
+              can be selected according to your equipment requirements.
             </p>
           </div>
 
@@ -457,8 +442,8 @@ export default function ProductDetail({
 
             <p>
               Please check the product specifications and application
-              requirements to confirm its suitability for your
-              commercial operation.
+              requirements to confirm its suitability for your commercial
+              operation.
             </p>
           </div>
 
@@ -468,8 +453,8 @@ export default function ProductDetail({
             </h3>
 
             <p>
-              Contact us for information about installation guidance,
-              technical support, and after-sales service for {product.name}.
+              Contact us for information about installation guidance, technical
+              support, and after-sales service for {product.name}.
             </p>
           </div>
         </div>
@@ -477,10 +462,7 @@ export default function ProductDetail({
 
       {/* PREVIOUS / NEXT */}
 
-      <nav
-        className="mt-10 w-full"
-        aria-label="Product navigation"
-      >
+      <nav className="mt-10 w-full" aria-label="Product navigation">
         <div className="flex w-full items-center justify-between">
           {prevProduct && prevUrl ? (
             <a
@@ -506,9 +488,7 @@ export default function ProductDetail({
         </div>
 
         <div className="mt-2 flex justify-between text-xs text-gray-600 dark:text-gray-400">
-          <div className="max-w-[45%] truncate">
-            {prevProduct?.name}
-          </div>
+          <div className="max-w-[45%] truncate">{prevProduct?.name}</div>
 
           <div className="max-w-[45%] truncate text-right">
             {nextProduct?.name}

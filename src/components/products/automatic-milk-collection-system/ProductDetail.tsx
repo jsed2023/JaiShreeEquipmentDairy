@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import type {
@@ -202,14 +201,45 @@ export default function ProductDetail({
 
         {/* PRODUCT TABS */}
         <div className="mt-6">
-          <div className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4">
-            {tabs.map((tab) => (
+          <div
+            role="tablist"
+            aria-label="Product information"
+            className="grid grid-cols-2 gap-2 border-b border-gray-300 dark:border-zinc-600 sm:grid-cols-4"
+          >
+            {tabs.map((tab, index) => (
               <button
                 key={tab}
+                id={`product-tab-${index}`}
                 type="button"
-                onClick={() => setActiveTab(tab)}
-                aria-selected={activeTab === tab}
                 role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls="product-tabpanel"
+                tabIndex={activeTab === tab ? 0 : -1}
+                onClick={() => setActiveTab(tab)}
+                onKeyDown={(event) => {
+                  let nextIndex = index;
+
+                  switch (event.key) {
+                    case "ArrowRight":
+                      nextIndex = (index + 1) % tabs.length;
+                      break;
+                    case "ArrowLeft":
+                      nextIndex = (index - 1 + tabs.length) % tabs.length;
+                      break;
+                    case "Home":
+                      nextIndex = 0;
+                      break;
+                    case "End":
+                      nextIndex = tabs.length - 1;
+                      break;
+                    default:
+                      return;
+                  }
+
+                  event.preventDefault();
+                  setActiveTab(tabs[nextIndex]);
+                  document.getElementById(`product-tab-${nextIndex}`)?.focus();
+                }}
                 className={`rounded-t-lg px-3 py-3 text-sm font-semibold transition-colors sm:text-base ${
                   activeTab === tab
                     ? "border-b-2 border-blue-600 bg-blue-100 text-blue-700 dark:bg-zinc-700 dark:text-blue-400"
@@ -222,7 +252,13 @@ export default function ProductDetail({
           </div>
 
           {/* TAB CONTENT */}
-          <div className="mt-6 min-h-40" role="tabpanel">
+          <div
+            id="product-tabpanel"
+            className="mt-6 min-h-40"
+            role="tabpanel"
+            aria-labelledby={`product-tab-${tabs.indexOf(activeTab)}`}
+            tabIndex={0}
+          >
             {/* FEATURES TAB */}
             {activeTab === "Features" && (
               <div>
