@@ -1,10 +1,9 @@
-
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import { cld, cldSrcSet } from "@/utils/cloudinary";
 import GalleryCarousel from "@/components/GalleryCarousel";
 import Image from "../components/Image";
-
+import Hero from "../components/Hero.astro";
 const HERO_IMAGE = "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261119/jai_shree_equipment_dairy.webp";
 
 const seoContent = [
@@ -91,7 +90,7 @@ const imageSizes =
 
 <MainLayout ogImage={cld(HERO_IMAGE)}>
   <main id="main-content">
-
+<Hero />
     <!-- ================= HERO BANNER ================= -->
 
     <section id="hero-banner-section" class="mt-4 w-full px-3">
