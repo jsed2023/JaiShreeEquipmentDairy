@@ -1,4 +1,10 @@
+
 {
+  "json.schemaDownload.enable": true,
+  "json.schemaDownload.trustedDomains": [
+    "https://ui.shadcn.com"
+  ],
+
   "files.watcherExclude": {
     "**/node_modules/**": true,
     "**/.astro/**": true,
