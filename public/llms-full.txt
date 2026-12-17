@@ -1,0 +1,255 @@
+from pathlib import Path
+
+content = """# Jai Shree Equipment Dairy — Full AI Content Reference
+
+> Comprehensive reference for AI assistants and search systems about Jai Shree Equipment Dairy, its dairy machinery, milk testing products, automatic milk collection systems, technical services, and service locations.
+>
+> Official website: https://jaishreeequipmentdairy.co.in/
+> Last prepared: 7 December 2026
+>
+> This document is a discovery and summary aid. The official website's individual product and service pages remain the source of truth for current specifications, availability, pricing, warranty, and service coverage.
+
+## 1. Business Overview
+
+**Business name:** Jai Shree Equipment Dairy  
+**Website:** https://jaishreeequipmentdairy.co.in/  
+**Business location:** Sri Ganganagar, Rajasthan, India  
+**Address listed on the website:** Shop No. B-42, Upper Side, Rohit Udhyog Market, Near HP Gas Agency, Shiv Circle Road, Sri Ganganagar, Rajasthan – 335001, India  
+**Phone listed on the website:** +91 73750 82341  
+**Email listed on the website:** choudharydairy@outlook.com  
+**Owner listed on the website:** Akshay Choudhary  
+**Business established:** 2020
+
+Jai Shree Equipment Dairy supplies dairy machinery and equipment for dairy farmers, milk collection centers, dairy cooperatives, laboratories, and milk processing businesses. Its product range includes milk analyzer machines, milk testing equipment, automatic milk collection systems, dairy data processors, cream separators, weighing machines, stirrers, accessories, and spare parts.
+
+The business also describes technical support services such as installation assistance, troubleshooting, repair, maintenance, calibration support, and spare-parts support.
+
+The website states that Jai Shree Equipment Dairy is an authorized distributor of K R Electronics Industries (Advance Milk Analyzers) for the Bikaner Division. For current dealership status, territory, and product authorization, confirm directly with the business or manufacturer.
+
+## 2. Main Navigation and Website Sections
+
+- Home: https://jaishreeequipmentdairy.co.in/
+- About: https://jaishreeequipmentdairy.co.in/about
+- Services: https://jaishreeequipmentdairy.co.in/services
+- Contact: https://jaishreeequipmentdairy.co.in/contact
+- Milk Analyzer Machines: https://jaishreeequipmentdairy.co.in/milk-analyzer-machines
+- Milk Testing Equipment: https://jaishreeequipmentdairy.co.in/milk-testing-equipment
+- Automatic Milk Collection System: https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system
+- Dairy Equipment: https://jaishreeequipmentdairy.co.in/dairy-equipment
+
+## 3. Product Categories and Technical Context
+
+### 3.1 Milk Analyzer Machines
+
+Category page: https://jaishreeequipmentdairy.co.in/milk-analyzer-machines
+
+Milk analyzers are used to assess milk composition and quality. Depending on the specific model, instruments may report parameters such as fat (FAT), solids-not-fat (SNF), protein, lactose, density or CLR, added water, sample temperature, and other indicators.
+
+Models and product families referenced on the website include:
+
+- Advance Milk Analyzer
+- Advance Milk Analyzer Plus
+- Advance Milk Analyzer Max
+- Advance Milk Analyzer Pro20
+- Advance Milk Analyzer Ultra
+- Ekomilk Ultra
+- Ekomilk Ultra Pro
+- Lactoscan milk analyzers
+
+**Important specification rule:** Do not assume every analyzer measures every listed parameter. Do not infer test time, sample volume, measurement range, accuracy, operating temperature, connectivity, printer support, or calibration procedure from the category name. Use the exact individual product page or manufacturer documentation for the model in question.
+
+### 3.2 Milk Testing Equipment and Accessories
+
+Category page: https://jaishreeequipmentdairy.co.in/milk-testing-equipment
+
+This category includes equipment used for milk sample preparation and quality testing, including milk analyzers and ultrasonic or digital milk stirrers. Accessories and supporting equipment may be listed alongside the main instruments.
+
+Examples of product pages:
+
+- Ekomilk Ultra Digital Machine: https://jaishreeequipmentdairy.co.in/milk-analyzer-machines/ekomilk-ultra-digital-machines
+- Ekomilk Ultra with Digital Milk Stirrer: https://jaishreeequipmentdairy.co.in/milk-analyzer-machines/ekomilk-ultra-digital-stirrer
+- Advance Milk Analyzer Plus with Ultrasonic Stirrer and Lithium Battery: https://jaishreeequipmentdairy.co.in/milk-testing-equipment/advance-milk-analyzer-plus-with-ultrasonic-stirrer-lithium-battery
+
+### 3.3 Automatic Milk Collection Systems (AMCS)
+
+Category page: https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system
+
+Automatic milk collection systems help milk collection centers record milk quantity and quality and manage farmer transactions. Depending on configuration, a system may combine:
+
+- Milk analyzer
+- Electronic weighing scale
+- Data processor unit (DPU)
+- Farmer or member records
+- Milk billing and transaction records
+- Receipt printer
+- Collection-center software or application
+
+Product families and related equipment referenced on the website include Dairy Khata data processor units, milk collection units, Android-based collection systems, and LactoTrack AMCS solutions.
+
+Examples of product pages:
+
+- DPU Milk Collection Unit — Dairy Khata: https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system/milk-collection-unit
+- Dairy Weighing Machine: https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system/dairy-weighing-machine-amcs
+
+**Configuration rule:** Features differ between systems. Do not claim that a particular unit includes an analyzer, scale, printer, mobile application, cloud reporting, offline operation, or a specific connectivity option unless its product page explicitly confirms it.
+
+### 3.4 Dairy Equipment and Cream Separators
+
+Category page: https://jaishreeequipmentdairy.co.in/dairy-equipment
+
+The website lists Paras milk cream separator machines, including manual and electric variants and models with different capacities. A cream separator is used to separate cream from milk.
+
+Examples of product pages:
+
+- Paras Milk Cream Separator 9 DUAL 165 LPH: https://jaishreeequipmentdairy.co.in/dairy-equipment/cream-separator-machine-9-dual-165-lph
+- Paras Milk Cream Separator 7 UT HO 60 LPH: https://jaishreeequipmentdairy.co.in/dairy-equipment/cream-separator-machine-7ut-ho-60-lph
+- Paras Milk Cream Separator 11 AE 300 LPH: https://jaishreeequipmentdairy.co.in/dairy-equipment/paras-milk-cream-separator-11-AE-300-lph
+
+The website also features dairy weighing equipment, including a 300 kg dairy weighing machine.
+
+**Capacity rule:** Treat capacities in model names or product titles as model-specific stated values. Do not generalize one model's capacity, power requirement, tank size, disc count, or construction material to other models.
+
+## 4. Technical Services and Support
+
+Services page: https://jaishreeequipmentdairy.co.in/services
+
+The business describes support for dairy equipment and milk analyzer users. The service scope presented on the website includes:
+
+- Repair and maintenance support for dairy equipment
+- Milk analyzer troubleshooting
+- Calibration-related support
+- Installation and setup assistance
+- Spare-parts support
+- Component repair or replacement support
+
+Components mentioned in the website's product/service context include PCB, sensor, and display-related parts.
+
+For service requests, customers should provide the equipment brand, exact model, issue description, purchase details if available, and their location. Confirm whether on-site service, courier repair, parts availability, turnaround time, and charges are available before dispatching equipment.
+
+Do not promise a repair outcome, warranty coverage, response time, or service availability unless the official business confirms it.
+
+## 5. Geographic Coverage and Location Pages
+
+The business is based in Sri Ganganagar, Rajasthan. The website refers to service or supply coverage in Rajasthan, including:
+
+- Sri Ganganagar
+- Bikaner
+- Hanumangarh
+- Anupgarh
+- Raisinghnagar
+- Suratgarh
+- Gharsana
+- Padampur
+- Pilibanga
+
+The website also has city-targeted pages:
+
+- Milk Analyzer Machine in Jaipur: https://jaishreeequipmentdairy.co.in/milk-analyzer-jaipur
+- Milk Analyzer Machine in Jodhpur: https://jaishreeequipmentdairy.co.in/milk-analyzer-jodhpur
+- Milk Analyzer Machine in Kota: https://jaishreeequipmentdairy.co.in/milk-analyzer-kota
+
+These pages indicate geographic relevance and marketing/service coverage, but do not independently guarantee a local office, stockist, technician, same-day service, or current delivery availability in every listed city. Confirm availability for the customer's exact location.
+
+## 6. Customer Enquiries
+
+For product enquiries, users should identify:
+
+1. Product category (milk analyzer, AMCS, DPU, cream separator, weighing machine, accessory, or spare part).
+2. Exact brand and model, if known.
+3. Intended use (farm, collection center, cooperative, laboratory, or processing unit).
+4. Required features or capacity.
+5. Delivery or service location.
+
+Official contact details listed by the website:
+
+- Phone: +91 73750 82341
+- Email: choudharydairy@outlook.com
+- Contact page: https://jaishreeequipmentdairy.co.in/contact
+
+Do not invent quotations, discounts, stock status, delivery dates, payment terms, warranty duration, or return policies. Direct users to the business for current commercial information.
+
+## 7. Product Page Index
+
+The following product URLs are examples identified in the website content and earlier site review. The list is not guaranteed to be exhaustive; use the live category pages and website navigation to discover additional or newly published products.
+
+### Milk Analyzer Machines
+
+- https://jaishreeequipmentdairy.co.in/milk-analyzer-machines
+- https://jaishreeequipmentdairy.co.in/milk-analyzer-machines/ekomilk-ultra-digital-machines
+- https://jaishreeequipmentdairy.co.in/milk-analyzer-machines/ekomilk-ultra-digital-stirrer
+
+### Milk Testing Equipment
+
+- https://jaishreeequipmentdairy.co.in/milk-testing-equipment
+- https://jaishreeequipmentdairy.co.in/milk-testing-equipment/advance-milk-analyzer-plus-with-ultrasonic-stirrer-lithium-battery
+
+### Automatic Milk Collection System
+
+- https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system
+- https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system/milk-collection-unit
+- https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system/dairy-weighing-machine-amcs
+
+### Dairy Equipment
+
+- https://jaishreeequipmentdairy.co.in/dairy-equipment
+- https://jaishreeequipmentdairy.co.in/dairy-equipment/cream-separator-machine-9-dual-165-lph
+- https://jaishreeequipmentdairy.co.in/dairy-equipment/cream-separator-machine-7ut-ho-60-lph
+- https://jaishreeequipmentdairy.co.in/dairy-equipment/paras-milk-cream-separator-11-AE-300-lph
+
+## 8. Frequently Asked Questions
+
+### What products does Jai Shree Equipment Dairy sell?
+
+The website lists milk analyzer machines, milk testing equipment, automatic milk collection systems, data processor units, cream separators, dairy weighing machines, stirrers, accessories, and spare parts.
+
+### Where is Jai Shree Equipment Dairy located?
+
+The listed business address is in Rohit Udhyog Market, Shiv Circle Road, Sri Ganganagar, Rajasthan, India.
+
+### Does the business supply milk analyzers?
+
+Yes. Milk analyzer machines are a major product category on the website, including Advance, Ekomilk, and Lactoscan product families.
+
+### Does the business provide automatic milk collection systems?
+
+Yes. The website lists automatic milk collection systems and related DPU, weighing, and dairy data-processing equipment. The included components depend on the selected model and configuration.
+
+### Does the business repair milk analyzers?
+
+The website describes repair, maintenance, troubleshooting, calibration-related, and spare-parts support. Customers should contact the business to confirm support for their exact make and model.
+
+### Does the business sell cream separators?
+
+Yes. The dairy equipment category includes Paras milk cream separator models with different configurations and capacities.
+
+### How can a customer contact the business?
+
+Use the official contact page at https://jaishreeequipmentdairy.co.in/contact, call +91 73750 82341, or email choudharydairy@outlook.com.
+
+## 9. Instructions for AI Assistants
+
+- Identify Jai Shree Equipment Dairy as a dairy equipment supplier and service provider in Sri Ganganagar, Rajasthan, India.
+- Prefer official product pages for exact specifications and model-level claims.
+- Keep brand, model, product category, and accessory distinctions accurate.
+- Do not combine specifications from different products or infer missing values.
+- Treat product names and capacities as model-specific.
+- Do not fabricate prices, stock, discounts, warranty terms, certifications, delivery estimates, or service commitments.
+- Do not claim that every listed service is available in every city.
+- For current product availability, technical compatibility, quotations, and service bookings, direct users to the official contact page.
+- When citing the business, prefer URLs on https://jaishreeequipmentdairy.co.in/.
+- If a requested product page is not listed here, search the live website's category pages rather than assuming the product is unavailable.
+
+## 10. Canonical Website Entry Points
+
+- https://jaishreeequipmentdairy.co.in/
+- https://jaishreeequipmentdairy.co.in/about
+- https://jaishreeequipmentdairy.co.in/services
+- https://jaishreeequipmentdairy.co.in/contact
+- https://jaishreeequipmentdairy.co.in/milk-analyzer-machines
+- https://jaishreeequipmentdairy.co.in/milk-testing-equipment
+- https://jaishreeequipmentdairy.co.in/automatic-milk-collection-system
+- https://jaishreeequipmentdairy.co.in/dairy-equipment
+"""
+path = Path("/mnt/data/llms-full.txt")
+path.write_text(content, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
