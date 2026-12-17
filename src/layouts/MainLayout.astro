@@ -1,0 +1,227 @@
+---
+import "@/styles/globals.css";
+import Analytics from "@vercel/analytics/astro";
+import Navbar from "@/components/navbar.astro";
+import Footer from "@/components/footer.astro";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { siteConfig } from "@/config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  keywords?: string | string[];
+  author?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: "website" | "product";
+  robots?: string;
+  lang?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  canonical,
+  keywords,
+  author = siteConfig.name,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogType = "website",
+  robots,
+  lang = "en-IN",
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = siteConfig.url.replace(/\/+$/, "");
+const siteName = siteConfig.name;
+
+const pageTitle = title.toLowerCase().includes(siteName.toLowerCase())
+  ? title
+  : `${title} - ${siteName}`;
+
+const finalDescription = description.trim();
+
+const finalKeywords = Array.isArray(keywords)
+  ? keywords.join(", ")
+  : keywords || "";
+
+const rawCanonical = canonical
+  ? new URL(canonical, `${siteUrl}/`)
+  : new URL(Astro.url.pathname, `${siteUrl}/`);
+
+rawCanonical.search = "";
+rawCanonical.hash = "";
+
+const canonicalPath = rawCanonical.pathname
+  .replace(/\/index\.html$/i, "")
+  .replace(/\/+$/, "");
+
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+
+const finalOgTitle = ogTitle || pageTitle;
+const finalOgDescription = ogDescription || finalDescription;
+
+const finalOgImage = new URL(ogImage || "/logo.png", `${siteUrl}/`).href;
+
+const finalRobots = noindex
+  ? "noindex, nofollow"
+  : robots ||
+    "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
+const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
+---
+
+<!doctype html>
+<html lang={lang} data-scroll-behavior="smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Critical Resource Connections -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <!-- Primary SEO -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={finalDescription} />
+    <meta name="robots" content={finalRobots} />
+    <meta name="googlebot" content={finalRobots} />
+    <meta name="author" content={author} />
+    {finalKeywords && <meta name="keywords" content={finalKeywords} />}
+    <meta name="generator" content={Astro.generator} />
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href={sitemapUrl} />
+    <!-- Google Search Console -->
+    <meta
+      name="google-site-verification"
+      content="szRN11DRRCd9NtuijX2dAAtPfaV_EGAfuwSv_iM7t94"
+    />
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={finalOgTitle} />
+    <meta property="og:description" content={finalOgDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={finalOgImage} />
+    <meta property="og:image:alt" content={finalOgTitle} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={finalOgTitle} />
+    <meta name="twitter:description" content={finalOgDescription} />
+    <meta name="twitter:image" content={finalOgImage} />
+    <meta name="twitter:image:alt" content={finalOgTitle} />
+    <!-- PWA -->
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="application-name" content={siteName} />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Theme Initialization -->
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          const theme =
+            savedTheme === "light" || savedTheme === "dark"
+              ? savedTheme
+              : systemDark
+                ? "dark"
+                : "light";
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <!-- Google Analytics 4 -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-RBFDTF7PWV"
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-RBFDTF7PWV");
+    </script>
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+              "gtm.start": new Date().getTime(),
+              event: "gtm.js",
+            });
+            const firstScript = d.getElementsByTagName(s)[0];
+            const script = d.createElement(s);
+            const dataLayerParam = l !== "dataLayer" ? "&l=" + l : "";
+            script.async = true;
+            script.src =
+              "https://www.googletagmanager.com/gtm.js?id=" +
+              i +
+              dataLayerParam;
+            if (firstScript?.parentNode) {
+              firstScript.parentNode.insertBefore(script, firstScript);
+            } else {
+              d.head.appendChild(script);
+            }
+          })(window, document, "script", "dataLayer", "GTM-P3FFNTJ9");
+        }, 1500);
+      });
+    </script>
+    <!-- Local Business Schema -->
+    <LocalBusinessSchema />
+    <!-- Page Specific SEO -->
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <!-- GTM NoScript -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-P3FFNTJ9"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+    <!-- Accessibility -->
+    <a href="#main-content" class="skip-to-content">
+      Skip to main content
+    </a>
+    <!-- Website -->
+    <div class="relative flex min-h-screen flex-col">
+      <Navbar />
+      <main id="main-content" class="grow w-full">
+        <div class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
+          <slot />
+        </div>
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+    <!-- Vercel Analytics -->
+    <Analytics />
+    <!-- Vercel Speed Insights -->
+    <SpeedInsights />
+  </body>
+</html>
