@@ -5,7 +5,6 @@ import Navbar from "@/components/navbar.astro";
 import Footer from "@/components/footer.astro";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
-import PageLoader from "@/components/PageLoader.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import { siteConfig } from "@/config/site";
 
@@ -39,39 +38,18 @@ const {
   noindex = false,
 } = Astro.props;
 
-// ========================================
-// SITE CONFIGURATION
-// ========================================
-
 const siteUrl = siteConfig.url.replace(/\/+$/, "");
 const siteName = siteConfig.name;
-
-// ========================================
-// SEO TITLE
-// ========================================
 
 const pageTitle = title.toLowerCase().includes(siteName.toLowerCase())
   ? title
   : `${title} - ${siteName}`;
 
-// ========================================
-// META DESCRIPTION
-// ========================================
-
 const finalDescription = description.trim();
-
-// ========================================
-// KEYWORDS
-// ========================================
 
 const finalKeywords = Array.isArray(keywords)
   ? keywords.join(", ")
   : keywords || "";
-
-
- // ========================================
- // CANONICAL URL
- // ========================================
 
 const rawCanonical = canonical
   ? new URL(canonical, `${siteUrl}/`)
@@ -80,36 +58,24 @@ const rawCanonical = canonical
 rawCanonical.search = "";
 rawCanonical.hash = "";
 
-// Remove /index.html and trailing slashes
-let canonicalPath = rawCanonical.pathname
+const canonicalPath = rawCanonical.pathname
   .replace(/\/index\.html$/i, "")
   .replace(/\/+$/, "");
 
 const canonicalUrl = `${siteUrl}${canonicalPath}`;
 
-// ========================================
-// OPEN GRAPH
-// ========================================
-
 const finalOgTitle = ogTitle || pageTitle;
 const finalOgDescription = ogDescription || finalDescription;
 
-const defaultOgImage = "/logo.png";
-
-const finalOgImage = new URL(ogImage || defaultOgImage, `${siteUrl}/`).href;
-
-// ========================================
-// ROBOTS
-// ========================================
+const finalOgImage = new URL(
+  ogImage || "/logo.png",
+  `${siteUrl}/`,
+).href;
 
 const finalRobots = noindex
   ? "noindex, nofollow"
   : robots ||
     "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-
-// ========================================
-// SITEMAP
-// ========================================
 
 const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 ---
@@ -120,12 +86,12 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Resource Optimization -->
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
-    <link rel="dns-prefetch" href="//res.cloudinary.com" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Critical Resource Connections -->
+    <link
+      rel="preconnect"
+      href="https://res.cloudinary.com"
+      crossorigin
+    />
 
     <!-- Primary SEO -->
     <title>{pageTitle}</title>
@@ -134,7 +100,9 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
     <meta name="googlebot" content={finalRobots} />
     <meta name="author" content={author} />
 
-    {finalKeywords && <meta name="keywords" content={finalKeywords} />}
+    {finalKeywords && (
+      <meta name="keywords" content={finalKeywords} />
+    )}
 
     <meta name="generator" content={Astro.generator} />
 
@@ -197,7 +165,10 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
                 ? "dark"
                 : "light";
 
-          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.classList.toggle(
+            "dark",
+            theme === "dark",
+          );
 
           document.documentElement.dataset.theme = theme;
         } catch {
@@ -205,39 +176,6 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
           document.documentElement.dataset.theme = "light";
         }
       })();
-    </script>
-
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      window.addEventListener("load", () => {
-        setTimeout(() => {
-          (function (w, d, s, l, i) {
-            w[l] = w[l] || [];
-
-            w[l].push({
-              "gtm.start": new Date().getTime(),
-              event: "gtm.js",
-            });
-
-            const firstScript = d.getElementsByTagName(s)[0];
-            const script = d.createElement(s);
-
-            const dataLayerParam = l !== "dataLayer" ? "&l=" + l : "";
-
-            script.async = true;
-            script.src =
-              "https://www.googletagmanager.com/gtm.js?id=" +
-              i +
-              dataLayerParam;
-
-            if (firstScript?.parentNode) {
-              firstScript.parentNode.insertBefore(script, firstScript);
-            } else {
-              d.head.appendChild(script);
-            }
-          })(window, document, "script", "dataLayer", "GTM-P3FFNTJ9");
-        }, 1500);
-      });
     </script>
 
     <!-- Google Analytics 4 -->
@@ -255,6 +193,40 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 
       gtag("js", new Date());
       gtag("config", "G-RBFDTF7PWV");
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      window.addEventListener("load", () => {
+        window.setTimeout(() => {
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+
+            w[l].push({
+              "gtm.start": new Date().getTime(),
+              event: "gtm.js",
+            });
+
+            const firstScript = d.getElementsByTagName(s)[0];
+            const script = d.createElement(s);
+
+            const dataLayerParam =
+              l !== "dataLayer" ? "&l=" + l : "";
+
+            script.async = true;
+            script.src =
+              "https://www.googletagmanager.com/gtm.js?id=" +
+              i +
+              dataLayerParam;
+
+            if (firstScript?.parentNode) {
+              firstScript.parentNode.insertBefore(script, firstScript);
+            } else {
+              d.head.appendChild(script);
+            }
+          })(window, document, "script", "dataLayer", "GTM-P3FFNTJ9");
+        }, 1500);
+      });
     </script>
 
     <!-- Local Business Schema -->
@@ -282,7 +254,7 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
     </a>
 
     <!-- Website -->
-    <PageLoader>
+   
       <div class="relative flex min-h-screen flex-col">
         <Navbar />
 
@@ -296,8 +268,6 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 
         <WhatsAppButton />
       </div>
-    </PageLoader>
-
     <!-- Vercel Analytics -->
     <Analytics />
 

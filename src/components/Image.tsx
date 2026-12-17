@@ -1,3 +1,4 @@
+
 import React from "react";
 
 type ImageProps = Omit<
@@ -17,17 +18,17 @@ type ImageProps = Omit<
 };
 
 export function Image({
+  src,
+  srcSet,
+  alt,
   width,
   height,
   fill = false,
-  alt,
-  className = "",
-  style,
   sizes,
-  src,
-  srcSet,
   priority = false,
   loading,
+  className,
+  style,
   removeWrapper: _removeWrapper,
   ...props
 }: ImageProps) {
