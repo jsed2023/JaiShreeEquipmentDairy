@@ -3,7 +3,13 @@ import React from "react";
 
 type ImageProps = Omit<
   React.ImgHTMLAttributes<HTMLImageElement>,
-  "width" | "height" | "src" | "alt" | "loading" | "sizes"
+  | "width"
+  | "height"
+  | "src"
+  | "alt"
+  | "loading"
+  | "sizes"
+  | "fetchPriority"
 > & {
   width?: number;
   height?: number;
@@ -15,6 +21,7 @@ type ImageProps = Omit<
   removeWrapper?: boolean;
   priority?: boolean;
   loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
 };
 
 export function Image({
@@ -27,15 +34,13 @@ export function Image({
   sizes,
   priority = false,
   loading,
+  fetchPriority,
   className,
   style,
   removeWrapper: _removeWrapper,
   ...props
 }: ImageProps) {
   const imageLoading = loading ?? (priority ? "eager" : "lazy");
-
-  const imageWidth = width ?? 800;
-  const imageHeight = height ?? 600;
 
   return (
     <img
@@ -44,11 +49,11 @@ export function Image({
       srcSet={srcSet}
       sizes={sizes ?? (fill ? "100vw" : undefined)}
       alt={alt}
-      width={imageWidth}
-      height={imageHeight}
+      width={width ?? 800}
+      height={height ?? 600}
       loading={imageLoading}
-      fetchPriority={priority ? "high" : "auto"}
-      decoding={priority ? "sync" : "async"}
+      fetchPriority={fetchPriority ?? (priority ? "high" : "auto")}
+      decoding="async"
       className={[
         "max-w-full",
         fill ? "absolute inset-0 h-full w-full" : "h-auto",
