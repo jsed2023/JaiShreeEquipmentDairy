@@ -1,8 +1,9 @@
+
 ---
 import ServicesLayout from "@/layouts/ServicesLayout.astro";
 import { services } from "@/config/services";
 import serviceAreas from "@/config/service-areas";
-import { cld } from "@/utils/cloudinary";
+import { cld, cldSrcSet } from "@/utils/cloudinary";
 import { Image } from "@/components/Image";
 import {
   FaShieldAlt,
@@ -39,7 +40,6 @@ const statistics = [
   <div id="services" class="mt-4 mb-10 flex flex-col gap-y-12 sm:mt-10">
 
     <!-- HERO -->
-
     <section id="dairy-equipment-services">
       <div class="bg-sky-100 py-4 dark:bg-sky-900">
         <h1 class="text-center text-lg font-bold underline bg-clip-text text-transparent animate-title-gradient sm:text-2xl">
@@ -48,20 +48,29 @@ const statistics = [
       </div>
 
       <div class="my-5 flex justify-center" data-reveal>
-  <Image
-    src={cld("/Repairs.webp")}
-    alt="Dairy equipment repair service"
-    loading="lazy"
-    decoding="async"
-    width={800}
-    height={300}
-    className="max-h-full max-w-full object-contain"
-  />
-</div>
+        <Image
+          src={cld("/Repairs.webp", {
+            width: 800,
+            crop: "limit",
+            quality: "auto:good",
+            format: "auto",
+          })}
+          srcSet={cldSrcSet("/Repairs.webp", [320, 480, 640, 800], {
+            crop: "limit",
+            quality: "auto:good",
+            format: "auto",
+          })}
+          sizes="(max-width: 800px) 100vw, 800px"
+          alt="Dairy equipment repair service"
+          priority={true}
+          width={800}
+          height={300}
+          className="max-h-full max-w-full object-contain"
+        />
+      </div>
     </section>
 
     <!-- SERVICE TYPES -->
-
     <section
       data-reveal
       class="flex flex-col gap-y-4 rounded-md bg-[rgb(244,244,245)] p-4 dark:bg-[#27272a]"
@@ -75,7 +84,6 @@ const statistics = [
     </section>
 
     <!-- WARRANTY & GUARANTEE -->
-
     <section
       data-reveal
       class="rounded-md bg-[rgb(244,244,245)] p-6 dark:bg-[#27272a]"
@@ -90,9 +98,7 @@ const statistics = [
 
       <div class="mb-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
         {statistics.map((stat) => (
-          <div
-            class="rounded-md bg-[rgb(214,214,217)] p-4 text-center transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(56,189,248,0.6)] dark:bg-[#1a1a1c]"
-          >
+          <div class="rounded-md bg-[rgb(214,214,217)] p-4 text-center transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(56,189,248,0.6)] dark:bg-[#1a1a1c]">
             <div
               class="text-3xl font-bold text-sky-600"
               data-count={stat.num}
@@ -165,8 +171,10 @@ const statistics = [
     </section>
 
     <!-- SERVICE AREAS -->
-
-    <section class="rounded-md bg-[rgb(244,244,245)] p-6 dark:bg-[#27272a]" data-reveal>
+    <section
+      class="rounded-md bg-[rgb(244,244,245)] p-6 dark:bg-[#27272a]"
+      data-reveal
+    >
       <h2 class="text-center text-lg font-bold underline bg-clip-text text-transparent animate-title-gradient sm:text-2xl">
         Dairy Machine Service Areas in North Rajasthan
       </h2>
@@ -185,7 +193,6 @@ const statistics = [
     </section>
 
     <!-- SERVICES -->
-
     {services.map((service) => (
       <section
         class="rounded-md bg-[rgb(244,244,245)] p-6 dark:bg-[#27272a]"
@@ -201,6 +208,12 @@ const statistics = [
               <div class="flex aspect-4/3 w-55 items-center justify-center">
                 <Image
                   src={image.url}
+                  srcSet={cldSrcSet(image.url, [200, 320, 400], {
+                    crop: "limit",
+                    quality: "auto:good",
+                    format: "auto",
+                  })}
+                  sizes="220px"
                   alt={image.alt}
                   loading="lazy"
                   width={400}
