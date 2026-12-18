@@ -360,7 +360,12 @@
   .brand-glow {
     box-shadow: var(--brand-glow);
   }
-
+.brand img {
+  width: 75px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
   .brand-card {
     background: var(--card);
     color: var(--card-foreground);
