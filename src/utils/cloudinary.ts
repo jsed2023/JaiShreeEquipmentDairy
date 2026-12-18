@@ -3,7 +3,7 @@ interface CloudinaryOptions {
   width?: number;
   height?: number;
   quality?: number | "auto" | "auto:eco" | "auto:good" | "auto:best";
-  crop?: "fill" | "fit" | "scale" | "crop" | "pad";
+  crop?: "fill" | "fit" | "scale" | "crop" | "pad" | "limit";
   format?: "auto" | "webp" | "avif" | "jpg" | "png";
   dpr?: number | "auto";
   background?: string;
@@ -15,6 +15,14 @@ const CLOUD_NAME = "dddhtbuzs";
 
 const BASE_URL = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload`;
 
+function decodeURIComponentSafe(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 function getPublicId(src: string): string {
   const value = src.trim().split(/[?#]/)[0];
 
@@ -24,29 +32,29 @@ function getPublicId(src: string): string {
 
   let publicId = value;
 
-  // Support complete Cloudinary URLs.
   if (value.includes("/upload/")) {
     const marker = "/upload/";
     const uploadIndex = value.indexOf(marker);
 
-    let hostname: string;
+    let parsedUrl: URL;
 
     try {
-      hostname = new URL(value).hostname;
+      parsedUrl = new URL(value);
     } catch {
       throw new Error("Invalid Cloudinary URL");
     }
 
     if (
-      hostname !== "res.cloudinary.com" ||
-      !value.startsWith("https://")
+      parsedUrl.hostname !== "res.cloudinary.com" ||
+      parsedUrl.protocol !== "https:" ||
+      !parsedUrl.pathname.includes("/image/upload/")
     ) {
       throw new Error("Invalid Cloudinary URL");
     }
 
     publicId = value.slice(uploadIndex + marker.length);
 
-    // Remove existing transformations and version prefix.
+    // Preserve version and remove existing transformations.
     publicId = publicId.replace(
       /^(?:[a-z0-9_.,-]+\/)*(v\d+\/)/i,
       "$1"
@@ -59,19 +67,12 @@ function getPublicId(src: string): string {
     throw new Error("Invalid Cloudinary public ID");
   }
 
-  // Encode spaces and special characters in file names.
   return publicId
     .split("/")
-    .map((segment) => encodeURIComponent(decodeURIComponentSafe(segment)))
+    .map((segment) =>
+      encodeURIComponent(decodeURIComponentSafe(segment))
+    )
     .join("/");
-}
-
-function decodeURIComponentSafe(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
 }
 
 function validateDimension(
@@ -127,7 +128,6 @@ export const cld = (
     `dpr_${dpr}`,
   ];
 
-  // Remove similar-colored outer borders.
   if (trim !== undefined) {
     transformations.push(`e_trim:${trim}`);
   }
@@ -144,7 +144,6 @@ export const cld = (
     transformations.push(`c_${crop}`);
   }
 
-  // White background for padded canvas.
   if (background) {
     transformations.push(`b_${background}`);
   }
@@ -156,21 +155,25 @@ export const cld = (
   return `${BASE_URL}/${transformations.join(",")}/${publicId}`;
 };
 
-// Responsive Cloudinary image candidates.
 export const cldSrcSet = (
   src: string,
-  widths: readonly number[] = [400, 640, 800, 1200, 1600],
+  widths: readonly number[] = [200, 320, 400, 640, 800, 1200],
   options: CloudinaryOptions = {}
 ): string => {
-  const uniqueWidths = [...new Set(widths)].sort(
-    (a, b) => a - b
+  const uniqueWidths = [...new Set(widths)];
+
+  uniqueWidths.forEach((width) =>
+    validateDimension(width, "srcSet width")
   );
 
   return uniqueWidths
+    .sort((a, b) => a - b)
     .map((width) => {
       const url = cld(src, {
         ...options,
         width,
+        height: undefined,
+        crop: "limit",
       });
 
       return `${url} ${width}w`;
