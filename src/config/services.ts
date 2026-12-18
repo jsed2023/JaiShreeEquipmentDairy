@@ -108,7 +108,7 @@ export const services: Services[] = [
       },
       {
         id: "ultrasonic-milk-stirrer-push-button",
-        url: serviceImage("https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261086/UltraSonic_Milk_Stirrer_PCB_Motherboard_msmjef.webp"),
+        url: serviceImage("https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261087/UltraSonic_Milk_Stirrer_Push_Button_fupwzs.webp"),
         alt: "Ultrasonic milk stirrer push button",
         figcaption: "UltraSonic Milk Stirrer Push Button",
       },
