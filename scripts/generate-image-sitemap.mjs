@@ -33,7 +33,9 @@ function decodeEntities(value = "") {
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#(\d+);/g, (_, n) =>
+      String.fromCodePoint(Number(n))
+    )
     .replace(/&#x([0-9a-f]+);/gi, (_, n) =>
       String.fromCodePoint(parseInt(n, 16))
     );
@@ -46,7 +48,10 @@ function decodeEntities(value = "") {
 function getFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const full = path.join(dir, entry.name);
-    return entry.isDirectory() ? getFiles(full) : [full];
+
+    return entry.isDirectory()
+      ? getFiles(full)
+      : [full];
   });
 }
 
@@ -57,17 +62,17 @@ function getFiles(dir) {
 function resolveImageUrl(src) {
   if (!src) return null;
 
-  src = decodeEntities(src.trim());
+  src = decodeEntities(String(src).trim());
 
   if (
     !src ||
-    src.length < 12 ||
+    src.length < 5 ||
     /^(data:|blob:|javascript:|#)/i.test(src)
   ) {
     return null;
   }
 
-  // Reject CSS transformation fragments
+  // Reject CSS values and invalid fragments
   if (
     /^(auto|none|inherit|initial|unset|cover|contain|transparent)$/i.test(src) ||
     /^\/?(e|w_\d+|h_\d+|q_auto|dpr_auto)(?:[:/]|$)/i.test(src)
@@ -84,22 +89,13 @@ function resolveImageUrl(src) {
 
     const pathname = url.pathname.toLowerCase();
 
-    // Reject non-image file types
-    if (
-      /\.(html?|css|js|json|xml|pdf|mp4|webm|mp3|woff2?|ttf)(?:$|\?)/i.test(pathname)
-    ) {
+    // Only allow actual image file extensions
+    if (!/\.(avif|webp|png|jpe?g|gif|svg|bmp|ico|tif|tiff)$/i.test(pathname)) {
       return null;
     }
 
-    // Reject Cloudinary video URLs
+    // Reject video URLs
     if (/\/video\/upload\//i.test(pathname)) {
-      return null;
-    }
-
-    // Reject obviously invalid Cloudinary transformations
-    if (
-      /\/upload\/(?:e|w_\d+|h_\d+|q_auto|dpr_auto)(?:\/|$)/i.test(pathname)
-    ) {
       return null;
     }
 
@@ -265,12 +261,24 @@ function collectImages(html) {
   }
 
   // INLINE CSS BACKGROUND IMAGES
+  // Scan only HTML style attributes, not JavaScript code.
   for (const match of html.matchAll(
-    /url\(\s*(?:"([^"]+)"|'([^']+)'|([^)'"]+))\s*\)/gi
+    /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi
   )) {
-    const src = match[1] || match[2] || match[3];
+    const style = match[1] || match[2] || "";
 
-    if (src) add(src.trim());
+    for (const cssMatch of style.matchAll(
+      /url\(\s*(?:"([^"]+)"|'([^']+)'|([^)'"]+))\s*\)/gi
+    )) {
+      const src = (
+        cssMatch[1] ||
+        cssMatch[2] ||
+        cssMatch[3] ||
+        ""
+      ).trim();
+
+      if (src) add(src);
+    }
   }
 
   return [...images.values()];
@@ -423,19 +431,31 @@ const uniqueEntries = [
 ];
 
 // =====================================
-// GENERATE XML
+// GENERATE XML - GROUP BY PAGE
 // =====================================
 
-const xmlEntries = uniqueEntries.map(item => `
+const groupedEntries = new Map();
+
+for (const item of uniqueEntries) {
+  if (!groupedEntries.has(item.pageUrl)) {
+    groupedEntries.set(item.pageUrl, []);
+  }
+
+  groupedEntries.get(item.pageUrl).push(item);
+}
+
+const xmlEntries = [...groupedEntries.entries()].map(
+  ([pageUrl, images]) => `
   <url>
-    <loc>${escapeXml(item.pageUrl)}</loc>
+    <loc>${escapeXml(pageUrl)}</loc>
+    ${images.map(image => `
     <image:image>
-      <image:loc>${escapeXml(item.url)}</image:loc>
-      <image:title>${escapeXml(item.title)}</image:title>
-      <image:caption>${escapeXml(item.caption)}</image:caption>
-    </image:image>
-  </url>
-`);
+      <image:loc>${escapeXml(image.url)}</image:loc>
+      <image:title>${escapeXml(image.title)}</image:title>
+      <image:caption>${escapeXml(image.caption)}</image:caption>
+    </image:image>`).join("")}
+  </url>`
+);
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
@@ -453,6 +473,23 @@ const output = path.join(DIST, "image-sitemap.xml");
 fs.writeFileSync(output, xml, "utf8");
 
 // =====================================
+// VERIFY HOMEPAGE BANNER
+// =====================================
+
+const homepageBannerFound = xml.includes(
+  "jai_shree_equipment_dairy.webp"
+);
+
+console.log(
+  "Homepage banner in generated XML:",
+  homepageBannerFound ? "YES" : "NO"
+);
+
+if (!homepageBannerFound) {
+  throw new Error("Homepage banner missing from image sitemap!");
+}
+
+// =====================================
 // BUILD REPORT
 // =====================================
 
@@ -467,9 +504,6 @@ console.log("HTML pages scanned:", pagesScanned);
 console.log("Homepage HTML images:", homepageDetectedImages);
 console.log("Homepage total images:", homepageTotal);
 console.log("Total sitemap image entries:", uniqueEntries.length);
+console.log("Total page URL entries:", groupedEntries.size);
 console.log("Output:", output);
 console.log("====================================");
-
-if (homepageTotal === 0) {
-  console.warn("WARNING: No homepage images were added.");
-}
