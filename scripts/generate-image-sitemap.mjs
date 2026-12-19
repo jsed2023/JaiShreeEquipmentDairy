@@ -5,14 +5,11 @@ import path from "node:path";
 const SITE = "https://jaishreeequipmentdairy.co.in";
 const DIST = path.resolve("dist");
 
-const IMAGE_EXTENSIONS =
-  /\.(avif|webp|jpe?g|png|gif|svg|bmp|tiff?)(?:\/|$)/i;
-
 if (!fs.existsSync(DIST)) {
   throw new Error("dist folder not found. Run Astro build first.");
 }
 
-// Escape XML characters
+// XML escaping
 function escapeXml(value = "") {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -22,17 +19,9 @@ function escapeXml(value = "") {
     .replaceAll("'", "&apos;");
 }
 
-// Get all files recursively
-function getFiles(dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    const full = path.join(dir, entry.name);
-    return entry.isDirectory() ? getFiles(full) : [full];
-  });
-}
-
 // Decode HTML entities
 function decodeEntities(value = "") {
-  return value
+  return String(value)
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
@@ -44,23 +33,15 @@ function decodeEntities(value = "") {
     );
 }
 
-// Create title from image filename
-function filenameTitle(url) {
-  try {
-    const filename =
-      new URL(url).pathname.split("/").pop() || "Website Image";
-
-    return decodeURIComponent(filename)
-      .replace(/\.[^.]+$/, "")
-      .replace(/[-_]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim() || "Website Image";
-  } catch {
-    return "Website Image";
-  }
+// Get all files recursively
+function getFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? getFiles(full) : [full];
+  });
 }
 
-// Validate and resolve image URL
+// Image URL validation
 function resolveImageUrl(src) {
   if (!src) return null;
 
@@ -68,11 +49,16 @@ function resolveImageUrl(src) {
 
   if (
     !src ||
-    src.length < 5 ||
-    src.startsWith("data:") ||
-    src.startsWith("blob:") ||
-    src.startsWith("#") ||
-    src.startsWith("javascript:")
+    src.length < 8 ||
+    /^(data:|blob:|javascript:|#)/i.test(src)
+  ) {
+    return null;
+  }
+
+  // Reject obvious CSS fragments and invalid values
+  if (
+    /^(auto|none|inherit|initial|unset|cover|contain|transparent)$/i.test(src) ||
+    /^\/?(e|w_\d+|h_\d+|q_auto|dpr_auto)$/i.test(src)
   ) {
     return null;
   }
@@ -84,23 +70,14 @@ function resolveImageUrl(src) {
       return null;
     }
 
-    // Reject invalid image paths such as /e, /w_320
-    let pathname;
-
-    try {
-      pathname = decodeURIComponent(url.pathname);
-    } catch {
+    // Reject website pages and stylesheet/script files
+    if (/\.(html?|css|js|json|xml|pdf|mp4|webm|mp3)(?:$|\?)/i.test(url.pathname)) {
       return null;
     }
 
-    if (!IMAGE_EXTENSIONS.test(pathname)) {
-      return null;
-    }
-
-    // Reject empty filenames
-    const filename = pathname.split("/").pop();
-
-    if (!filename || filename.startsWith(".")) {
+    // Cloudinary image URLs are allowed, including URLs without extensions.
+    // Reject URLs that clearly point to non-image Cloudinary resources.
+    if (/\/video\/upload\//i.test(url.pathname)) {
       return null;
     }
 
@@ -126,22 +103,35 @@ function parseAttributes(tag) {
   return attrs;
 }
 
-// Parse srcset
+// Generate title from filename
+function filenameTitle(url) {
+  try {
+    const filename = new URL(url).pathname.split("/").pop() || "Website Image";
+
+    return decodeURIComponent(filename)
+      .replace(/\.[^.]+$/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim() || "Website Image";
+  } catch {
+    return "Website Image";
+  }
+}
+
+// Parse srcset candidates
 function parseSrcset(srcset = "") {
   const results = [];
 
   for (const item of srcset.split(",")) {
     const src = item.trim().split(/\s+/)[0];
 
-    if (src) {
-      results.push(src);
-    }
+    if (src) results.push(src);
   }
 
   return results;
 }
 
-// Collect all images from HTML
+// Collect images from HTML
 function collectImages(html) {
   const images = new Map();
 
@@ -151,7 +141,6 @@ function collectImages(html) {
     if (!url) return;
 
     const existing = images.get(url);
-
     const cleanAlt = decodeEntities(alt).trim();
     const cleanTitle = decodeEntities(title).trim();
 
@@ -162,7 +151,6 @@ function collectImages(html) {
         existing?.title ||
         cleanAlt ||
         filenameTitle(url),
-
       caption:
         cleanAlt ||
         existing?.caption ||
@@ -171,11 +159,10 @@ function collectImages(html) {
     });
   }
 
-  // IMG elements
+  // IMG tags
   for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
     const attrs = parseAttributes(match[0]);
 
-    // Normal and lazy-loaded image sources
     const sources = [
       attrs.src,
       attrs["data-src"],
@@ -185,12 +172,9 @@ function collectImages(html) {
     ];
 
     for (const src of sources) {
-      if (src) {
-        add(src, attrs.alt || "", attrs.title || "");
-      }
+      if (src) add(src, attrs.alt || "", attrs.title || "");
     }
 
-    // All srcset variations
     const srcsets = [
       attrs.srcset,
       attrs["data-srcset"],
@@ -204,28 +188,24 @@ function collectImages(html) {
     }
   }
 
-  // PICTURE / SOURCE elements
+  // SOURCE tags
   for (const match of html.matchAll(/<source\b[^>]*>/gi)) {
     const attrs = parseAttributes(match[0]);
 
-    const srcsets = [
+    for (const srcset of [
       attrs.srcset,
       attrs["data-srcset"],
       attrs["data-lazy-srcset"]
-    ];
-
-    for (const srcset of srcsets) {
+    ]) {
       for (const src of parseSrcset(srcset || "")) {
         add(src);
       }
     }
 
-    if (attrs.src) {
-      add(attrs.src);
-    }
+    if (attrs.src) add(attrs.src);
   }
 
-  // Open Graph and Twitter images
+  // Open Graph and Twitter metadata
   for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
     const attrs = parseAttributes(match[0]);
 
@@ -249,25 +229,23 @@ function collectImages(html) {
   }
 
   // Inline CSS background images
-  // Only complete URL values are collected.
   for (const match of html.matchAll(
     /url\(\s*(?:"([^"]+)"|'([^']+)'|([^)'"]+))\s*\)/gi
   )) {
     const src = match[1] || match[2] || match[3];
 
-    if (src) {
-      add(src.trim());
-    }
+    if (src) add(src.trim());
   }
 
   return [...images.values()];
 }
 
-// Generate sitemap entries
+// Build sitemap entries
 const entries = [];
 const files = getFiles(DIST);
 
 let pagesScanned = 0;
+let homepageImages = 0;
 
 for (const file of files) {
   if (
@@ -278,12 +256,11 @@ for (const file of files) {
   }
 
   const html = fs.readFileSync(file, "utf8");
-
   const relative = path.relative(DIST, file).replaceAll("\\", "/");
 
   let pageUrl;
 
-  // Homepage
+  // Homepage is handled explicitly
   if (relative.toLowerCase() === "index.html") {
     pageUrl = SITE + "/";
   } else {
@@ -298,6 +275,10 @@ for (const file of files) {
 
   const images = collectImages(html);
 
+  if (pageUrl === SITE + "/") {
+    homepageImages = images.length;
+  }
+
   for (const image of images) {
     entries.push({
       pageUrl,
@@ -306,8 +287,18 @@ for (const file of files) {
   }
 }
 
-// Generate XML
-const xmlEntries = entries.map(item => `
+// Remove duplicate page + image combinations
+const uniqueEntries = [
+  ...new Map(
+    entries.map(item => [
+      `${item.pageUrl}|${item.url}`,
+      item
+    ])
+  ).values()
+];
+
+// Create XML
+const xmlEntries = uniqueEntries.map(item => `
   <url>
     <loc>${escapeXml(item.pageUrl)}</loc>
     <image:image>
@@ -325,16 +316,23 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 ${xmlEntries.join("\n")}
 </urlset>`;
 
-// Save image sitemap
+// Write sitemap
 const output = path.join(DIST, "image-sitemap.xml");
 
 fs.writeFileSync(output, xml, "utf8");
 
 // Build report
-console.log("-----------------------------------");
+console.log("==================================");
 console.log("IMAGE SITEMAP GENERATED");
-console.log("-----------------------------------");
+console.log("==================================");
 console.log("Pages scanned:", pagesScanned);
-console.log("Total image entries:", entries.length);
-console.log("Output file:", output);
-console.log("-----------------------------------");
+console.log("Homepage images:", homepageImages);
+console.log("Total image entries:", uniqueEntries.length);
+console.log("Output:", output);
+console.log("==================================");
+
+if (homepageImages === 0) {
+  console.warn(
+    "WARNING: No homepage images detected. Check dist/index.html for image URLs."
+  );
+}
