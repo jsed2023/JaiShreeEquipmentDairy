@@ -3750,6 +3750,253 @@ export const MilkTestingEquipment: Products[] = [
     keywords:
       "milk fat machine, Ekomilk Ultra Milk Analyzer, Milk Analyzer Machine, Milk Testing Machine, Milk Quality Control, Milk Analysis, Milk Testing Laboratory, Ekomilk Ultra Milk Analyzer Sri Ganganagar, Ekomilk Ultra Milk Analyzer Bikaner, Ekomilk Ultra Milk Analyzer Hanumangarh, Ekomilk Ultra Milk Analyzer Anupgarh, Best Milk Analyzer Machine in Sri Ganganagar, Reliable Milk Testing Equipment in Bikaner, Accurate Milk Analysis Machine in Hanumangarh, Affordable Dairy Equipment in Anupgarh, Buy Ekomilk Ultra Milk Analyzer in Sri Ganganagar, Purchase Milk Analyzer Machine in Bikaner, Get Milk Testing Equipment in Hanumangarh, Ekomilk Ultra Milk Analyzer Price in Sri Ganganagar, Ekomilk Ultra Milk Analyzer Cost in Bikaner, Ekomilk Ultra Milk Analyzer Dealers in Hanumangarh, Ekomilk Ultra Milk Analyzer Suppliers in Anupgarh, Ekomilk Ultra Milk Analyzer, Milk Analyzer Machine, Milk Testing Machine",
   },
+
+{
+  id: 14,
+  name: "Ekomilk Ultra MB Ultrasonic Milk Analyzer",
+  url: "ekomilk-ultra-mb",
+  updatedAt: "2026-12-19",
+  category: "milk-testing-equipment",
+
+  smallDesc:
+    "Ekomilk Ultra MB Ultrasonic Milk Analyzer is designed for rapid cow milk, buffalo milk and mixed milk testing. It supports analysis of FAT, SNF, protein, density and added water for dairy laboratories, milk collection centres and dairy farms.",
+
+  images: [
+    {
+      src: cld(
+        "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261052/Ekomilk_Ultra_Milk_Anlayzer_kwab45.webp",
+      ),
+      alt: "Ekomilk Ultra MB Ultrasonic Milk Analyzer for dairy milk quality testing",
+    },
+  ],
+
+  price: "37,500",
+
+  moreDetails: cld(
+    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797260999/Technical_Detaits_e3dfjb.webp",
+  ),
+
+  features: [
+    {
+      id: "14A",
+      key: "Brand",
+      value: "Ekomilk",
+    },
+    {
+      id: "14B",
+      key: "Model",
+      value: "Ultra MB",
+    },
+    {
+      id: "14C",
+      key: "Technology",
+      value: "Ultrasonic",
+    },
+    {
+      id: "14D",
+      key: "Equipment Type",
+      value: "Ultrasonic Milk Analyzer",
+    },
+    {
+      id: "14E",
+      key: "Milk Testing Modes",
+      value: "Cow Milk, Buffalo Milk and Mixed Milk",
+    },
+    {
+      id: "14F",
+      key: "Measuring Cycle",
+      value: "Less Than 40 Seconds",
+    },
+    {
+      id: "14G",
+      key: "Measuring Capacity",
+      value: "Approximately 65–70 Measurements per Hour",
+    },
+    {
+      id: "14H",
+      key: "Basic Testing Parameters",
+      value: "FAT, SNF, Protein, Density and Added Water",
+    },
+    {
+      id: "14I",
+      key: "Display",
+      value: "16x2 LCD Yellow Green",
+    },
+    {
+      id: "14J",
+      key: "Power Supply",
+      value: "220V AC / 12V DC",
+    },
+    {
+      id: "14K",
+      key: "Power Consumption",
+      value: "Maximum 30W",
+    },
+    {
+      id: "14L",
+      key: "Connectivity",
+      value: "RS232 and USB",
+    },
+    {
+      id: "14M",
+      key: "Country of Origin",
+      value: "Bulgaria",
+    },
+  ],
+
+  specsTable: [
+    {
+      label: "Brand",
+      value: "Ekomilk",
+    },
+    {
+      label: "Model",
+      value: "Ultra MB",
+    },
+    {
+      label: "Technology",
+      value: "Ultrasonic Milk Analysis",
+    },
+    {
+      label: "Equipment Type",
+      value: "Milk Analyzer",
+    },
+    {
+      label: "Milk Types",
+      value: "Cow Milk, Buffalo Milk and Mixed Milk",
+    },
+    {
+      label: "Measuring Cycle",
+      value: "Less Than 40 Seconds",
+    },
+    {
+      label: "Measuring Capacity",
+      value: "65–70 Measurements per Hour",
+    },
+    {
+      label: "Milk Fat (FAT)",
+      value: "0.5% – 12%",
+    },
+    {
+      label: "Solids Not Fat (SNF)",
+      value: "6% – 12%",
+    },
+    {
+      label: "Protein",
+      value: "2% – 6%",
+    },
+    {
+      label: "Added Water",
+      value: "0% – 60%",
+    },
+    {
+      label: "Milk Density",
+      value: "1.0200 – 1.0400 g/cm³",
+    },
+    {
+      label: "Freezing Point",
+      value: "0 to -1.00°C",
+    },
+    {
+      label: "Power Supply",
+      value: "220V AC / 12V DC",
+    },
+    {
+      label: "Optional Power Supply",
+      value: "110V AC",
+    },
+    {
+      label: "Power Consumption",
+      value: "Maximum 30W",
+    },
+    {
+      label: "Phase",
+      value: "Single Phase",
+    },
+    {
+      label: "Display Type",
+      value: "16x2 LCD",
+    },
+    {
+      label: "Display Color",
+      value: "Yellow Green",
+    },
+    {
+      label: "Connectivity",
+      value: "RS232 and USB",
+    },
+    {
+      label: "Printer Support",
+      value: "Compatible Printer Support",
+    },
+    {
+      label: "Machine Body Material",
+      value: "Plastic",
+    },
+    {
+      label: "Country of Origin",
+      value: "Bulgaria",
+    },
+    {
+      label: "Price",
+      value: "₹37,500",
+    },
+  ],
+
+  applications: [
+    {
+      name: "Dairy Laboratory Testing",
+      usage:
+        "Used for routine milk composition analysis in dairy laboratories. It supports testing of important milk quality parameters such as FAT, SNF, protein and other supported measurements.",
+    },
+    {
+      name: "Milk Collection Centres",
+      usage:
+        "Suitable for milk collection centres that need to check milk quality during daily collection, testing and procurement operations.",
+    },
+    {
+      name: "Cow Milk Testing",
+      usage:
+        "Designed to support cow milk analysis for routine dairy quality assessment and milk composition testing.",
+    },
+    {
+      name: "Buffalo Milk Testing",
+      usage:
+        "Supports buffalo milk testing mode for dairy farms, collection centres and milk testing laboratories.",
+    },
+    {
+      name: "Mixed Milk Testing",
+      usage:
+        "Can be used for mixed milk analysis in dairy environments where cow and buffalo milk are collected and tested.",
+    },
+    {
+      name: "Dairy Farms",
+      usage:
+        "Useful for routine milk quality monitoring and sample analysis in commercial dairy farm operations.",
+    },
+    {
+      name: "Milk Procurement Centres",
+      usage:
+        "Helps dairy procurement businesses assess milk composition during milk purchasing and collection activities.",
+    },
+    {
+      name: "Milk Processing Units",
+      usage:
+        "Suitable for milk processing facilities that require routine milk sample analysis as part of their quality control process.",
+    },
+    {
+      name: "Dairy Cooperative Societies",
+      usage:
+        "Supports milk testing and quality assessment workflows in dairy cooperative societies and milk collection networks.",
+    },
+  ],
+
+  desc:
+    "The Ekomilk Ultra MB Ultrasonic Milk Analyzer is designed for rapid milk quality analysis in dairy laboratories, milk collection centres, dairy farms and milk processing units. It uses ultrasonic technology to analyze milk samples and support routine dairy quality control operations.\n\nThe Ekomilk Ultra MB supports cow milk, buffalo milk and mixed milk testing modes. According to the manufacturer's product information, the measuring cycle is less than 40 seconds, with an approximate capacity of 65–70 measurements per hour.\n\nThe listed basic measurement parameters include milk fat (FAT), solids not fat (SNF), protein, milk density and added water. The manufacturer's product information also describes additional measurement options, which may include lactose, conductivity, pH, temperature and other dairy testing parameters depending on the instrument configuration.\n\nThe analyzer features a display for viewing measurement results and supports RS232 and USB connectivity. Manufacturer documentation also describes data collection and compatible printer support. The listed power consumption is up to 30W, with 220V AC / 12V DC power supply options.\n\nThe Ekomilk Ultra MB Ultrasonic Milk Analyzer is suitable for dairy quality testing, milk procurement, milk collection and laboratory applications. Its cow milk, buffalo milk and mixed milk testing modes make it relevant to different dairy testing environments.\n\nIf you are looking for an Ekomilk Ultra MB Milk Analyzer in India, contact us for the latest price, availability, technical specifications and product details. Confirm the supplied model configuration and included measurement parameters before purchase.",
+
+  keywords:
+    "Ekomilk Ultra MB, Ekomilk Ultra MB Ultrasonic Milk Analyzer, Ekomilk Ultra MB Milk Analyzer Price, Ekomilk Milk Analyzer India, Ekomilk Ultrasonic Milk Analyzer, Ultrasonic Milk Analyzer, Ultrasonic Milk Testing Machine, Milk Analyzer Machine, Milk Testing Machine, Milk Testing Equipment, Dairy Milk Analyzer, Multi Parameter Milk Analyzer, Milk Fat Analyzer, FAT SNF Analyzer, Milk Protein Analyzer, Milk Density Analyzer, Added Water Testing Machine, Cow Milk Analyzer, Buffalo Milk Analyzer, Mixed Milk Analyzer, Cow Milk Testing Machine, Buffalo Milk Testing Machine, Dairy Laboratory Equipment, Milk Collection Centre Equipment, Milk Procurement Testing Machine, Milk Quality Testing Equipment, Dairy Quality Control Machine, Ekomilk Milk Analyzer Rajasthan, Milk Analyzer Sri Ganganagar, Milk Analyzer Bikaner, Milk Analyzer Hanumangarh, Milk Analyzer Anupgarh, Milk Testing Machine Rajasthan",
+},
   {
     id: 2,
     name: "Milk Analyzer Advance",
