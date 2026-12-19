@@ -9,7 +9,10 @@ if (!fs.existsSync(DIST)) {
   throw new Error("dist folder not found. Run Astro build first.");
 }
 
-// XML escaping
+// =====================================
+// XML ESCAPE
+// =====================================
+
 function escapeXml(value = "") {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -19,7 +22,10 @@ function escapeXml(value = "") {
     .replaceAll("'", "&apos;");
 }
 
-// Decode HTML entities
+// =====================================
+// DECODE HTML ENTITIES
+// =====================================
+
 function decodeEntities(value = "") {
   return String(value)
     .replace(/&amp;/g, "&")
@@ -33,7 +39,10 @@ function decodeEntities(value = "") {
     );
 }
 
-// Get all files recursively
+// =====================================
+// GET ALL FILES
+// =====================================
+
 function getFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const full = path.join(dir, entry.name);
@@ -41,7 +50,10 @@ function getFiles(dir) {
   });
 }
 
-// Image URL validation
+// =====================================
+// VALIDATE IMAGE URL
+// =====================================
+
 function resolveImageUrl(src) {
   if (!src) return null;
 
@@ -49,16 +61,16 @@ function resolveImageUrl(src) {
 
   if (
     !src ||
-    src.length < 8 ||
+    src.length < 12 ||
     /^(data:|blob:|javascript:|#)/i.test(src)
   ) {
     return null;
   }
 
-  // Reject obvious CSS fragments and invalid values
+  // Reject CSS transformation fragments
   if (
     /^(auto|none|inherit|initial|unset|cover|contain|transparent)$/i.test(src) ||
-    /^\/?(e|w_\d+|h_\d+|q_auto|dpr_auto)$/i.test(src)
+    /^\/?(e|w_\d+|h_\d+|q_auto|dpr_auto)(?:[:/]|$)/i.test(src)
   ) {
     return null;
   }
@@ -70,14 +82,24 @@ function resolveImageUrl(src) {
       return null;
     }
 
-    // Reject website pages and stylesheet/script files
-    if (/\.(html?|css|js|json|xml|pdf|mp4|webm|mp3)(?:$|\?)/i.test(url.pathname)) {
+    const pathname = url.pathname.toLowerCase();
+
+    // Reject non-image file types
+    if (
+      /\.(html?|css|js|json|xml|pdf|mp4|webm|mp3|woff2?|ttf)(?:$|\?)/i.test(pathname)
+    ) {
       return null;
     }
 
-    // Cloudinary image URLs are allowed, including URLs without extensions.
-    // Reject URLs that clearly point to non-image Cloudinary resources.
-    if (/\/video\/upload\//i.test(url.pathname)) {
+    // Reject Cloudinary video URLs
+    if (/\/video\/upload\//i.test(pathname)) {
+      return null;
+    }
+
+    // Reject obviously invalid Cloudinary transformations
+    if (
+      /\/upload\/(?:e|w_\d+|h_\d+|q_auto|dpr_auto)(?:\/|$)/i.test(pathname)
+    ) {
       return null;
     }
 
@@ -87,7 +109,10 @@ function resolveImageUrl(src) {
   }
 }
 
-// Parse HTML attributes
+// =====================================
+// PARSE HTML ATTRIBUTES
+// =====================================
+
 function parseAttributes(tag) {
   const attrs = {};
 
@@ -103,12 +128,15 @@ function parseAttributes(tag) {
   return attrs;
 }
 
-// Generate title from filename
+// =====================================
+// IMAGE TITLE
+// =====================================
+
 function filenameTitle(url) {
   try {
-    const filename = new URL(url).pathname.split("/").pop() || "Website Image";
+    const filename = new URL(url).pathname.split("/").pop();
 
-    return decodeURIComponent(filename)
+    return decodeURIComponent(filename || "Website Image")
       .replace(/\.[^.]+$/, "")
       .replace(/[-_]+/g, " ")
       .replace(/\s+/g, " ")
@@ -118,7 +146,10 @@ function filenameTitle(url) {
   }
 }
 
-// Parse srcset candidates
+// =====================================
+// PARSE SRCSET
+// =====================================
+
 function parseSrcset(srcset = "") {
   const results = [];
 
@@ -131,7 +162,10 @@ function parseSrcset(srcset = "") {
   return results;
 }
 
-// Collect images from HTML
+// =====================================
+// COLLECT HTML IMAGES
+// =====================================
+
 function collectImages(html) {
   const images = new Map();
 
@@ -141,6 +175,7 @@ function collectImages(html) {
     if (!url) return;
 
     const existing = images.get(url);
+
     const cleanAlt = decodeEntities(alt).trim();
     const cleanTitle = decodeEntities(title).trim();
 
@@ -151,6 +186,7 @@ function collectImages(html) {
         existing?.title ||
         cleanAlt ||
         filenameTitle(url),
+
       caption:
         cleanAlt ||
         existing?.caption ||
@@ -159,7 +195,7 @@ function collectImages(html) {
     });
   }
 
-  // IMG tags
+  // IMG TAGS
   for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
     const attrs = parseAttributes(match[0]);
 
@@ -188,7 +224,7 @@ function collectImages(html) {
     }
   }
 
-  // SOURCE tags
+  // SOURCE TAGS
   for (const match of html.matchAll(/<source\b[^>]*>/gi)) {
     const attrs = parseAttributes(match[0]);
 
@@ -205,7 +241,7 @@ function collectImages(html) {
     if (attrs.src) add(attrs.src);
   }
 
-  // Open Graph and Twitter metadata
+  // OPEN GRAPH AND TWITTER
   for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
     const attrs = parseAttributes(match[0]);
 
@@ -228,7 +264,7 @@ function collectImages(html) {
     }
   }
 
-  // Inline CSS background images
+  // INLINE CSS BACKGROUND IMAGES
   for (const match of html.matchAll(
     /url\(\s*(?:"([^"]+)"|'([^']+)'|([^)'"]+))\s*\)/gi
   )) {
@@ -240,12 +276,78 @@ function collectImages(html) {
   return [...images.values()];
 }
 
-// Build sitemap entries
+// =====================================
+// HOMEPAGE IMAGES - EXPLICIT LIST
+// =====================================
+
+const homepageImages = [
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261119/jai_shree_equipment_dairy.webp",
+    title: "Jai Shree Equipment Dairy Banner"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261029/Milk_Analyzer_PCB__Motherboard__Front.webp",
+    title: "Ekomilk PCB"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797264637/Ekomilk_Sensor.webp",
+    title: "Ekomilk Sensor"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797264637/Ekomilk_LCD_Display.webp",
+    title: "Ekomilk Display"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261025/Ekomilk_Spare_Parts.webp",
+    title: "Ekomilk Spare Parts"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261027/Ekomilk_Ultra_Analyzer_Mb.webp",
+    title: "Ekomilk Ultra Analyzer"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261019/Advance_Milk_Analyzer.webp",
+    title: "Advance Milk Analyzer"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261024/DPU_Milk_collection_unit_DAIRY_KHATA.webp",
+    title: "DPU Milk Collection Unit"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261022/Dairy_Weighing_Machine_300kg_.webp",
+    title: "Dairy Weighing Machine"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261020/Advance_Milk_Bond_Machine.webp",
+    title: "Advance Milk Bond Machine"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261023/Digital_Ultrasonic_Milk_Stirrer.webp",
+    title: "Digital Ultrasonic Milk Stirrer"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261029/Paras_Milk_Cream_Separator_AED_165_LHP.webp",
+    title: "Paras Milk Cream Separator"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261022/CREAM_SEPARATOR_MACHINE_8_AE_90_LPH.webp",
+    title: "Cream Separator Machine"
+  },
+  {
+    url: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261028/K_R_Electronics_Industries_Log.webp",
+    title: "K R Electronics Industries Logo"
+  }
+];
+
+// =====================================
+// SCAN ALL HTML PAGES
+// =====================================
+
 const entries = [];
 const files = getFiles(DIST);
 
 let pagesScanned = 0;
-let homepageImages = 0;
+let homepageDetectedImages = 0;
 
 for (const file of files) {
   if (
@@ -256,11 +358,11 @@ for (const file of files) {
   }
 
   const html = fs.readFileSync(file, "utf8");
+
   const relative = path.relative(DIST, file).replaceAll("\\", "/");
 
   let pageUrl;
 
-  // Homepage is handled explicitly
   if (relative.toLowerCase() === "index.html") {
     pageUrl = SITE + "/";
   } else {
@@ -276,7 +378,7 @@ for (const file of files) {
   const images = collectImages(html);
 
   if (pageUrl === SITE + "/") {
-    homepageImages = images.length;
+    homepageDetectedImages = images.length;
   }
 
   for (const image of images) {
@@ -287,7 +389,30 @@ for (const file of files) {
   }
 }
 
-// Remove duplicate page + image combinations
+// =====================================
+// ADD HOMEPAGE IMAGES EXPLICITLY
+// =====================================
+
+for (const image of homepageImages) {
+  const url = resolveImageUrl(image.url);
+
+  if (!url) {
+    console.warn("Invalid homepage image:", image.url);
+    continue;
+  }
+
+  entries.push({
+    pageUrl: SITE + "/",
+    url,
+    title: image.title,
+    caption: image.title
+  });
+}
+
+// =====================================
+// REMOVE DUPLICATES
+// =====================================
+
 const uniqueEntries = [
   ...new Map(
     entries.map(item => [
@@ -297,7 +422,10 @@ const uniqueEntries = [
   ).values()
 ];
 
-// Create XML
+// =====================================
+// GENERATE XML
+// =====================================
+
 const xmlEntries = uniqueEntries.map(item => `
   <url>
     <loc>${escapeXml(item.pageUrl)}</loc>
@@ -316,23 +444,32 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 ${xmlEntries.join("\n")}
 </urlset>`;
 
-// Write sitemap
+// =====================================
+// SAVE SITEMAP
+// =====================================
+
 const output = path.join(DIST, "image-sitemap.xml");
 
 fs.writeFileSync(output, xml, "utf8");
 
-// Build report
-console.log("==================================");
-console.log("IMAGE SITEMAP GENERATED");
-console.log("==================================");
-console.log("Pages scanned:", pagesScanned);
-console.log("Homepage images:", homepageImages);
-console.log("Total image entries:", uniqueEntries.length);
-console.log("Output:", output);
-console.log("==================================");
+// =====================================
+// BUILD REPORT
+// =====================================
 
-if (homepageImages === 0) {
-  console.warn(
-    "WARNING: No homepage images detected. Check dist/index.html for image URLs."
-  );
+const homepageTotal = uniqueEntries.filter(
+  item => item.pageUrl === SITE + "/"
+).length;
+
+console.log("====================================");
+console.log("IMAGE SITEMAP GENERATED SUCCESSFULLY");
+console.log("====================================");
+console.log("HTML pages scanned:", pagesScanned);
+console.log("Homepage HTML images:", homepageDetectedImages);
+console.log("Homepage total images:", homepageTotal);
+console.log("Total sitemap image entries:", uniqueEntries.length);
+console.log("Output:", output);
+console.log("====================================");
+
+if (homepageTotal === 0) {
+  console.warn("WARNING: No homepage images were added.");
 }
