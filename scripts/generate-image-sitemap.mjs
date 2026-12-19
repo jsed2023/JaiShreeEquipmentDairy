@@ -151,8 +151,10 @@ const entries = [];
 const files = getFiles(DIST);
 
 for (const file of files) {
-  if (!file.endsWith(".html")) continue;
-
+  if (
+  !file.endsWith(".html") ||
+  path.basename(file).toLowerCase() === "404.html"
+) continue;
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(DIST, file);
 
