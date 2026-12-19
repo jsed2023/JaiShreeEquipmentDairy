@@ -9,11 +9,9 @@ if (!fs.existsSync(DIST)) {
   throw new Error("dist folder not found. Run Astro build first.");
 }
 
-const imagePattern = /https?:\/\/[^"'()\s<>]+?\.(?:avif|webp|png|jpe?g|gif|svg)(?:\?[^"'()\s<>]*)?/gi;
-const imageExtensions = /\.(?:avif|webp|png|jpe?g|gif|svg)(?:[?#].*)?$/i;
-
-function escapeXml(value) {
-  return value.replaceAll("&", "&amp;")
+function escapeXml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
@@ -27,65 +25,165 @@ function getFiles(dir) {
   });
 }
 
-function getImages(content) {
-  const found = new Set();
+function decodeEntities(value = "") {
+  return value
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
 
-  for (const match of content.matchAll(imagePattern)) {
-    found.add(match[0].replace(/&amp;/g, "&"));
+function filenameTitle(url) {
+  try {
+    const filename = new URL(url, SITE).pathname.split("/").pop() || "Website Image";
+    return decodeURIComponent(filename)
+      .replace(/\.[^.]+$/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  } catch {
+    return "Website Image";
+  }
+}
+
+function resolveImageUrl(src) {
+  if (!src) return null;
+
+  src = decodeEntities(src.trim());
+
+  if (
+    !src ||
+    src.startsWith("data:") ||
+    src.startsWith("blob:") ||
+    src.startsWith("#")
+  ) return null;
+
+  try {
+    const url = new URL(src, SITE);
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function parseAttributes(tag) {
+  const attrs = {};
+  const regex = /([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+
+  for (const match of tag.matchAll(regex)) {
+    attrs[match[1].toLowerCase()] = decodeEntities(
+      match[2] ?? match[3] ?? match[4] ?? ""
+    );
   }
 
-  const attrs = /(?:src|data-src|data-lazy-src|content)\s*=\s*["']([^"']+)["']/gi;
-  for (const match of content.matchAll(attrs)) {
-    const value = match[1].trim();
-    if (imageExtensions.test(value)) found.add(value);
+  return attrs;
+}
+
+function collectImages(html) {
+  const images = new Map();
+
+  function add(src, alt = "", title = "") {
+    const url = resolveImageUrl(src);
+    if (!url) return;
+
+    const existing = images.get(url);
+
+    const cleanAlt = alt.trim();
+    const cleanTitle = title.trim();
+
+    images.set(url, {
+      url,
+      title: cleanTitle || existing?.title || cleanAlt || filenameTitle(url),
+      caption: cleanAlt || existing?.caption || cleanTitle || filenameTitle(url)
+    });
   }
 
-  const srcset = /(?:srcset|data-srcset)\s*=\s*["']([^"']+)["']/gi;
-  for (const match of content.matchAll(srcset)) {
-    for (const item of match[1].split(",")) {
-      const url = item.trim().split(/\s+/)[0];
-      if (imageExtensions.test(url)) found.add(url);
+  // HTML img elements
+  for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+    const attrs = parseAttributes(match[0]);
+
+    add(
+      attrs.src || attrs["data-src"] || attrs["data-lazy-src"],
+      attrs.alt || "",
+      attrs.title || ""
+    );
+
+    // srcset and lazy srcset
+    const srcset = attrs.srcset || attrs["data-srcset"] || "";
+    for (const item of srcset.split(",")) {
+      const src = item.trim().split(/\s+/)[0];
+      if (src) add(src, attrs.alt || "", attrs.title || "");
     }
   }
 
-  return [...found].filter(url => /^https?:\/\//i.test(url));
+  // picture/source elements
+  for (const match of html.matchAll(/<source\b[^>]*>/gi)) {
+    const attrs = parseAttributes(match[0]);
+    const srcset = attrs.srcset || attrs["data-srcset"] || "";
+
+    for (const item of srcset.split(",")) {
+      const src = item.trim().split(/\s+/)[0];
+      if (src) add(src);
+    }
+  }
+
+  // Open Graph and Twitter image metadata
+  for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const attrs = parseAttributes(match[0]);
+    const key = (attrs.property || attrs.name || "").toLowerCase();
+
+    if (["og:image", "twitter:image"].includes(key)) {
+      add(attrs.content, "", attrs.alt || "");
+    }
+  }
+
+  // Inline CSS background images
+  for (const match of html.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi)) {
+    add(match[2]);
+  }
+
+  return [...images.values()];
 }
 
-const entries = new Map();
+const entries = [];
+const files = getFiles(DIST);
 
-for (const file of getFiles(DIST)) {
-  if (!/\.(?:html|css)$/i.test(file)) continue;
+for (const file of files) {
+  if (!file.endsWith(".html")) continue;
 
-  const content = fs.readFileSync(file, "utf8");
+  const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(DIST, file);
-  const htmlPath = relative.replace(/index\.html$/i, "").replace(/\.html$/i, "");
-  const pageUrl = new URL(htmlPath, SITE + "/").href;
 
-  for (const image of getImages(content)) {
-    if (!entries.has(pageUrl)) entries.set(pageUrl, new Set());
-    entries.get(pageUrl).add(image);
+  const route = relative
+    .replace(/index\.html$/i, "")
+    .replace(/\.html$/i, "");
+
+  const pageUrl = new URL(route, SITE + "/").href;
+  const images = collectImages(html);
+
+  for (const image of images) {
+    entries.push({ pageUrl, ...image });
   }
 }
 
-const urls = [];
-
-for (const [page, images] of entries) {
-  for (const image of images) {
-    urls.push(`  <url>
-    <loc>${escapeXml(page)}</loc>
+const xmlEntries = entries.map(item => `
+  <url>
+    <loc>${escapeXml(item.pageUrl)}</loc>
     <image:image>
-      <image:loc>${escapeXml(image)}</image:loc>
+      <image:loc>${escapeXml(item.url)}</image:loc>
+      <image:title>${escapeXml(item.title)}</image:title>
+      <image:caption>${escapeXml(item.caption)}</image:caption>
     </image:image>
   </url>`);
-  }
-}
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.join("\n")}
+${xmlEntries.join("\n")}
 </urlset>`;
 
 fs.writeFileSync(path.join(DIST, "image-sitemap.xml"), xml, "utf8");
-console.log(`Image sitemap generated: ${urls.length} image entries.`);
 
+console.log(`Image Sitemap generated: ${entries.length} image entries.`);
