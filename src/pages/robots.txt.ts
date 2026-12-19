@@ -33,13 +33,14 @@ Disallow: /admin/
 
 # XML Sitemaps
 Sitemap: https://jaishreeequipmentdairy.co.in/sitemap-index.xml
+Sitemap: https://jaishreeequipmentdairy.co.in/image-sitemap.xml
 Sitemap: https://jaishreeequipmentdairy.co.in/deleted-sitemap.xml
 `.trim();
 
   return new Response(robotsTxt, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "public, max-age=0, must-revalidate",
     },
   });
 };
