@@ -1,10 +1,11 @@
-
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import astroSitemapImages from "astro-sitemap-images";
 import llms from "astro-llms-md";
+import vercel from "@astrojs/vercel";
+import { deletedUrls } from "./src/data/url-state.mjs";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -153,6 +154,28 @@ validateProductUrls(
 );
 
 // ========================================
+// DELETED URL MANAGEMENT
+// ========================================
+
+if (!Array.isArray(deletedUrls)) {
+  throw new Error(
+    "deletedUrls must be an array in src/data/url-state.mjs"
+  );
+}
+
+const deletedPathSet = new Set(
+  deletedUrls.map((path) => {
+    if (typeof path !== "string") {
+      throw new Error(
+        "Every deleted URL must be a string."
+      );
+    }
+
+    return normalizePath(path);
+  })
+);
+
+// ========================================
 // ASTRO CONFIGURATION
 // ========================================
 
@@ -161,6 +184,10 @@ export default defineConfig({
 
   trailingSlash: "never",
 
+  output: "static",
+
+  adapter: vercel(),
+
   build: {
     format: "file",
   },
@@ -168,7 +195,10 @@ export default defineConfig({
   integrations: [
     react(),
 
-    // Standard page sitemap
+    // ====================================
+    // STANDARD PAGE SITEMAP
+    // ====================================
+
     sitemap({
       customSitemaps: [
         `${SITE_URL}/image-sitemap.xml`,
@@ -179,8 +209,16 @@ export default defineConfig({
           new URL(page).pathname
         );
 
-        return pathname !==
-          "/googlebfb8d557a6978b01.html";
+        // Exclude Google verification page
+        if (
+          pathname ===
+          "/googlebfb8d557a6978b01.html"
+        ) {
+          return false;
+        }
+
+        // Exclude deleted URLs
+        return !deletedPathSet.has(pathname);
       },
 
       serialize(item) {
@@ -191,7 +229,10 @@ export default defineConfig({
       },
     }),
 
-    // Image sitemap data collection
+    // ====================================
+    // IMAGE SITEMAP DATA COLLECTION
+    // ====================================
+
     astroSitemapImages({
       includeImages: true,
       includeLastmod: true,
@@ -209,6 +250,10 @@ export default defineConfig({
         /\.svg(?:[?#]|$)/i,
       ],
     }),
+
+    // ====================================
+    // LLMS.TXT
+    // ====================================
 
     llms({
       exclude: [
