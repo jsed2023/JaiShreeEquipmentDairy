@@ -4,379 +4,327 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    ".."
+  path.dirname(fileURLToPath(import.meta.url)),
+  ".."
 );
 
 const DIST = path.join(ROOT, "dist", "client");
+const VERCEL_STATIC = path.join(ROOT, ".vercel", "output", "static");
+const HISTORY_DIR = path.join(ROOT, ".url-history");
 
-const VERCEL_STATIC = path.join(
-    ROOT,
-    ".vercel",
-    "output",
-    "static"
-);
+const CURRENT_FILE = path.join(HISTORY_DIR, "current.json");
+const DELETED_FILE = path.join(HISTORY_DIR, "deleted.json");
 
 const PAGE_SITEMAP = path.join(DIST, "sitemap-0.xml");
 const IMAGE_SITEMAP = path.join(DIST, "image-sitemap.xml");
-const INDEX_SITEMAP = path.join(DIST, "sitemap-index.xml");
 const DELETED_SITEMAP = path.join(DIST, "deleted-page-sitemap.xml");
+const INDEX_SITEMAP = path.join(DIST, "sitemap-index.xml");
 
-const SITE_URL = (
-    process.env.SITE_URL ||
-    "https://jaishreeequipmentdairy.co.in"
-).replace(/\/+$/, "");
-
-const SITE_ORIGIN = new URL(SITE_URL).origin;
+const SITE_URL = "https://jaishreeequipmentdairy.co.in";
 
 function fail(message) {
-    console.error(`ERROR: ${message}`);
-    process.exit(1);
+  console.error(`ERROR: ${message}`);
+  process.exit(1);
 }
 
 function escapeXml(value) {
-    return String(value)
-        .replace(/&amp;/g, "&")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
-function decodeXml(value) {
-    return value
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'")
-        .replace(/&amp;/g, "&");
-}
+function readJson(file) {
+  if (!fs.existsSync(file)) return [];
 
-function normalizeUrl(value) {
-    try {
-        const url = new URL(decodeXml(value.trim()), SITE_URL);
+  try {
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
 
-        if (url.origin !== SITE_ORIGIN) {
-            return null;
-        }
-
-        url.hash = "";
-        return url.href;
-    } catch {
-        return null;
-    }
-}
-
-function extractLocs(xml) {
-    return [
-        ...xml.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)
-    ]
-        .map(match => normalizeUrl(match[1]))
-        .filter(Boolean);
-}
-
-async function fetchXml(url) {
-    let response;
-
-    try {
-        response = await fetch(url, {
-            headers: {
-                "User-Agent": "JaiShreeEquipmentDairy-Sitemap-Tracker/1.0"
-            },
-            signal: AbortSignal.timeout(15000)
-        });
-    } catch (error) {
-        fail(`Could not fetch ${url}: ${error.message}`);
+    if (!Array.isArray(data)) {
+      fail(`${path.basename(file)} must contain a JSON array.`);
     }
 
-    if (response.status === 404) {
-        return null;
-    }
-
-    if (!response.ok) {
-        fail(`HTTP ${response.status} while fetching ${url}`);
-    }
-
-    return await response.text();
-}
-
-// Previous live sitemap se URLs collect karna.
-async function getPreviousLiveUrls() {
-    console.log("Reading previous live sitemap...");
-
-    const indexXml = await fetchXml(
-        `${SITE_URL}/sitemap-index.xml`
+    return data.filter(
+      (url) => typeof url === "string" && url.trim()
     );
-
-    if (!indexXml) {
-        console.log("Previous sitemap index not found. Starting baseline.");
-        return [];
-    }
-
-    const sitemapUrls = extractLocs(indexXml);
-
-    const pageSitemapUrl = sitemapUrls.find(
-        url => new URL(url).pathname.endsWith("/sitemap-0.xml")
-    );
-
-    if (!pageSitemapUrl) {
-        fail("Previous sitemap index does not contain sitemap-0.xml");
-    }
-
-    const pageXml = await fetchXml(pageSitemapUrl);
-
-    if (!pageXml) {
-        fail("Previous page sitemap returned 404.");
-    }
-
-    return extractLocs(pageXml);
+  } catch (error) {
+    fail(`Cannot read ${path.basename(file)}: ${error.message}`);
+  }
 }
 
-// Previous deleted URLs preserve karna.
-async function getPreviouslyDeletedUrls() {
-    console.log("Reading previous deleted URL history...");
+function writeJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
 
-    const xml = await fetchXml(
-        `${SITE_URL}/deleted-page-sitemap.xml`
-    );
-
-    if (!xml) {
-        return [];
-    }
-
-    return extractLocs(xml);
+  fs.writeFileSync(
+    file,
+    JSON.stringify([...new Set(data)].sort(), null, 2) + "\n",
+    "utf8"
+  );
 }
 
-// XML URL entries generate karna.
-function generateUrlset(urls) {
-    const entries = urls
-        .sort()
-        .map(url => `  <url><loc>${escapeXml(url)}</loc></url>`)
-        .join("\n");
+function getUrlBlocks(xml) {
+  return xml.match(/<url\b[^>]*>[\s\S]*?<\/url>/gi) || [];
+}
 
-    return `<?xml version="1.0" encoding="UTF-8"?>
+function getLoc(block) {
+  const match = block.match(/<loc>\s*([\s\S]*?)\s*<\/loc>/i);
+  return match ? match[1].trim() : null;
+}
+
+function getImageTitle(url) {
+  try {
+    const pathname = new URL(url).pathname;
+    const slug = pathname
+      .split("/")
+      .filter(Boolean)
+      .pop() || "Website image";
+
+    return slug
+      .replace(/\.[^.]+$/, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  } catch {
+    return "Website image";
+  }
+}
+
+function ensureImageTitleAndCaption(imageTag, pageUrl) {
+  const title = escapeXml(getImageTitle(pageUrl));
+
+  let updated = imageTag;
+
+  if (!/<image:title>/i.test(updated)) {
+    updated = updated.replace(
+      /<\/image:loc>/i,
+      `</image:loc><image:title>${title}</image:title>`
+    );
+  }
+
+  if (!/<image:caption>/i.test(updated)) {
+    updated = updated.replace(
+      /<\/image:loc>/i,
+      `</image:loc><image:caption>${title}</image:caption>`
+    );
+  }
+
+  return updated;
+}
+
+function generateDeletedSitemap(urls) {
+  const entries = urls.map(
+    (url) => `<url><loc>${escapeXml(url)}</loc></url>`
+  );
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries}
-</urlset>
-`;
+${entries.join("\n")}
+</urlset>`;
 }
 
-// Image title aur caption ensure karna.
-function ensureImageTitleAndCaption(imageBlock) {
-    const titleMatch = imageBlock.match(
-        /<image:title>([\s\S]*?)<\/image:title>/i
-    );
+function copyToVercel(file) {
+  if (!fs.existsSync(VERCEL_STATIC)) {
+    fail(".vercel/output/static directory not found.");
+  }
 
-    const captionMatch = imageBlock.match(
-        /<image:caption>([\s\S]*?)<\/image:caption>/i
-    );
+  const destination = path.join(
+    VERCEL_STATIC,
+    path.basename(file)
+  );
 
-    const title = titleMatch
-        ? titleMatch[1].trim()
-        : "Jai Shree Equipment Dairy Image";
-
-    let updated = imageBlock;
-
-    if (!titleMatch) {
-        updated = updated.replace(
-            /<\/image:loc>/i,
-            `</image:loc>\n<image:title>${escapeXml(title)}</image:title>`
-        );
-    }
-
-    if (!captionMatch) {
-        updated = updated.replace(
-            /<\/image:title>/i,
-            `</image:title>\n<image:caption>${escapeXml(title)}</image:caption>`
-        );
-    }
-
-    return updated;
+  fs.copyFileSync(file, destination);
 }
 
-async function main() {
-    // Required files check.
-    if (!fs.existsSync(PAGE_SITEMAP)) {
-        fail("dist/client/sitemap-0.xml not found.");
-    }
+// --------------------------------------------------
+// 1. Check build files
+// --------------------------------------------------
 
-    if (!fs.existsSync(INDEX_SITEMAP)) {
-        fail("dist/client/sitemap-index.xml not found.");
-    }
+if (!fs.existsSync(PAGE_SITEMAP)) {
+  fail(`Page sitemap not found: ${PAGE_SITEMAP}`);
+}
 
-    // Previous production URLs read.
-    const previousUrls = await getPreviousLiveUrls();
+if (!fs.existsSync(VERCEL_STATIC)) {
+  fail(".vercel/output/static directory not found.");
+}
 
-    // Previous deleted history read.
-    const previouslyDeleted = await getPreviouslyDeletedUrls();
+fs.mkdirSync(HISTORY_DIR, { recursive: true });
 
-    // Current build sitemap read.
-    const originalXml = fs.readFileSync(
-        PAGE_SITEMAP,
-        "utf8"
+// --------------------------------------------------
+// 2. Read current sitemap
+// --------------------------------------------------
+
+const originalXml = fs.readFileSync(PAGE_SITEMAP, "utf8");
+const urlBlocks = getUrlBlocks(originalXml);
+
+if (urlBlocks.length === 0) {
+  fail("No URL entries found in sitemap-0.xml.");
+}
+
+const currentUrls = [
+  ...new Set(
+    urlBlocks
+      .map(getLoc)
+      .filter(Boolean)
+  )
+].sort();
+
+if (currentUrls.length === 0) {
+  fail("Current sitemap contains no valid URLs.");
+}
+
+// --------------------------------------------------
+// 3. Compare previous and current URLs
+// --------------------------------------------------
+
+const previousUrls = readJson(CURRENT_FILE);
+const previouslyDeleted = readJson(DELETED_FILE);
+
+const currentSet = new Set(currentUrls);
+
+const newlyDeleted = previousUrls.filter(
+  (url) => !currentSet.has(url)
+);
+
+// Keep old deleted URLs, add newly deleted URLs,
+// and remove URLs that have become live again.
+const deletedUrls = [
+  ...new Set([
+    ...previouslyDeleted,
+    ...newlyDeleted
+  ])
+].filter((url) => !currentSet.has(url)).sort();
+
+// Save updated URL history
+writeJson(CURRENT_FILE, currentUrls);
+writeJson(DELETED_FILE, deletedUrls);
+
+// --------------------------------------------------
+// 4. Separate page and image sitemap entries
+// --------------------------------------------------
+
+const pageEntries = [];
+const imageEntries = [];
+
+for (const block of urlBlocks) {
+  const pageUrl = getLoc(block);
+
+  if (!pageUrl) continue;
+
+  const imageTags =
+    block.match(/<image:image\b[^>]*>[\s\S]*?<\/image:image>/gi) || [];
+
+  if (imageTags.length > 0) {
+    const updatedImages = imageTags.map((tag) =>
+      ensureImageTitleAndCaption(tag, pageUrl)
     );
 
-    const currentUrls = extractLocs(originalXml);
-    const currentUrlSet = new Set(currentUrls);
-
-    // Previous URLs jo ab current sitemap mein nahi hain.
-    const newlyDeleted = previousUrls.filter(
-        url => !currentUrlSet.has(url)
-    );
-
-    // Deleted history preserve + new deletions add.
-    const deletedSet = new Set([
-        ...previouslyDeleted,
-        ...newlyDeleted
-    ]);
-
-    // Agar koi deleted URL dobara active ho gaya toh remove.
-    for (const url of currentUrlSet) {
-        deletedSet.delete(url);
-    }
-
-    const deletedUrls = [...deletedSet].sort();
-
-    // Image sitemap entries extract karna.
-    const imagePageEntries = [];
-
-    let totalImages = 0;
-    let totalPagesWithImages = 0;
-
-    const pageXml = originalXml.replace(
-        /<url\b[^>]*>[\s\S]*?<\/url>/gi,
-        urlBlock => {
-            const loc = urlBlock.match(
-                /<loc>([\s\S]*?)<\/loc>/i
-            );
-
-            const images = (
-                urlBlock.match(
-                    /<image:image\b[^>]*>[\s\S]*?<\/image:image>/gi
-                ) || []
-            ).map(ensureImageTitleAndCaption);
-
-            if (loc && images.length > 0) {
-                imagePageEntries.push(
-                    `<url>
-${loc[0]}
-${images.join("\n")}
+    imageEntries.push(
+      `<url>
+<loc>${escapeXml(pageUrl)}</loc>
+${updatedImages.join("\n")}
 </url>`
-                );
-
-                totalImages += images.length;
-                totalPagesWithImages++;
-            }
-
-            return urlBlock
-                .replace(
-                    /<image:image\b[^>]*>[\s\S]*?<\/image:image>/gi,
-                    ""
-                )
-                .replace(
-                    /<image:image\b[^>]*\/>/gi,
-                    ""
-                );
-        }
     );
+  }
 
-    if (totalImages === 0) {
-        fail("No image tags found. Sitemap generation stopped.");
-    }
+  // Remove image tags from the normal page sitemap
+  const cleanBlock = block.replace(
+    /<image:image\b[^>]*>[\s\S]*?<\/image:image>/gi,
+    ""
+  );
 
-    // Page-only sitemap save.
-    fs.writeFileSync(
-        PAGE_SITEMAP,
-        pageXml,
-        "utf8"
-    );
-
-    // Image sitemap generate.
-    const imageXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${imagePageEntries.join("\n")}
-</urlset>
-`;
-
-    fs.writeFileSync(
-        IMAGE_SITEMAP,
-        imageXml,
-        "utf8"
-    );
-
-    // Deleted page sitemap generate.
-    fs.writeFileSync(
-        DELETED_SITEMAP,
-        generateUrlset(deletedUrls),
-        "utf8"
-    );
-
-    // Main sitemap index update.
-    let indexXml = fs.readFileSync(
-        INDEX_SITEMAP,
-        "utf8"
-    );
-
-    const imageSitemapUrl =
-        `${SITE_URL}/image-sitemap.xml`;
-
-    if (!indexXml.includes(imageSitemapUrl)) {
-        if (!/<\/sitemapindex>/i.test(indexXml)) {
-            fail("Invalid sitemap-index.xml");
-        }
-
-        const sitemapEntry = `
-  <sitemap>
-    <loc>${escapeXml(imageSitemapUrl)}</loc>
-  </sitemap>`;
-
-        indexXml = indexXml.replace(
-            /<\/sitemapindex>/i,
-            `${sitemapEntry}\n</sitemapindex>`
-        );
-
-        fs.writeFileSync(
-            INDEX_SITEMAP,
-            indexXml,
-            "utf8"
-        );
-    }
-
-    // Vercel output check.
-    if (!fs.existsSync(VERCEL_STATIC)) {
-        fail(".vercel/output/static directory not found.");
-    }
-
-    // Updated sitemap files Vercel output mein copy karna.
-    for (const file of [
-        PAGE_SITEMAP,
-        IMAGE_SITEMAP,
-        INDEX_SITEMAP,
-        DELETED_SITEMAP
-    ]) {
-        fs.copyFileSync(
-            file,
-            path.join(VERCEL_STATIC, path.basename(file))
-        );
-    }
-
-    console.log("--------------------------------");
-    console.log("AUTOMATIC URL TRACKING COMPLETE");
-    console.log("--------------------------------");
-    console.log("Previous URLs:", previousUrls.length);
-    console.log("Current URLs:", currentUrls.length);
-    console.log("Newly deleted URLs:", newlyDeleted.length);
-    console.log("Total deleted URLs:", deletedUrls.length);
-    console.log("Pages with images:", totalPagesWithImages);
-    console.log("Total images:", totalImages);
-    console.log("Vercel static output updated.");
-    console.log("--------------------------------");
+  pageEntries.push(cleanBlock);
 }
 
-main().catch(error => {
-    console.error("SITEMAP TRACKING FAILED:", error);
-    process.exit(1);
-});
+// --------------------------------------------------
+// 5. Write page sitemap
+// --------------------------------------------------
+
+const pageXml = originalXml.replace(
+  /<urlset\b[^>]*>[\s\S]*?<\/urlset>/i,
+  (root) => {
+    const openingTag = root.match(/<urlset\b[^>]*>/i)?.[0];
+    return `${openingTag}\n${pageEntries.join("\n")}\n</urlset>`;
+  }
+);
+
+fs.writeFileSync(PAGE_SITEMAP, pageXml, "utf8");
+
+// --------------------------------------------------
+// 6. Write image sitemap
+// --------------------------------------------------
+
+const imageXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${imageEntries.join("\n")}
+</urlset>`;
+
+fs.writeFileSync(IMAGE_SITEMAP, imageXml, "utf8");
+
+// --------------------------------------------------
+// 7. Write deleted page sitemap
+// --------------------------------------------------
+
+fs.writeFileSync(
+  DELETED_SITEMAP,
+  generateDeletedSitemap(deletedUrls),
+  "utf8"
+);
+
+// --------------------------------------------------
+// 8. Add image sitemap to sitemap index
+// --------------------------------------------------
+
+if (fs.existsSync(INDEX_SITEMAP)) {
+  let indexXml = fs.readFileSync(INDEX_SITEMAP, "utf8");
+
+  // Avoid duplicate image sitemap entries
+  indexXml = indexXml.replace(
+    new RegExp(
+      `<sitemap>\\s*<loc>${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/image-sitemap\\.xml</loc>\\s*</sitemap>`,
+      "gi"
+    ),
+    ""
+  );
+
+  indexXml = indexXml.replace(
+    /<\/sitemapindex>/i,
+    `<sitemap><loc>${SITE_URL}/image-sitemap.xml</loc></sitemap>\n</sitemapindex>`
+  );
+
+  fs.writeFileSync(INDEX_SITEMAP, indexXml, "utf8");
+} else {
+  console.warn("sitemap-index.xml not found; skipped index update.");
+}
+
+// --------------------------------------------------
+// 9. Copy generated files to Vercel output
+// --------------------------------------------------
+
+copyToVercel(PAGE_SITEMAP);
+copyToVercel(IMAGE_SITEMAP);
+copyToVercel(DELETED_SITEMAP);
+
+if (fs.existsSync(INDEX_SITEMAP)) {
+  copyToVercel(INDEX_SITEMAP);
+}
+
+// --------------------------------------------------
+// 10. Build report
+// --------------------------------------------------
+
+console.log("\n==================================");
+console.log("SITEMAPS AND URL HISTORY GENERATED");
+console.log("==================================");
+console.log("Current live URLs:", currentUrls.length);
+console.log("Previously known URLs:", previousUrls.length);
+console.log("Newly deleted URLs:", newlyDeleted.length);
+console.log("Total deleted URLs:", deletedUrls.length);
+console.log("Pages with images:", imageEntries.length);
+console.log("Total images:", imageEntries.length);
+console.log("Page sitemap:", PAGE_SITEMAP);
+console.log("Image sitemap:", IMAGE_SITEMAP);
+console.log("Deleted sitemap:", DELETED_SITEMAP);
+console.log("URL history:", HISTORY_DIR);
+console.log("==================================\n");
