@@ -1,0 +1,97 @@
+---
+import { deletedUrls } from "../data/url-state.mjs";
+import { siteConfig } from "../config/site";
+
+export const prerender = false;
+
+const SITE_URL = siteConfig.url.replace(/\/+$/, "");
+const SITE_ORIGIN = new URL(SITE_URL).origin;
+
+function normalizePath(path: string): string {
+  const cleanPath = path
+    .split("?")[0]
+    .split("#")[0]
+    .replace(/\/+$/, "");
+
+  return cleanPath || "/";
+}
+
+function getDeletedPaths(): Set<string> {
+  return new Set(
+    deletedUrls
+      .filter((item): item is string =>
+        typeof item === "string"
+      )
+      .map((item) => {
+        try {
+          const url = new URL(item, `${SITE_URL}/`);
+
+          if (url.origin !== SITE_ORIGIN) {
+            return null;
+          }
+
+          return normalizePath(url.pathname);
+        } catch {
+          return null;
+        }
+      })
+      .filter((path): path is string => path !== null)
+  );
+}
+
+const pathname = normalizePath(Astro.url.pathname);
+const deletedPathSet = getDeletedPaths();
+const isDeleted = deletedPathSet.has(pathname);
+
+Astro.response.status = isDeleted ? 410 : 404;
+Astro.response.statusText = isDeleted
+  ? "Gone"
+  : "Not Found";
+
+Astro.response.headers.set(
+  "X-Robots-Tag",
+  "noindex"
+);
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, max-age=3600"
+);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>
+      {isDeleted
+        ? "410 - Page Permanently Removed"
+        : "404 - Page Not Found"}
+    </title>
+  </head>
+
+  <body>
+    <main>
+      {isDeleted ? (
+        <>
+          <h1>410 - Gone</h1>
+          <p>
+            This page has been permanently removed.
+          </p>
+        </>
+      ) : (
+        <>
+          <h1>404 - Page Not Found</h1>
+          <p>
+            Sorry, the page you are looking for
+            could not be found.
+          </p>
+        </>
+      )}
+
+      <a href="/">Visit Homepage</a>
+    </main>
+  </body>
+</html>
