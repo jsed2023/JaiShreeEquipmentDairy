@@ -16,27 +16,15 @@ export function getStaticPaths() {
 
 const { product } = Astro.props;
 
-const description =
-  product.metaDescription ||
-  product.smallDesc ||
-  `${product.name} - Quality milk analyzer machines supplied by Jai Shree Equipment Dairy, Rajasthan.`;
 
-const firstImage = product.images?.[0];
-
-const ogImage =
-  typeof firstImage === "string"
-    ? firstImage
-    : firstImage?.src || undefined;
-
-const keywords = product.keywords || [];
 ---
 
 <ProductLayout
   productName={product.name}
-  description={description}
+  description={product.metaDescription || product.smallDesc}
   productUrl={`/milk-analyzer-machines/${product.url}`}
-  keywords={keywords}
-  ogImage={ogImage}
+  keywords={product.keywords || ""}
+
 >
   <ProductDetail
     client:load

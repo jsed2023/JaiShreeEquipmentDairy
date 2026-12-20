@@ -96,8 +96,8 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
         <!-- WebMCP Annotated Contact Form -->
         <form
           id="contact-form"
-          toolname="submitContactEnquiry"
-          tooldescription="Prepare a contact enquiry for Jai Shree Equipment Dairy. Use this form when a customer wants information, pricing, or assistance regarding dairy equipment. The customer must review the enquiry and explicitly click Send via WhatsApp before it is sent."
+          data-toolname="submitContactEnquiry"
+          data-tooldescription="Prepare a contact enquiry for Jai Shree Equipment Dairy. Use this form when a customer wants information, pricing, or assistance regarding dairy equipment. The customer must review the enquiry and explicitly click Send via WhatsApp before it is sent."
           class="flex flex-col gap-5"
         >
 
@@ -117,7 +117,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
                 placeholder="Enter first name"
                 autocomplete="given-name"
                 required
-                toolparamdescription="Customer's first name. This field is required."
+                data-toolparamdescription="Customer's first name. This field is required."
                 class="contact-input"
               />
             </div>
@@ -134,7 +134,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
                 type="text"
                 placeholder="Enter last name"
                 autocomplete="family-name"
-                toolparamdescription="Customer's last name, if provided."
+                data-toolparamdescription="Customer's last name, if provided."
                 class="contact-input"
               />
             </div>
@@ -153,7 +153,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
               type="email"
               placeholder="Enter email address"
               autocomplete="email"
-              toolparamdescription="Customer's email address for contact and follow-up. Optional."
+              data-toolparamdescription="Customer's email address for contact and follow-up. Optional."
               class="contact-input"
             />
           </div>
@@ -174,7 +174,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
               required
               pattern="[0-9+\s()-]{10,16}"
               title="Please enter a valid mobile number"
-              toolparamdescription="Customer's contact mobile number. A valid mobile number is required."
+              data-toolparamdescription="Customer's contact mobile number. A valid mobile number is required."
               class="contact-input"
             />
           </div>
@@ -190,7 +190,7 @@ import GoogleMapIframe from "@/components/GoogleMapIframe";
               name="query"
               rows="7"
               placeholder="Tell us which dairy equipment you need..."
-              toolparamdescription="Describe the dairy equipment required, product name, quantity, location, or any other enquiry details."
+              data-toolparamdescription="Describe the dairy equipment required, product name, quantity, location, or any other enquiry details."
               class="contact-input resize-y"
             ></textarea>
           </div>
