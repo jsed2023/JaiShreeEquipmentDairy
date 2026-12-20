@@ -1,27 +1,45 @@
-import { Inter as FontSans } from "next/font/google";
 
 /**
- * Main website font
+ * Main Website Font Configuration
  *
- * next/font automatically:
- * - Self-hosts the font
- * - Optimizes font loading
- * - Generates WOFF2 files
- * - Preloads required font files
- * - Prevents external Google Fonts requests
+ * Astro.js + Vite + Tailwind CSS v4
+ *
+ * Features:
+ * - Locally hosted Geist Variable font
+ * - WOFF2 font support
+ * - Variable font weights (100-900)
+ * - No external Google Fonts requests
+ * - Tailwind CSS variable support
+ * - Compatible with Astro + TypeScript
+ *
+ * Note:
+ * Geist is imported through global.css.
+ * No duplicate font import is required here.
  */
-export const fontSans = FontSans({
-  subsets: ["latin"],
 
-  // CSS variable used by Tailwind
+// Main font configuration
+export const fontSans = {
   variable: "--font-sans",
-
-  // Show fallback font until Inter is available
+  className: "font-sans",
+  family: '"Geist Variable", sans-serif',
   display: "swap",
+} as const;
 
-  // Preload important font resource
-  preload: true,
+// Font CSS variables
+export const fontVariables = {
+  "--font-sans": '"Geist Variable", sans-serif',
+  "--font-heading": '"Geist Variable", sans-serif',
+} as const;
 
-  // Prevent synthetic styles where possible
-  style: ["normal"],
-});
+// Supported variable font weights
+export const fontWeights = {
+  thin: 100,
+  extraLight: 200,
+  light: 300,
+  regular: 400,
+  medium: 500,
+  semiBold: 600,
+  bold: 700,
+  extraBold: 800,
+  black: 900,
+} as const;

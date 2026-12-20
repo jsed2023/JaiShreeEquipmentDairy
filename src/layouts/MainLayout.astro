@@ -1,5 +1,6 @@
 ---
-import "@/styles/globals.css";
+import "../config/fonts";
+import "../styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
 import Navbar from "@/components/navbar.astro";
 import Footer from "@/components/footer.astro";
@@ -81,7 +82,7 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
 <html lang={lang} data-scroll-behavior="smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width" />
     <!-- Critical Resource Connections -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <!-- Primary SEO -->
@@ -101,10 +102,25 @@ const sitemapUrl = `${siteUrl}/sitemap-index.xml`;
       name="google-site-verification"
       content="szRN11DRRCd9NtuijX2dAAtPfaV_EGAfuwSv_iM7t94"
     />
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- Website Favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="/logo-192.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="512x512"
+  href="/logo-512.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="/apple-touch-icon.png"
+/>
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="en_IN" />

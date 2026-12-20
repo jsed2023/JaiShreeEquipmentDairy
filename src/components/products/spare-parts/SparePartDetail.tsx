@@ -1,7 +1,5 @@
 
 import { useState } from "react";
-import type { FormEvent } from "react";
-
 import { spareParts } from "@/config/spareparts";
 
 type SparePart = (typeof spareParts)[number];
@@ -48,7 +46,9 @@ export default function SparePartDetail({
     }).format(price);
 
   // WhatsApp form submission
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+ const handleSubmit: NonNullable<
+  React.ComponentProps<"form">["onSubmit"]
+> = (e) =>{
     e.preventDefault();
 
     if (!validQuantity) {

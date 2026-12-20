@@ -1,6 +1,4 @@
 ---
-const logoUrl =
-  "/logo.webp";
 
 const productLinks = [
   {
@@ -54,13 +52,15 @@ const isProductsActive = productLinks.some((item) =>
   <div class="navbar">
 
     <!-- BRAND -->
-    
-
-<a href="/" class="brand" aria-label="Jai Shree Equipment Dairy Home">
+   <a
+  href="/"
+  class="brand"
+  aria-label="Jai Shree Equipment Dairy Home"
+>
   <img
     src="/logo-150.webp"
     srcset="/logo-75.webp 75w, /logo-150.webp 150w"
-    sizes="75px"
+    sizes="(max-width: 480px) 100px, 150px"
     alt="Jai Shree Equipment Dairy Logo"
     width="150"
     height="75"

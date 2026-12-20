@@ -110,8 +110,8 @@ Please contact me.`;
             {/* WebMCP Enabled Buy Now Form */}
             <form
               id="buy-now-enquiry-form"
-              toolname="submit_dairy_equipment_buy_enquiry"
-              tooldescription={`Submit a purchase enquiry for ${modalData.equipmentName} from Jai Shree Equipment Dairy. Collect the customer's name, required quantity and mobile number. The customer must explicitly confirm before the WhatsApp enquiry is sent.`}
+              data-toolname="submit_dairy_equipment_buy_enquiry"
+              data-tooldescription={`Submit a purchase enquiry for ${modalData.equipmentName} from Jai Shree Equipment Dairy. Collect the customer's name, required quantity and mobile number. The customer must explicitly confirm before the WhatsApp enquiry is sent.`}
               onSubmit={handleSubmit(handleOnSubmit)}
               className="flex flex-col gap-5"
             >
@@ -129,7 +129,7 @@ Please contact me.`;
                     type="text"
                     placeholder="Enter your name"
                     autoComplete="name"
-                    toolparamdescription="Customer's full name for the dairy equipment purchase enquiry."
+                    data-toolparamdescription="Customer's full name for the dairy equipment purchase enquiry."
                     {...register("name", {
                       required: "Please enter your name",
                     })}
@@ -152,7 +152,7 @@ Please contact me.`;
                     type="number"
                     min={1}
                     step={1}
-                    toolparamdescription="Number of units of the selected dairy equipment the customer wants to purchase."
+                    data-toolparamdescription="Number of units of the selected dairy equipment the customer wants to purchase."
                     {...register("quantity", {
                       valueAsNumber: true,
                       required: "Please enter quantity",
@@ -187,7 +187,7 @@ Please contact me.`;
                   inputMode="tel"
                   autoComplete="tel"
                   placeholder="Enter your contact number"
-                  toolparamdescription="Customer's mobile number for purchase enquiry follow-up."
+                 data-toolparamdescription="Customer's mobile number for purchase enquiry follow-up."
                   {...register("mobileNumber", {
                     required: "Please enter your mobile number",
                     pattern: {

@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import astroSitemapImages from "astro-sitemap-images";
 import llms from "astro-llms-md";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -61,7 +62,6 @@ function parseDate(value) {
     : date;
 }
 
-// All sitemap URLs use this one date.
 const COMMON_LASTMOD = parseDate(
   siteConfig.lastModified
 );
@@ -165,20 +165,20 @@ export default defineConfig({
     format: "file",
   },
 
-  // ======================================
-  // ASTRO INTEGRATIONS
-  // ======================================
-
   integrations: [
     react(),
 
+    // Standard page sitemap
     sitemap({
+      customSitemaps: [
+        `${SITE_URL}/image-sitemap.xml`,
+      ],
+
       filter: (page) => {
         const pathname = normalizePath(
           new URL(page).pathname
         );
 
-        // Exclude Google verification file.
         return pathname !==
           "/googlebfb8d557a6978b01.html";
       },
@@ -191,7 +191,25 @@ export default defineConfig({
       },
     }),
 
-    // LLM files configuration
+    // Image sitemap data collection
+    astroSitemapImages({
+      includeImages: true,
+      includeLastmod: true,
+      aliasSitemapXml: false,
+      includeJsonLd: true,
+      includeOgFallback: true,
+      gitLastmod: true,
+
+      contentSelector: [
+        "main",
+        "article",
+      ],
+
+      excludeImagePatterns: [
+        /\.svg(?:[?#]|$)/i,
+      ],
+    }),
+
     llms({
       exclude: [
         "googlebfb8d557a6978b01",
