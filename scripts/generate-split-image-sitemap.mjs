@@ -8,7 +8,14 @@ const ROOT = path.resolve(
     ".."
 );
 
-const DIST = path.join(ROOT, "dist");
+const DIST = path.join(ROOT, "dist", "client");
+
+const VERCEL_STATIC = path.join(
+    ROOT,
+    ".vercel",
+    "output",
+    "static"
+);
 
 const PAGE_SITEMAP = path.join(
     DIST,
@@ -46,16 +53,6 @@ function escapeXml(value) {
         .replace(/'/g, "&apos;");
 }
 
-// XML entities decode karna.
-function decodeXml(value) {
-    return value
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'")
-        .replace(/&amp;/g, "&");
-}
-
 // Image title aur caption ensure karna.
 function ensureImageTitleAndCaption(imageBlock) {
     const titleMatch = imageBlock.match(
@@ -72,7 +69,6 @@ function ensureImageTitleAndCaption(imageBlock) {
 
     let updated = imageBlock;
 
-    // Title missing ho toh add karein.
     if (!titleMatch) {
         updated = updated.replace(
             /<\/image:loc>/i,
@@ -80,15 +76,10 @@ function ensureImageTitleAndCaption(imageBlock) {
         );
     }
 
-    // Caption missing ho toh title se generate karein.
     if (!captionMatch) {
-        const finalTitle = titleMatch
-            ? title
-            : "Jai Shree Equipment Dairy Image";
-
         updated = updated.replace(
             /<\/image:title>/i,
-            `</image:title>\n<image:caption>${finalTitle}</image:caption>`
+            `</image:title>\n<image:caption>${escapeXml(title)}</image:caption>`
         );
     }
 
@@ -97,11 +88,11 @@ function ensureImageTitleAndCaption(imageBlock) {
 
 // Required files check.
 if (!fs.existsSync(PAGE_SITEMAP)) {
-    fail("dist/sitemap-0.xml not found.");
+    fail("dist/client/sitemap-0.xml not found.");
 }
 
 if (!fs.existsSync(INDEX_SITEMAP)) {
-    fail("dist/sitemap-index.xml not found.");
+    fail("dist/client/sitemap-index.xml not found.");
 }
 
 // Original sitemap read.
@@ -123,12 +114,11 @@ const pageXml = originalXml.replace(
             /<loc>([\s\S]*?)<\/loc>/i
         );
 
-        const images =
-            (
-                urlBlock.match(
-                    /<image:image\b[^>]*>[\s\S]*?<\/image:image>/gi
-                ) || []
-            ).map(ensureImageTitleAndCaption);
+        const images = (
+            urlBlock.match(
+                /<image:image\b[^>]*>[\s\S]*?<\/image:image>/gi
+            ) || []
+        ).map(ensureImageTitleAndCaption);
 
         if (loc && images.length > 0) {
             imagePageEntries.push(
@@ -198,6 +188,10 @@ if (!indexXml.includes(imageSitemapUrl)) {
     <loc>${escapeXml(imageSitemapUrl)}</loc>
   </sitemap>`;
 
+    if (!/<\/sitemapindex>/i.test(indexXml)) {
+        fail("Invalid sitemap-index.xml: closing sitemapindex tag missing.");
+    }
+
     indexXml = indexXml.replace(
         /<\/sitemapindex>/i,
         `${sitemapEntry}\n</sitemapindex>`
@@ -210,6 +204,16 @@ if (!indexXml.includes(imageSitemapUrl)) {
     );
 }
 
+// Vercel static output mein image sitemap copy karna.
+if (!fs.existsSync(VERCEL_STATIC)) {
+    fail(".vercel/output/static directory not found.");
+}
+
+fs.copyFileSync(
+    IMAGE_SITEMAP,
+    path.join(VERCEL_STATIC, "image-sitemap.xml")
+);
+
 // Final output.
 console.log("--------------------------------");
 console.log("SPLIT SITEMAPS GENERATED");
@@ -219,4 +223,8 @@ console.log("Total images:", totalImages);
 console.log("Page sitemap:", PAGE_SITEMAP);
 console.log("Image sitemap:", IMAGE_SITEMAP);
 console.log("Sitemap index:", INDEX_SITEMAP);
+console.log(
+    "Vercel image sitemap:",
+    path.join(VERCEL_STATIC, "image-sitemap.xml")
+);
 console.log("--------------------------------");
