@@ -2,7 +2,7 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/milk-analyzer-machines/ProductDetail";
 import { MilkAnalyzerMachines } from "@/config/products";
-
+import ProductSchema from "@/components/seo/ProductSchema.astro";
 export function getStaticPaths() {
   return MilkAnalyzerMachines.map((product) => ({
     params: {
@@ -15,7 +15,8 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-
+const productUrl =
+  `/automatic-milk-collection-system/${product.url}`;
 
 ---
 
@@ -26,6 +27,11 @@ const { product } = Astro.props;
   keywords={product.keywords || ""}
 
 >
+<ProductSchema
+    product={product}
+    canonicalUrl={product.url}
+  />
+  
   <ProductDetail
     client:load
     productSlug={product.url}

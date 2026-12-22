@@ -1,0 +1,17 @@
+---
+import { siteConfig } from "@/config/site";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${siteConfig.url.replace(/\/+$/, "")}/#organization`,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: siteConfig.logo,
+};
+
+const jsonLd = JSON.stringify(organization)
+  .replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={jsonLd} />

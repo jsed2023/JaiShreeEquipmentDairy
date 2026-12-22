@@ -1,0 +1,93 @@
+---
+interface ProductFeature {
+  key: string;
+  value: string;
+}
+
+interface ProductImage {
+  src: string;
+  alt?: string;
+}
+
+interface ProductData {
+  name: string;
+  url: string;
+  smallDesc?: string;
+  desc?: string;
+  price?: string | number;
+  images?: ProductImage[];
+  features?: ProductFeature[];
+}
+
+interface Props {
+  product: ProductData;
+  canonicalUrl: string;
+}
+
+const { product, canonicalUrl } = Astro.props;
+
+// Extract brand from product features.
+const brand = product.features
+  ?.find((feature) => feature.key.trim().toLowerCase() === "brand")
+  ?.value?.trim();
+
+// Normalize and validate the product price.
+const rawPrice = String(product.price ?? "").trim();
+
+const parsedPrice = Number(rawPrice.replace(/,/g, "").replace(/[^\d.]/g, ""));
+
+const hasValidPrice =
+  rawPrice.length > 0 && Number.isFinite(parsedPrice) && parsedPrice > 0;
+
+// Collect product image URLs.
+const images = (product.images ?? [])
+  .map((image) => image.src?.trim())
+  .filter((src): src is string => typeof src === "string" && src.length > 0);
+
+// Prefer the short description.
+const description = product.smallDesc || product.desc;
+
+// Organization reference.
+const organizationId = "https://jaishreeequipmentdairy.co.in/#organization";
+
+// Build Product JSON-LD.
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": `${canonicalUrl}#product`,
+  name: product.name,
+  url: canonicalUrl,
+
+  ...(description && {
+    description,
+  }),
+
+  ...(images.length > 0 && {
+    image: images,
+  }),
+
+  ...(brand && {
+    brand: {
+      "@type": "Brand",
+      name: brand,
+    },
+  }),
+
+  ...(hasValidPrice && {
+    offers: {
+      "@type": "Offer",
+      url: canonicalUrl,
+      priceCurrency: "INR",
+      price: parsedPrice,
+      seller: {
+        "@id": organizationId,
+      },
+    },
+  }),
+};
+
+// Safely serialize JSON-LD.
+const safeJsonLd = JSON.stringify(productSchema).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={safeJsonLd} />
