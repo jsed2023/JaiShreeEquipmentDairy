@@ -26,37 +26,50 @@ interface Props {
 
 const { product, canonicalUrl } = Astro.props;
 
+// Normalize canonical URL.
+const normalizedCanonicalUrl = canonicalUrl.replace(/\/+$/, "");
+
 // Extract brand from product features.
 const brand = product.features
   ?.find((feature) => feature.key.trim().toLowerCase() === "brand")
   ?.value?.trim();
 
-// Normalize and validate the product price.
+// Normalize and validate product price.
 const rawPrice = String(product.price ?? "").trim();
 
-const parsedPrice = Number(rawPrice.replace(/,/g, "").replace(/[^\d.]/g, ""));
+const parsedPrice = Number(
+  rawPrice.replace(/,/g, "").replace(/[^\d.]/g, "")
+);
 
 const hasValidPrice =
-  rawPrice.length > 0 && Number.isFinite(parsedPrice) && parsedPrice > 0;
+  rawPrice.length > 0 &&
+  Number.isFinite(parsedPrice) &&
+  parsedPrice > 0;
 
-// Collect product image URLs.
+// Collect valid product image URLs.
 const images = (product.images ?? [])
   .map((image) => image.src?.trim())
-  .filter((src): src is string => typeof src === "string" && src.length > 0);
+  .filter(
+    (src): src is string =>
+      typeof src === "string" && src.length > 0
+  );
 
-// Prefer the short description.
+// Product description.
 const description = product.smallDesc || product.desc;
 
 // Organization reference.
-const organizationId = "https://jaishreeequipmentdairy.co.in/#organization";
+const organizationId =
+  "https://jaishreeequipmentdairy.co.in/#organization";
 
 // Build Product JSON-LD.
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
-  "@id": `${canonicalUrl}#product`,
+
+  "@id": `${normalizedCanonicalUrl}#product`,
+
   name: product.name,
-  url: canonicalUrl,
+  url: normalizedCanonicalUrl,
 
   ...(description && {
     description,
@@ -76,9 +89,10 @@ const productSchema = {
   ...(hasValidPrice && {
     offers: {
       "@type": "Offer",
-      url: canonicalUrl,
+      url: normalizedCanonicalUrl,
       priceCurrency: "INR",
       price: parsedPrice,
+
       seller: {
         "@id": organizationId,
       },
@@ -87,7 +101,13 @@ const productSchema = {
 };
 
 // Safely serialize JSON-LD.
-const safeJsonLd = JSON.stringify(productSchema).replace(/</g, "\\u003c");
+const safeJsonLd = JSON.stringify(productSchema).replace(
+  /</g,
+  "\\u003c"
+);
 ---
 
-<script type="application/ld+json" set:html={safeJsonLd} />
+<script
+  type="application/ld+json"
+  set:html={safeJsonLd}
+/>
