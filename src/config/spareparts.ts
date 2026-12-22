@@ -917,7 +917,7 @@ export const spareParts: SparePart[] = [
     warranty: "6 Months",
 
     photo: cld(
-      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261063/Ekomilk_Ultra_Milk_Analyzer_eneelg.webp",
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261071/Milk_Analyzer_Plastic_Body_Cabinet_kmyg1t.webp",
     ),
 
     keywords: [
