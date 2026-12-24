@@ -1,3 +1,4 @@
+
 ---
 interface ProductFeature {
   key: string;
@@ -34,18 +35,6 @@ const brand = product.features
   ?.find((feature) => feature.key.trim().toLowerCase() === "brand")
   ?.value?.trim();
 
-// Normalize and validate product price.
-const rawPrice = String(product.price ?? "").trim();
-
-const parsedPrice = Number(
-  rawPrice.replace(/,/g, "").replace(/[^\d.]/g, "")
-);
-
-const hasValidPrice =
-  rawPrice.length > 0 &&
-  Number.isFinite(parsedPrice) &&
-  parsedPrice > 0;
-
 // Collect valid product image URLs.
 const images = (product.images ?? [])
   .map((image) => image.src?.trim())
@@ -56,10 +45,6 @@ const images = (product.images ?? [])
 
 // Product description.
 const description = product.smallDesc || product.desc;
-
-// Organization reference.
-const organizationId =
-  "https://jaishreeequipmentdairy.co.in/#organization";
 
 // Build Product JSON-LD.
 const productSchema = {
@@ -83,19 +68,6 @@ const productSchema = {
     brand: {
       "@type": "Brand",
       name: brand,
-    },
-  }),
-
-  ...(hasValidPrice && {
-    offers: {
-      "@type": "Offer",
-      url: normalizedCanonicalUrl,
-      priceCurrency: "INR",
-      price: parsedPrice,
-
-      seller: {
-        "@id": organizationId,
-      },
     },
   }),
 };
