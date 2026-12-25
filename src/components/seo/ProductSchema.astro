@@ -16,7 +16,6 @@ interface ProductData {
   smallDesc?: string;
   desc?: string;
   price?: string | number;
-  availability?: string;
   images?: ProductImage[];
   features?: ProductFeature[];
 }
@@ -28,17 +27,17 @@ interface Props {
 
 const { product, canonicalUrl } = Astro.props;
 
-// ------------------------------------
+// ------------------------------------------
 // 1. Normalize canonical URL
-// ------------------------------------
+// ------------------------------------------
 
 const normalizedCanonicalUrl = canonicalUrl
   .trim()
   .replace(/\/+$/, "");
 
-// ------------------------------------
+// ------------------------------------------
 // 2. Extract product brand
-// ------------------------------------
+// ------------------------------------------
 
 const brand = product.features
   ?.find(
@@ -47,9 +46,9 @@ const brand = product.features
   )
   ?.value?.trim();
 
-// ------------------------------------
+// ------------------------------------------
 // 3. Validate product price
-// ------------------------------------
+// ------------------------------------------
 
 const rawPrice = String(product.price ?? "").trim();
 
@@ -62,33 +61,9 @@ const hasValidPrice =
   Number.isFinite(parsedPrice) &&
   parsedPrice > 0;
 
-// ------------------------------------
-// 4. Validate product availability
-// ------------------------------------
-
-const allowedAvailability = [
-  "InStock",
-  "OutOfStock",
-  "PreOrder",
-  "BackOrder",
-  "LimitedAvailability",
-  "Discontinued",
-  "SoldOut",
-];
-
-const requestedAvailability = product.availability
-  ?.trim()
-  .replace("https://schema.org/", "");
-
-const availability = allowedAvailability.includes(
-  requestedAvailability ?? ""
-)
-  ? `https://schema.org/${requestedAvailability}`
-  : undefined;
-
-// ------------------------------------
-// 5. Collect valid product images
-// ------------------------------------
+// ------------------------------------------
+// 4. Collect valid product images
+// ------------------------------------------
 
 const images = (product.images ?? [])
   .map((image) => image.src?.trim())
@@ -97,26 +72,26 @@ const images = (product.images ?? [])
       typeof src === "string" && src.length > 0
   );
 
-// ------------------------------------
-// 6. Product description
-// ------------------------------------
+// ------------------------------------------
+// 5. Product description
+// ------------------------------------------
 
 const description =
   product.smallDesc?.trim() ||
   product.desc?.trim();
 
-// ------------------------------------
-// 7. Organization reference
-// ------------------------------------
+// ------------------------------------------
+// 6. Organization reference
+// ------------------------------------------
 
 const organizationId =
   "https://jaishreeequipmentdairy.co.in/#organization";
 
-// ------------------------------------
-// 8. Build Product JSON-LD
-// ------------------------------------
+// ------------------------------------------
+// 7. Build Product JSON-LD
+// ------------------------------------------
 
-const productSchema = {
+const productSchema: Record<string, any> = {
   "@context": "https://schema.org",
   "@type": "Product",
 
@@ -124,49 +99,74 @@ const productSchema = {
 
   name: product.name,
   url: normalizedCanonicalUrl,
-
-  ...(description && {
-    description,
-  }),
-
-  ...(images.length > 0 && {
-    image: images,
-  }),
-
-  ...(brand && {
-    brand: {
-      "@type": "Brand",
-      name: brand,
-    },
-  }),
-
-  // Add Offer only when a genuine price exists.
-  ...(hasValidPrice && {
-    offers: {
-      "@type": "Offer",
-
-      url: normalizedCanonicalUrl,
-
-      priceCurrency: "INR",
-      price: parsedPrice,
-
-      ...(availability && {
-        availability,
-      }),
-
-      itemCondition:
-        "https://schema.org/NewCondition",
-
-      seller: {
-        "@id": organizationId,
-      },
-    },
-  }),
 };
 
-// ------------------------------------
-// 9. Safely serialize JSON-LD
-// ------------------------------------
+// ------------------------------------------
+// 8. Add product description
+// ------------------------------------------
+
+if (description) {
+  productSchema.description = description;
+}
+
+// ------------------------------------------
+// 9. Add product images
+// ------------------------------------------
+
+if (images.length > 0) {
+  productSchema.image = images;
+}
+
+// ------------------------------------------
+// 10. Add brand
+// ------------------------------------------
+
+if (brand) {
+  productSchema.brand = {
+    "@type": "Brand",
+    name: brand,
+  };
+}
+
+// ------------------------------------------
+// 11. Add Offer when actual price exists
+// ------------------------------------------
+
+if (hasValidPrice) {
+  productSchema.offers = {
+    "@type": "Offer",
+
+    url: normalizedCanonicalUrl,
+
+    priceCurrency: "INR",
+    price: parsedPrice,
+
+    // Actual business availability policy.
+    availability: "https://schema.org/PreOrder",
+
+    itemCondition:
+      "https://schema.org/NewCondition",
+
+    // No returns accepted.
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+
+      applicableCountry: "IN",
+
+      returnPolicyCategory:
+        "https://schema.org/MerchantReturnNotPermitted",
+    },
+
+    // Seller organization.
+    seller: {
+      "@id": organizationId,
+    },
+  };
+}
+
+// ------------------------------------------
+// 12. Safely serialize JSON-LD
+// ------------------------------------------
 
 const safeJsonLd = JSON.stringify(productSchema).replace(
   /</g,
