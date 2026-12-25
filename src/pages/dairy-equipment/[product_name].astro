@@ -2,7 +2,7 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/dairy-equipment/ProductDetail";
 import { creamSeparatorMachine } from "@/config/products";
-import ProductSchema from "@/components/seo/ProductSchema.astro";
+
 export function getStaticPaths() {
   return creamSeparatorMachine.map((product) => ({
     params: {
@@ -25,10 +25,6 @@ const productUrl =
   productUrl={`/dairy-equipment/${product.url}`}
   keywords={product.keywords || ""}
 >
-<ProductSchema
-    product={product}
-    canonicalUrl={product.url}
-  />
   <ProductDetail
     client:load
     productSlug={product.url}

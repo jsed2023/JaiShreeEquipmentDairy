@@ -2,7 +2,7 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/milk-testing-equipment/ProductDetail";
 import { MilkTestingEquipment } from "@/config/products";
-import ProductSchema from "@/components/seo/ProductSchema.astro";
+
 export function getStaticPaths() {
   return MilkTestingEquipment.map((product) => ({
     params: {
@@ -28,10 +28,7 @@ const productUrl =
   keywords={product.keywords || ""}
 
 >
-<ProductSchema
-    product={product}
-    canonicalUrl={product.url}
-  />
+
   <ProductDetail
     client:load
     productSlug={product.url}

@@ -2,7 +2,6 @@
 import ProductLayout from "@/layouts/ProductLayout.astro";
 import ProductDetail from "@/components/products/automatic-milk-collection-system/ProductDetail";
 import { automaticMilkCollectionSystem } from "@/config/products";
-import ProductSchema from "@/components/seo/ProductSchema.astro";
 export function getStaticPaths() {
   return automaticMilkCollectionSystem.map((product) => ({
     params: {
@@ -28,11 +27,6 @@ const productUrl =
   keywords={product.keywords || ""}
  
 >
-<ProductSchema
-    product={product}
-    canonicalUrl={product.url}
-  />
-
   <ProductDetail
     client:load
     productSlug={product.url}
