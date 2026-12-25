@@ -1,4 +1,3 @@
-
 ---
 interface ProductFeature {
   key: string;
@@ -16,6 +15,7 @@ interface ProductData {
   smallDesc?: string;
   desc?: string;
   price?: string | number;
+  availability?: string;
   images?: ProductImage[];
   features?: ProductFeature[];
 }
@@ -27,15 +27,68 @@ interface Props {
 
 const { product, canonicalUrl } = Astro.props;
 
-// Normalize canonical URL.
-const normalizedCanonicalUrl = canonicalUrl.replace(/\/+$/, "");
+// ------------------------------------
+// 1. Normalize canonical URL
+// ------------------------------------
 
-// Extract brand from product features.
+const normalizedCanonicalUrl = canonicalUrl
+  .trim()
+  .replace(/\/+$/, "");
+
+// ------------------------------------
+// 2. Extract product brand
+// ------------------------------------
+
 const brand = product.features
-  ?.find((feature) => feature.key.trim().toLowerCase() === "brand")
+  ?.find(
+    (feature) =>
+      feature.key.trim().toLowerCase() === "brand"
+  )
   ?.value?.trim();
 
-// Collect valid product image URLs.
+// ------------------------------------
+// 3. Validate product price
+// ------------------------------------
+
+const rawPrice = String(product.price ?? "").trim();
+
+const parsedPrice = Number(
+  rawPrice.replace(/,/g, "").replace(/[^\d.]/g, "")
+);
+
+const hasValidPrice =
+  rawPrice.length > 0 &&
+  Number.isFinite(parsedPrice) &&
+  parsedPrice > 0;
+
+// ------------------------------------
+// 4. Validate product availability
+// ------------------------------------
+
+const allowedAvailability = [
+  "InStock",
+  "OutOfStock",
+  "PreOrder",
+  "BackOrder",
+  "LimitedAvailability",
+  "Discontinued",
+  "SoldOut",
+];
+
+const requestedAvailability = product.availability
+  ?.trim()
+  .replace("https://schema.org/", "");
+
+const availability = allowedAvailability.includes(
+  requestedAvailability ?? ""
+)
+  ? `https://schema.org/${requestedAvailability}`
+  : undefined;
+
+// ------------------------------------
+// 5. Collect valid product images
+// ------------------------------------
+
 const images = (product.images ?? [])
   .map((image) => image.src?.trim())
   .filter(
@@ -43,10 +96,25 @@ const images = (product.images ?? [])
       typeof src === "string" && src.length > 0
   );
 
-// Product description.
-const description = product.smallDesc || product.desc;
+// ------------------------------------
+// 6. Product description
+// ------------------------------------
 
-// Build Product JSON-LD.
+const description =
+  product.smallDesc?.trim() ||
+  product.desc?.trim();
+
+// ------------------------------------
+// 7. Organization reference
+// ------------------------------------
+
+const organizationId =
+  "https://jaishreeequipmentdairy.co.in/#organization";
+
+// ------------------------------------
+// 8. Build Product JSON-LD
+// ------------------------------------
+
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -70,9 +138,215 @@ const productSchema = {
       name: brand,
     },
   }),
+
+  // Add Offer only when a genuine price exists.
+  ...(hasValidPrice && {
+    offers: {
+      "@type": "Offer",
+
+      url: normalizedCanonicalUrl,
+
+      priceCurrency: "INR",
+      price: parsedPrice,
+
+      ...(availability && {
+        availability,
+      }),
+
+      itemCondition:
+        "https://schema.org/NewCondition",
+
+      seller: {
+        "@id": organizationId,
+      },
+    },
+  }),
 };
 
-// Safely serialize JSON-LD.
+// ------------------------------------
+// 9. Safely serialize JSON-LD
+// ------------------------------------
+
+const safeJsonLd = JSON.stringify(productSchema).replace(
+  /</g,
+  "\\u003c"
+);
+---
+
+<script
+  type="application/ld+json"
+  set:html={safeJsonLd}
+/>
+
+---
+interface ProductFeature {
+  key: string;
+  value: string;
+}
+
+interface ProductImage {
+  src: string;
+  alt?: string;
+}
+
+interface ProductData {
+  name: string;
+  url: string;
+  smallDesc?: string;
+  desc?: string;
+  price?: string | number;
+  availability?: string;
+  images?: ProductImage[];
+  features?: ProductFeature[];
+}
+
+interface Props {
+  product: ProductData;
+  canonicalUrl: string;
+}
+
+const { product, canonicalUrl } = Astro.props;
+
+// ------------------------------------
+// 1. Normalize canonical URL
+// ------------------------------------
+
+const normalizedCanonicalUrl = canonicalUrl
+  .trim()
+  .replace(/\/+$/, "");
+
+// ------------------------------------
+// 2. Extract product brand
+// ------------------------------------
+
+const brand = product.features
+  ?.find(
+    (feature) =>
+      feature.key.trim().toLowerCase() === "brand"
+  )
+  ?.value?.trim();
+
+// ------------------------------------
+// 3. Validate product price
+// ------------------------------------
+
+const rawPrice = String(product.price ?? "").trim();
+
+const parsedPrice = Number(
+  rawPrice.replace(/,/g, "").replace(/[^\d.]/g, "")
+);
+
+const hasValidPrice =
+  rawPrice.length > 0 &&
+  Number.isFinite(parsedPrice) &&
+  parsedPrice > 0;
+
+// ------------------------------------
+// 4. Validate product availability
+// ------------------------------------
+
+const allowedAvailability = [
+  "InStock",
+  "OutOfStock",
+  "PreOrder",
+  "BackOrder",
+  "LimitedAvailability",
+  "Discontinued",
+  "SoldOut",
+];
+
+const requestedAvailability = product.availability
+  ?.trim()
+  .replace("https://schema.org/", "");
+
+const availability = allowedAvailability.includes(
+  requestedAvailability ?? ""
+)
+  ? `https://schema.org/${requestedAvailability}`
+  : undefined;
+
+// ------------------------------------
+// 5. Collect valid product images
+// ------------------------------------
+
+const images = (product.images ?? [])
+  .map((image) => image.src?.trim())
+  .filter(
+    (src): src is string =>
+      typeof src === "string" && src.length > 0
+  );
+
+// ------------------------------------
+// 6. Product description
+// ------------------------------------
+
+const description =
+  product.smallDesc?.trim() ||
+  product.desc?.trim();
+
+// ------------------------------------
+// 7. Organization reference
+// ------------------------------------
+
+const organizationId =
+  "https://jaishreeequipmentdairy.co.in/#organization";
+
+// ------------------------------------
+// 8. Build Product JSON-LD
+// ------------------------------------
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+
+  "@id": `${normalizedCanonicalUrl}#product`,
+
+  name: product.name,
+  url: normalizedCanonicalUrl,
+
+  ...(description && {
+    description,
+  }),
+
+  ...(images.length > 0 && {
+    image: images,
+  }),
+
+  ...(brand && {
+    brand: {
+      "@type": "Brand",
+      name: brand,
+    },
+  }),
+
+  // Add Offer only when a genuine price exists.
+  ...(hasValidPrice && {
+    offers: {
+      "@type": "Offer",
+
+      url: normalizedCanonicalUrl,
+
+      priceCurrency: "INR",
+      price: parsedPrice,
+
+      ...(availability && {
+        availability,
+      }),
+
+      itemCondition:
+        "https://schema.org/NewCondition",
+
+      seller: {
+        "@id": organizationId,
+      },
+    },
+  }),
+};
+
+// ------------------------------------
+// 9. Safely serialize JSON-LD
+// ------------------------------------
+
 const safeJsonLd = JSON.stringify(productSchema).replace(
   /</g,
   "\\u003c"
