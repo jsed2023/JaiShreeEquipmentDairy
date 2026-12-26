@@ -1,19 +1,37 @@
 
 <div
-  class="flex min-h-[40vh] flex-col items-center justify-center gap-4"
+  id="page-loading"
+  class="pointer-events-none fixed bottom-5 right-5 z-9999 flex items-center gap-3 rounded-xl border border-gray-200 bg-white/95 px-4 py-3 opacity-100 shadow-lg transition-opacity duration-300 dark:border-gray-700 dark:bg-gray-900/95"
   role="status"
   aria-live="polite"
 >
   <div
-    class="h-12 w-12 animate-spin rounded-full border-4 border-gray-300 border-t-sky-600"
+    class="h-5 w-5 animate-spin rounded-full border-[3px] border-gray-300 border-t-sky-600"
     aria-hidden="true"
   ></div>
 
-  <p class="text-base font-medium text-gray-600 dark:text-gray-300">
+  <span class="text-sm font-medium text-gray-700 dark:text-gray-200">
     Loading...
-  </p>
+  </span>
 
   <span class="sr-only">
     Please wait, content is loading.
   </span>
 </div>
+
+<script>
+  const loader = document.getElementById("page-loading");
+
+  if (loader) {
+    const hideLoader = () => {
+      loader.classList.add("opacity-0");
+      window.setTimeout(() => loader.remove(), 300);
+    };
+
+    if (document.readyState === "complete") {
+      hideLoader();
+    } else {
+      window.addEventListener("load", hideLoader, { once: true });
+    }
+  }
+</script>
