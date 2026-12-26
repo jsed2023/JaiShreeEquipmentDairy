@@ -4,19 +4,16 @@ import { cld, cldSrcSet } from "@/utils/cloudinary";
 import GalleryCarousel from "@/components/GalleryCarousel.astro";
 import { Image } from "@/components/Image";
 import Hero from "../components/Hero.astro";
-const HERO_IMAGE = "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261119/jai_shree_equipment_dairy.webp";
+
+const HERO_IMAGE =
+  "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261119/jai_shree_equipment_dairy.webp";
 
 const seoContent = [
   "Jai Shree Equipment Dairy is a trusted supplier of milk analyzer machines and dairy equipment in Sri Ganganagar, Rajasthan. Established in 2020, our company provides advanced dairy machines and reliable repair services for dairy farmers and milk collection centers.",
-
   "Milk analyzer machines are essential for modern dairy operations because they help measure important milk parameters such as FAT, SNF, density, protein, and added water. Accurate milk testing ensures fair payment systems and improves milk quality standards.",
-
   "Our product range includes Advance Milk Analyzer, Advance Milk Analyzer Plus, Advance Milk Analyzer Max, Ekomilk Ultra Milk Analyzer, Milk Data Processing Units (DPU), Cream Separator Machines, Ultrasonic Milk Stirrers, and Digital Weighing Scales.",
-
   "These dairy machines are designed to improve efficiency, accuracy, and productivity in milk collection centers and dairy farms. With modern dairy automation solutions, milk collection operators can manage milk testing and record keeping digitally.",
-
   "Jai Shree Equipment Dairy proudly serves dairy farmers and dairy businesses across Sri Ganganagar, Bikaner, Hanumangarh, Anupgarh, Raisinghnagar, Suratgarh, Gharsana, Padampur, and nearby regions of Rajasthan.",
-
   "Whether you are starting a new dairy farm or upgrading an existing milk collection center, our dairy equipment solutions help improve milk testing accuracy, dairy automation, and operational efficiency.",
 ];
 
@@ -24,22 +21,18 @@ const repairItems = [
   {
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261029/Milk_Analyzer_PCB__Motherboard__Front.webp",
     label: "Ekomilk PCB",
-    alt: "Ekomilk Milk Analyzer PCB Motherboard Front View",
   },
   {
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797264637/Ekomilk_Sensor.webp",
     label: "Ekomilk Sensor",
-    alt: "Ekomilk Milk Analyzer Sensor Replacement Spare Part",
   },
   {
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797264637/Ekomilk_LCD_Display.webp",
     label: "Ekomilk Display",
-    alt: "Ekomilk Milk Analyzer LCD Display Replacement Part",
   },
   {
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261025/Ekomilk_Spare_Parts.webp",
     label: "Ekomilk Spare Part",
-    alt: "Ekomilk Milk Analyzer Spare Parts and Replacement Components",
   },
 ];
 
@@ -48,49 +41,41 @@ const products = [
     href: "/milk-analyzer-machines/ekomilk-ultra-analyzer",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261027/Ekomilk_Ultra_Analyzer_Mb.webp",
     label: "Ekomilk Ultra Analyzer Mb",
-    alt: "Ekomilk Ultra Milk Analyzer Machine for Milk Quality Testing",
   },
   {
     href: "/milk-analyzer-machines/advance-milk-analyzer",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261019/Advance_Milk_Analyzer.webp",
     label: "Advance Milk Analyzer",
-    alt: "Advanced Milk Analyzer Machine for Dairy Milk Testing",
   },
   {
     href: "/automatic-milk-collection-system/milk-collection-unit",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261024/DPU_Milk_collection_unit_DAIRY_KHATA.webp",
     label: "DPU Milk Collection Unit (Dairy Khata)",
-    alt: "DPU Automatic Milk Collection Unit with Dairy Khata System",
   },
   {
     href: "/automatic-milk-collection-system/weingh-scale",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261022/Dairy_Weighing_Machine_300kg_.webp",
     label: "Dairy Weighing Machine 300kg",
-    alt: "300kg Digital Dairy Weighing Machine for Milk Collection",
   },
   {
     href: "/milk-analyzer-machines/advance-milk-bond-machine",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261020/Advance_Milk_Bond_Machine.webp",
     label: "Advance Milk Bond Machine",
-    alt: "Advance Milk Bond Machine for Dairy Milk Testing",
   },
   {
     href: "/automatic-milk-collection-system/ultrasonic-milk-stirrer",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261023/Digital_Ultrasonic_Milk_Stirrer.webp",
     label: "Ultrasonic Milk Stirrer: KREI",
-    alt: "KREI Digital Ultrasonic Milk Stirrer for Automatic Milk Collection",
   },
   {
     href: "/dairy-equipment/paras-milk-cream-separator-aed-165-lph",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261029/Paras_Milk_Cream_Separator_AED_165_LHP.webp",
     label: "Paras Milk Cream Separator",
-    alt: "Paras AED 165 LPH Milk Cream Separator Machine for Dairy Use",
   },
   {
     href: "/dairy-equipment/cream-separator-machine-8-ae-90-lph",
     src: "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261022/CREAM_SEPARATOR_MACHINE_8_AE_90_LPH.webp",
     label: "Paras Milk Cream Separator 90LPH",
-    alt: "Paras 90 LPH Milk Cream Separator Machine for Dairy Processing",
   },
 ];
 
@@ -101,115 +86,112 @@ const imageSizes =
 ---
 
 <MainLayout ogImage={cld(HERO_IMAGE)}>
-  <main id="main-content">
-<Hero />
-    <!-- ================= HERO BANNER ================= -->
+  <div class="homepage space-y-10 pb-10">
+    <Hero />
 
-    <section id="hero-banner-section" class="mt-4 w-full px-3">
-      <img
-        src={cld(HERO_IMAGE, {
-          width: 1200,
-          quality: "auto",
-          format: "auto",
-          crop: "fill",
-        })}
-        srcset={cldSrcSet(HERO_IMAGE, [480, 640, 768, 960, 1200], {
-          quality: "auto",
-          format: "auto",
-          crop: "fill",
-        })}
-        sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1024px) calc(100vw - 24px), 960px"
-        alt="Jai Shree Equipment Dairy Banner"
-        width="1200"
-        height="450"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="mx-auto block h-auto w-full max-w-5xl rounded-lg"
-      />
+    <!-- HERO BANNER -->
+    <section id="hero-banner-section" class="px-3 pt-2">
+      <div class="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-900/5">
+        <img
+          src={cld(HERO_IMAGE, {
+            width: 1200,
+            quality: "auto",
+            format: "auto",
+            crop: "fill",
+          })}
+          srcset={cldSrcSet(HERO_IMAGE, [480, 640, 768, 960, 1200], {
+            quality: "auto",
+            format: "auto",
+            crop: "fill",
+          })}
+          sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1024px) calc(100vw - 24px), 960px"
+          alt="Jai Shree Equipment Dairy Banner"
+          width="1200"
+          height="450"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="block h-auto w-full rounded-xl"
+        />
+      </div>
     </section>
 
-    <!-- ================= HERO WELCOME ================= -->
+    <!-- HERO WELCOME -->
+    <section class="rounded-2xl border border-slate-200 bg-white px-4 py-8 shadow-sm sm:px-7 md:py-10">
+      <div class="mx-auto max-w-5xl space-y-5">
+        <div class="text-center">
+          <span class="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-800">
+            Dairy Equipment &amp; Technology
+          </span>
 
-    <section class="my-10 bg-gray-100 py-6 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50">
+          <h1 class="animate-title-gradient bg-clip-text text-2xl font-extrabold leading-tight text-transparent sm:text-3xl md:text-4xl">
+            Milk Analyzer Machine Supplier in Rajasthan, India
+          </h1>
 
-      <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
-        <h1 class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl">
-          Milk Analyzer Machine Supplier in Rajasthan, India
-        </h1>
-      </div>
+          <div class="mx-auto mt-4 h-1 w-20 rounded-full bg-blue-700"></div>
 
-      <section id="hero-welcome-section" class="flex flex-col gap-6">
-
-        <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
-          <h2 class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl">
+          <h2 class="mt-5 text-lg font-bold leading-snug text-slate-800 sm:text-xl md:text-2xl">
             Trusted Milk Fat Testing Machine Supplier in Sri Ganganagar,
             Rajasthan
           </h2>
         </div>
 
-        <p class="px-2 text-stone-700 dark:text-gray-400">
-          <strong>JAI SHREE EQUIPMENT DAIRY</strong>
-          {" "}, established in <strong>2020</strong>
-          {", "}is a trusted supplier and service provider of
-          <strong> dairy milk analyzer machines</strong>
-          {" "}in Sri Ganganagar, Rajasthan. We specialize in providing
-          high-quality dairy equipment and reliable repair services to support
-          dairy farmers and milk collection centers.
-
-          {" "}Our product range includes
-          <strong>
-            {" "}Milk Fat Testing Machine, Milk Analyzer Machines, Ekomilk Ultra,
-            Milk Collection Units, Advance Milk Analyzer Max, Advance Milk
-            Analyzer Plus, Milk Analyzer Advance, Milk Cream Separators, and
-            Digital Weighing Scales
-          </strong>
-          {", "}designed to improve milk testing accuracy and dairy automation.
-
-          {" "}We proudly serve dairy farmers across
-          <strong>
-            {" "}Bikaner, Hanumangarh, Nearby Areas Of Rajasthan
-          </strong>
-          {". "}Our commitment to quality, technical expertise, and customer
-          satisfaction makes <strong>JAI SHREE EQUIPMENT DAIRY</strong>
-          {" "}a reliable partner for improving efficiency and maintaining high
-          standards in dairy production.
-        </p>
-
-      </section>
+        <div class="rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-700 sm:p-6 sm:text-base">
+          <p>
+            <strong>JAI SHREE EQUIPMENT DAIRY</strong>
+            {", "}established in <strong>2020</strong>
+            {", "}is a trusted supplier and service provider of
+            <strong> dairy milk analyzer machines</strong> in Sri Ganganagar,
+            Rajasthan. We specialize in providing high-quality dairy equipment
+            and reliable repair services to support dairy farmers and milk
+            collection centers. Our product range includes
+            <strong>
+              {" "}
+              Milk Fat Testing Machine, Milk Analyzer Machines, Ekomilk Ultra,
+              Milk Collection Units, Advance Milk Analyzer Max, Advance Milk
+              Analyzer Plus, Milk Analyzer Advance, Milk Cream Separators, and
+              Digital Weighing Scales
+            </strong>
+            {", "}designed to improve milk testing accuracy and dairy
+            automation. We proudly serve dairy farmers across
+            <strong> Bikaner, Hanumangarh, Nearby Areas Of Rajasthan</strong>
+            {". "}Our commitment to quality, technical expertise, and customer
+            satisfaction makes <strong>JAI SHREE EQUIPMENT DAIRY</strong> a
+            reliable partner for improving efficiency and maintaining high
+            standards in dairy production.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- ================= EQUIPMENT REPAIR ================= -->
+    <!-- EQUIPMENT REPAIR -->
+    <section id="hero-equipment-repair-section" class="space-y-6">
+      <div class="rounded-2xl bg-[#102a43] px-5 py-8 text-white sm:px-8 md:py-10">
+        <div class="mx-auto max-w-5xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">
+            Sales, Service &amp; Support
+          </span>
 
-    <section id="hero-equipment-repair-section" class="flex flex-col gap-y-4">
-
-      <div class="bg-gray-100 py-8 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50">
-
-        <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
-          <h2 class="animate-title-gradient mx-auto mb-6 w-11/12 rounded-lg bg-[rgb(244,244,245)] bg-clip-text py-1 text-center text-lg font-bold text-transparent dark:bg-[#27272a] md:w-6/12 md:text-2xl">
+          <h2 class="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl">
             Milk Analyzer Machines Sales And Expert Repair
           </h2>
+
+          <div class="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-400"></div>
+
+          <p class="mx-auto mt-5 max-w-3xl text-sm leading-7 text-blue-100 sm:text-base">
+            At <strong>JAI SHREE EQUIPMENT DAIRY</strong>
+            {", "}we supply high-quality milk analyzer machines and provide
+            expert repair services including PCB repair, sensor repair, display
+            repair, and spare parts sale. Our experienced technicians ensure
+            your dairy machines operate efficiently.
+          </p>
         </div>
-
-        <p class="px-2 text-stone-700 dark:text-gray-400">
-          At <strong>JAI SHREE EQUIPMENT DAIRY</strong>
-          {", "}we supply high-quality milk analyzer machines and provide expert
-          repair services including PCB repair, sensor repair, display repair,
-          and spare parts sale.
-
-          {" "}Our experienced technicians ensure your dairy machines operate
-          efficiently.
-        </p>
-
       </div>
 
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-
         {repairItems.map((item) => (
-          <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 font-bold dark:bg-[#27272a]">
-
-            <div class="relative flex aspect-square w-full overflow-hidden">
-
+          <figure class="group flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5">
+            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-2">
               <Image
                 src={cld(item.src, {
                   width: 400,
@@ -224,72 +206,66 @@ const imageSizes =
                   crop: "fit",
                 })}
                 alt={item.label}
-                alt={item.alt}
                 width={400}
                 height={400}
                 loading="lazy"
                 decoding="async"
                 sizes={imageSizes}
-                className="max-h-full max-w-full object-contain"
+                className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
               />
-
             </div>
 
-            <figcaption>{item.label}</figcaption>
-
+            <figcaption class="text-center text-sm font-bold text-slate-800 sm:text-base">
+              {item.label}
+            </figcaption>
           </figure>
         ))}
-
       </div>
     </section>
 
-    <!-- ================= OUR PRODUCTS ================= -->
+    <!-- OUR PRODUCTS -->
+    <section id="hero-our-product-section" class="space-y-6">
+      <div class="rounded-2xl border border-slate-200 bg-white px-4 py-8 sm:px-7">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            Explore Our Range
+          </span>
 
-    <section id="hero-our-product-section">
-
-      <section class="my-10 bg-gray-100 py-6 text-gray-900 dark:bg-[#1f1f22] dark:text-gray-50">
-
-        <div class="mt-4 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
-          <h2 class="animate-title-gradient mx-auto mb-6 w-11/12 rounded-lg bg-[rgb(244,244,245)] bg-clip-text py-1 text-center text-lg font-bold text-transparent dark:bg-[#27272a] sm:w-6/12 md:text-2xl">
-            OUR PRODUCTS
+          <h2 class="mt-2 text-2xl font-extrabold text-[#102a43] sm:text-3xl">
+            Our Products
           </h2>
+
+          <div class="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-700"></div>
         </div>
 
-        <p class="px-2 text-stone-700 dark:text-gray-400">
+        <p class="mx-auto mt-5 max-w-5xl text-sm leading-7 text-slate-600 sm:text-base">
           We are a trusted supplier of
           <strong> Milk Analyzer Machines and Dairy Equipment</strong>
           {", "}providing professional repair and maintenance services for dairy
-          farms and milk collection centers.
-
-          {" "}Our product range includes
+          farms and milk collection centers. Our product range includes
           <strong>
-            {" "}Milk Analyzer Machines, Milk Collection Units (DPU), Milk Fat
+            {" "}
+            Milk Analyzer Machines, Milk Collection Units (DPU), Milk Fat
             Testing Machines, Cream Separator Machines, and Digital Weighing
             Scales
           </strong>
           {". "}We provide reliable dairy equipment and solutions designed to
           improve milk testing accuracy, operational efficiency, and
-          productivity.
-
-          {" "}Choose JAI SHREE EQUIPMENT DAIRY for dependable dairy equipment,
-          professional service, and reliable support.
+          productivity. Choose JAI SHREE EQUIPMENT DAIRY for dependable dairy
+          equipment, professional service, and reliable support.
         </p>
+      </div>
 
-      </section>
-
-      <div class="grid grid-cols-2 justify-items-center gap-6 md:grid-cols-4">
-
+      <div class="grid grid-cols-2 justify-items-center gap-4 sm:gap-5 md:grid-cols-4">
         {products.map((item) => (
-          <figure class="flex w-full flex-col items-center gap-2 rounded-md bg-gray-100 p-4 dark:bg-[#27272a]">
-
+          <figure class="group flex w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
             <a
               href={item.href}
               data-product={item.label}
-              class="block w-full"
+              class="block w-full p-3 sm:p-4"
+              aria-label={`View ${item.label}`}
             >
-
-              <div class="relative flex aspect-square w-full items-center justify-center overflow-hidden">
-
+              <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-2">
                 <Image
                   src={cld(item.src, {
                     width: 400,
@@ -304,77 +280,83 @@ const imageSizes =
                     crop: "fit",
                   })}
                   alt={item.label}
-                  alt={item.alt}
                   width={400}
                   height={400}
                   loading="lazy"
                   decoding="async"
                   sizes={imageSizes}
-                  className="max-h-full max-w-full object-contain"
+                  className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-
               </div>
-
             </a>
 
-            <figcaption>{item.label}</figcaption>
-
+            <figcaption class="mt-auto min-h-14 border-t border-slate-100 px-2 py-3 text-center text-xs font-bold leading-snug text-slate-800 sm:px-3 sm:text-sm">
+              {item.label}
+            </figcaption>
           </figure>
         ))}
-
       </div>
     </section>
 
-    <!-- ================= GALLERY ================= -->
-
-    <section class="py-8">
+    <!-- GALLERY -->
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white py-8">
       <GalleryCarousel />
     </section>
 
-    <!-- ================= SEO CONTENT ================= -->
+    <!-- SEO CONTENT -->
+    <section class="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-9 sm:px-8 md:py-10">
+      <div class="mx-auto max-w-5xl space-y-5 text-slate-700">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            About Our Solutions
+          </span>
 
-    <section class="my-10 bg-gray-100 py-10 dark:bg-[#1f1f22]">
+          <h2 class="mt-2 text-2xl font-extrabold text-[#102a43] sm:text-3xl">
+            Dairy Equipment &amp; Milk Analyzer Machines in Rajasthan
+          </h2>
 
-      <div class="mx-auto max-w-6xl space-y-6 px-4 text-stone-700 dark:text-gray-300">
+          <div class="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-700"></div>
+        </div>
 
-        <h2 class="text-center text-2xl font-bold md:text-3xl">
-          Dairy Equipment &amp; Milk Analyzer Machines in Rajasthan
-        </h2>
-
-        {seoContent.map((text) => <p>{text}</p>)}
-
+        <div class="space-y-4 text-sm leading-7 sm:text-base">
+          {seoContent.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
       </div>
     </section>
 
-    <!-- ================= KREI AUTHORIZED PARTNER ================= -->
-
+    <!-- KREI AUTHORIZED PARTNER -->
     <section
       id="krei-logo-strip"
-      class="bg-[rgb(244,244,245)] py-8 dark:bg-[#1f1f22]"
+      class="overflow-hidden rounded-2xl border border-blue-100 bg-white px-4 py-9 shadow-sm sm:px-7"
     >
+      <div class="flex flex-col items-center gap-7">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            Our Business Partnership
+          </span>
 
-      <div class="flex flex-col items-center gap-8">
-
-        <div class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
-
-          <h3 class="animate-title-gradient bg-clip-text text-center text-xl font-bold text-transparent md:text-2xl lg:text-3xl">
+          <h2 class="mt-2 text-xl font-extrabold text-[#102a43] sm:text-2xl md:text-3xl">
             Trusted &amp; Authorized Partner of K R Electronics Industries
-          </h3>
+          </h2>
 
+          <div class="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-700"></div>
         </div>
 
         <!-- Logo + Badge -->
-
         <div class="flex flex-col items-center gap-3">
-
           <img
-            src={cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261028/K_R_Electronics_Industries_Log.webp", {
-              width: 600,
-              height: 100,
-              crop: "fit",
-              quality: "auto",
-              format: "auto",
-            })}
+            src={cld(
+              "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261028/K_R_Electronics_Industries_Log.webp",
+              {
+                width: 600,
+                height: 100,
+                crop: "fit",
+                quality: "auto",
+                format: "auto",
+              },
+            )}
             alt="K R Electronics Industries Logo"
             width="600"
             height="100"
@@ -384,92 +366,76 @@ const imageSizes =
             class="h-auto w-50 object-contain"
           />
 
-          <span class="animate-title-gradient rounded-full bg-green-600 px-4 py-1 text-sm font-semibold text-transparent shadow-md md:text-base">
+          <span class="rounded-full bg-blue-700 px-5 py-2 text-sm font-bold text-white shadow-sm">
             Authorized Distributor
           </span>
-
         </div>
 
         <!-- Description -->
-
-        <div class="mt-4 max-h-100 space-y-3 rounded-lg border p-4 text-sm text-stone-600 sm:text-base dark:text-white/90">
-
-          <p class="max-w-5xl px-6 text-center text-base leading-relaxed text-stone-700 md:text-lg lg:text-xl dark:text-gray-300">
-
-            <strong>JAI SHREE EQUIPMENT DAIRY</strong>
-            {" "}is an
+        <div class="w-full max-w-5xl rounded-xl bg-slate-50 p-5 text-center sm:p-7">
+          <p class="text-sm leading-7 text-slate-700 sm:text-base md:text-lg">
+            <strong>JAI SHREE EQUIPMENT DAIRY</strong> is an
             <strong>
-              {" "}Authorized Distributor of K R Electronics Industries (Brand:
+              {" "}
+              Authorized Distributor of K R Electronics Industries (Brand:
               Advance Milk Analyzers) for the Bikaner Division
             </strong>
             {", "}supplying genuine products, original spare parts, and
             manufacturer-supported solutions.
-
           </p>
-
         </div>
 
         <!-- Trust Icons -->
-
-        <div class="animate-title-gradient mt-4 flex flex-wrap justify-center gap-8 bg-clip-text text-transparent">
-
+        <div class="grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3">
           <!-- Genuine Products -->
-
-          <div class="flex flex-col items-center gap-2">
-
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-5 text-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
-              class="h-12 w-12 text-green-600"
+              class="h-11 w-11 text-green-600"
               aria-hidden="true"
             >
               <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"></path>
               <path d="M9 12l2 2 4-4"></path>
             </svg>
 
-            <span class="text-sm font-medium md:text-base">
+            <span class="text-sm font-bold text-slate-800">
               Genuine Products
             </span>
-
           </div>
 
           <!-- Warranty -->
-
-          <div class="flex flex-col items-center gap-2">
-
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-5 text-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
-              class="h-12 w-12 text-blue-600"
+              class="h-11 w-11 text-blue-600"
               aria-hidden="true"
             >
               <circle cx="12" cy="8" r="6"></circle>
               <path d="M9 14v8l3-2 3 2v-8"></path>
             </svg>
 
-            <span class="text-sm font-medium md:text-base">
+            <span class="text-sm font-bold text-slate-800">
               Manufacturer Warranty
             </span>
-
           </div>
 
           <!-- Technical Support -->
-
-          <div class="flex flex-col items-center gap-2">
-
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 p-5 text-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
-              class="h-12 w-12 text-purple-600 transition-transform duration-300 hover:scale-110"
+              class="h-11 w-11 text-purple-600"
               aria-hidden="true"
             >
               <path d="M4 12a8 8 0 0 1 16 0"></path>
@@ -478,16 +444,12 @@ const imageSizes =
               <path d="M17 19c0 1.5-1.5 3-4 3"></path>
             </svg>
 
-            <span class="text-sm font-medium md:text-base">
+            <span class="text-sm font-bold text-slate-800">
               Technical Support
             </span>
-
           </div>
-
         </div>
-
       </div>
     </section>
-
-  </main>
+  </div>
 </MainLayout>

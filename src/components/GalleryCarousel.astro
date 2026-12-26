@@ -47,7 +47,7 @@ const imageData = [
 const IMAGE_WIDTH = 420;
 const IMAGE_HEIGHT = 340;
 
-const imageWidths = [420, 640, 840, 1080];
+const imageWidths = [320, 420, 640, 840];
 
 const imageOptions = {
   height: IMAGE_HEIGHT,
@@ -55,7 +55,6 @@ const imageOptions = {
   quality: "auto" as const,
   format: "auto" as const,
   background: "white",
-  trim: 10,
 };
 
 const images = imageData.map((item) => ({
@@ -98,12 +97,13 @@ const images = imageData.map((item) => ({
                 <img
                   src={image.src}
                   srcset={image.srcSet}
-                  sizes="320px"
+                  sizes="(max-width: 640px) 320px, 320px"
                   alt={image.alt}
                   width={IMAGE_WIDTH}
                   height={IMAGE_HEIGHT}
                   loading="lazy"
                   decoding="async"
+                  fetchpriority="low"
                   class="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
                 />
               </div>
@@ -121,3 +121,12 @@ const images = imageData.map((item) => ({
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+</style>
