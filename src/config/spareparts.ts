@@ -321,7 +321,7 @@ export const spareParts: SparePart[] = [
     url: "milk-analyzer-syringes-beakers-plungers",
     name: "Milk Analyzer Syringes, Beakers & Plungers",
     sku: "MAC-005",
-    price: "₹140 / Piece",
+    price: "₹,140",
     category: "Milk Analyzer Consumables",
     stockStatus: "In Stock",
     warranty: "No Warranty",
@@ -434,7 +434,7 @@ export const spareParts: SparePart[] = [
       // Commercial & Purchasing Variants
       "ekomilk daily cleaning solution price",
       "buy ekomilk daily cleaner online",
-      "daily milk analyzer cleaning liquid 500ml",
+      "daily milk analyzer cleaning liquid 200ml",
       "ekomilk daily and weekly cleaning solution combo",
       "milk analyzer cleaning consumables",
     ],
@@ -931,7 +931,7 @@ export const spareParts: SparePart[] = [
 
       // Material & Construction Types
       "abs plastic milk analyzer body",
-      "stainless steel milk analyzer cabinet",
+      " plastic body milk analyzer cabinet",
       "ekomilk outer body case",
       "milk testing machine plastic casing",
 
@@ -1079,7 +1079,7 @@ export const spareParts: SparePart[] = [
 
     keywords: [
       "milk analyzer v22 pcb board",
-      "latest version pcb-v22",
+      "latest version pcb ",
       "advance milk ultra v22 pcb",
       "milk analyzer latest version pcb board",
       "all milk analyzer machine ultra pcb",
@@ -1209,7 +1209,7 @@ export const spareParts: SparePart[] = [
       ProductType: "Ultrasonic Milk Analyzer Sensor",
       Compatibility: "Lactoscan S / SA / SL30 / LS30 / MCC",
       Technology: "Ultrasonic Transducer / Wave Propagation",
-      Accuracy: "Laboratory Grade Precision (±0.06% Fat)",
+      Accuracy: "Laboratory Grade Precision",
       Weight: "220 g",
       OperatingVoltage: "12V DC",
       Condition: "New",
@@ -1259,7 +1259,7 @@ export const spareParts: SparePart[] = [
       "milk analyzer cleaning kit",
     ],
 
-    metaTitle: "Lactoscan Milk Analyze Cleaning Solution",
+    metaTitle: "Lactoscan Milk Analyzer Cleaning Solution",
 
     metaDescription:
       "Lactoscan Milk Analyzer Cleaning Solution  for deep cleaning and maintenance of milk analyzer machines.",
