@@ -2,9 +2,16 @@
 import MilestonesLayout from "@/layouts/MilestonesLayout.astro";
 import { cld } from "@/utils/cloudinary";
 
-const milestonesImage = cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261100/Milestones_Journey.webp");
+const milestonesImage = cld(
+  "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261100/Milestones_Journey.webp"
+);
 
-const milestones = [
+const startYear = 2020;
+const currentYear = new Date().getFullYear();
+const yearsOfExperience = Math.max(1, currentYear - startYear);
+
+// Manually added milestones (naye saal ka custom text yahan add karte rahein)
+const baseMilestones = [
   {
     year: "2020",
     title: "Company Founded",
@@ -49,8 +56,21 @@ const milestones = [
   },
 ];
 
+// Automatic future years filler (e.g., 2027, 2028... apne aap add honge)
+const milestones = [...baseMilestones];
+const lastRecordedYear = Number(milestones[milestones.length - 1]?.year ?? startYear);
+
+for (let y = lastRecordedYear + 1; y <= currentYear; y++) {
+  milestones.push({
+    year: String(y),
+    title: "Growing Strong",
+    desc: "Continuing our commitment to reliable dairy equipment and service across Rajasthan.",
+    icon: "🏆",
+  });
+}
+
 const stats = [
-  { value: 6, suffix: "+", label: "Years of Experience", icon: "🗓️" },
+  { value: yearsOfExperience, suffix: "+", label: "Years of Experience", icon: "🗓️" },
   { value: 500, suffix: "+", label: "Products Installed", icon: "🛠️" },
   { value: 50, suffix: "+", label: "Spare Parts", icon: "🔩" },
   { value: 3000, suffix: "+", label: "Happy Clients", icon: "😊" },
