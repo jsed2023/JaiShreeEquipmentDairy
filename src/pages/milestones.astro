@@ -2,15 +2,9 @@
 import MilestonesLayout from "@/layouts/MilestonesLayout.astro";
 import { cld } from "@/utils/cloudinary";
 
-const milestonesImage = cld(
-  "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261100/Milestones_Journey.webp",
-);
+const milestonesImage = cld("https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261100/Milestones_Journey.webp");
 
-const startYear = 2020;
-const currentYear = new Date().getFullYear();
-const yearsOfExperience = Math.max(1, currentYear - startYear);
-
-const baseMilestones = [
+const milestones = [
   {
     year: "2020",
     title: "Company Founded",
@@ -55,28 +49,8 @@ const baseMilestones = [
   },
 ];
 
-const milestones = [...baseMilestones];
-const lastRecordedYear = Number(
-  milestones[milestones.length - 1]?.year ?? startYear,
-);
-
-for (let y = lastRecordedYear + 1; y <= currentYear; y++) {
-  milestones.push({
-    year: String(y),
-    title: "Growing Strong",
-    desc: "Continuing our commitment to reliable dairy equipment and service across Rajasthan.",
-    icon: "🏆",
-  });
-}
-
 const stats = [
-  {
-    value: yearsOfExperience,
-    suffix: "+",
-    label: "Years of Experience",
-    icon: "📅",
-    isExperience: true,
-  },
+  { value: 6, suffix: "+", label: "Years of Experience", icon: "📅" },
   { value: 500, suffix: "+", label: "Products Installed", icon: "🛠️" },
   { value: 50, suffix: "+", label: "Spare Parts", icon: "🔩" },
   { value: 3000, suffix: "+", label: "Happy Clients", icon: "😊" },
@@ -178,18 +152,14 @@ const installations = [
     <section class="px-4 py-12">
       <div class="mx-auto max-w-6xl">
         <div class="mb-14 text-center">
-          <span
-            class="text-sm font-bold uppercase tracking-[0.3em] text-purple-400"
-            data-timeline-range
-            data-start-year={startYear}
-          >
-            {startYear} — {currentYear}
+          <span class="text-sm font-bold uppercase tracking-[0.3em]">
+            2020 — 2026
           </span>
-          <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
+          <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">
             Our Growth Timeline
           </h2>
 
-          <p class="mt-3 text-xl font-bold text-purple-100/90 sm:text-2xl">
+          <p class="mt-3 text-3xl font-extrabold sm:text-2xl">
             Har saal ek nayi achievement aur dairy industry mein aage badhne ka
             ek naya kadam.
           </p>
@@ -208,11 +178,10 @@ const installations = [
           >
           </div>
 
-          <div class="space-y-10 md:space-y-14" data-timeline-list>
+          <div class="space-y-10 md:space-y-14">
             {
               milestones.map((item, index) => (
                 <div
-                  data-year={item.year}
                   class={`relative flex items-start md:items-center ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
                 >
                   <div
@@ -233,7 +202,7 @@ const installations = [
                     </article>
                   </div>
 
-                  <div class="absolute left-0 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-[#080512] bg-linear-to-br from-purple-500 to-fuchsia-600 text-xl shadow-lg shadow-purple-500/30 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
+                  <div class="absolute left-0 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-[#080512] bg-linear-to-brrom-purple-500 to-fuchsia-600 text-xl shadow-lg shadow-purple-500/30 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
                     {item.icon}
                   </div>
 
@@ -268,13 +237,7 @@ const installations = [
                 <div class="text-3xl">{stat.icon}</div>
 
                 <div class="mt-4 text-3xl font-extrabold text-purple-300 sm:text-4xl">
-                  <span
-                    data-count={stat.value}
-                    data-experience={stat.isExperience ? "true" : undefined}
-                    data-start-year={stat.isExperience ? startYear : undefined}
-                  >
-                    0
-                  </span>
+                  <span data-count={stat.value}>0</span>
                   {stat.suffix}
                 </div>
 
@@ -293,16 +256,16 @@ const installations = [
       <div class="mx-auto max-w-7xl">
         <div class="mb-12 text-center">
           <span
-            class="text-sm font-bold uppercase tracking-[0.3em] text-purple-400"
+            class="text-sm font-bold uppercase tracking-[0.3em] text-purple-700"
           >
             Our Work
           </span>
 
-          <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
+          <h2 class="mt-3 text-3xl font-extrabold text-black sm:text-4xl">
             Our Product Installations
           </h2>
 
-          <p class="mx-auto mt-4 max-w-2xl text-purple-200/80">
+          <p class="mx-auto mt-4 max-w-2xl text-purple-700">
             Dairy businesses ko efficient aur modern banane ke liye hamare
             equipment solutions.
           </p>
@@ -311,14 +274,14 @@ const installations = [
         <div class="grid gap-6 md:grid-cols-3">
           {
             installations.map((item) => (
-              <article class="rounded-2xl border border-purple-500/20 bg-linear-to-br from-[#120B24] to-[#21113D] p-7 text-center shadow-xl shadow-purple-950/20 transition duration-300 hover:-translate-y-2 hover:border-purple-400/50">
+              <article class="rounded-2xl border border-purple-500/20 bg-linear-to-brrom-[#120B24] to-[#21113D] p-7 text-center shadow-xl shadow-purple-950/20 transition duration-300 hover:-translate-y-2 hover:border-purple-400/50">
                 <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/10 text-3xl">
                   {item.icon}
                 </div>
 
-                <h3 class="mt-6 text-xl font-bold text-white">{item.title}</h3>
+                <h3 class="mt-6 text-xl font-bold text-black">{item.title}</h3>
 
-                <p class="mt-3 text-sm leading-relaxed text-purple-100/75">
+                <p class="mt-3 text-sm leading-relaxed text-purple-700">
                   {item.description}
                 </p>
               </article>
@@ -347,62 +310,6 @@ const installations = [
 </MilestonesLayout>
 
 <script>
-  const nowYear = new Date().getFullYear();
-
-  // Sync range label & experience counter in browser (useful if static build is old)
-  const rangeEl = document.querySelector<HTMLElement>("[data-timeline-range]");
-  if (rangeEl) {
-    const startYear = Number(rangeEl.dataset.startYear || 2020);
-    rangeEl.textContent = `${startYear} — ${nowYear}`;
-  }
-
-  const expCounter = document.querySelector<HTMLElement>(
-    '[data-experience="true"]',
-  );
-  if (expCounter) {
-    const startYear = Number(expCounter.dataset.startYear || 2020);
-    expCounter.dataset.count = String(Math.max(1, nowYear - startYear));
-  }
-
-  // Append missing year cards on client if static HTML was built in an earlier year
-  const timelineList = document.querySelector<HTMLElement>("[data-timeline-list]");
-  if (timelineList) {
-    const yearEls = timelineList.querySelectorAll<HTMLElement>("[data-year]");
-    const lastYear = Number(
-      yearEls[yearEls.length - 1]?.dataset.year || nowYear,
-    );
-
-    for (let y = lastYear + 1; y <= nowYear; y++) {
-      const index = timelineList.children.length;
-      const isEven = index % 2 === 0;
-
-      const row = document.createElement("div");
-      row.dataset.year = String(y);
-      row.className = `relative flex items-start md:items-center ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`;
-      row.innerHTML = `
-        <div class="w-full pl-14 md:w-1/2 md:pl-0 ${isEven ? "md:pr-14 md:text-right" : "md:pl-14 md:text-left"}">
-          <article class="rounded-2xl border border-purple-500/20 bg-linear-to-br from-[#120B24] to-[#21113D] p-6 shadow-xl shadow-purple-950/20 transition duration-300 hover:-translate-y-1 hover:border-purple-400/50">
-            <span class="inline-block rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-1 text-sm font-bold text-purple-300">
-              ${y}
-            </span>
-            <h3 class="mt-4 text-xl font-bold text-white sm:text-2xl">
-              Growing Strong
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-purple-100/70 sm:text-base">
-              Continuing our commitment to reliable dairy equipment and service across Rajasthan.
-            </p>
-          </article>
-        </div>
-        <div class="absolute left-0 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border-4 border-[#080512] bg-linear-to-br from-purple-500 to-fuchsia-600 text-xl shadow-lg shadow-purple-500/30 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
-          🏆
-        </div>
-        <div class="hidden w-1/2 md:block"></div>
-      `;
-      timelineList.appendChild(row);
-    }
-  }
-
-  // Animated counters
   const counters = document.querySelectorAll<HTMLElement>("[data-count]");
 
   const observer = new IntersectionObserver(
@@ -427,7 +334,7 @@ const installations = [
           ).toLocaleString("en-IN");
 
           if (progress < 1) {
-            requestAnimationFrame(animate);
+             requestAnimationFrame(animate);
           } else {
             element.textContent = target.toLocaleString("en-IN");
           }
