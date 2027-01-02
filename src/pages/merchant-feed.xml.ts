@@ -18,11 +18,22 @@ type FeedItem = {
   description: string;
   link: string;
   imageLink: string;
+  additionalImages: string[];
   availability: 'in_stock' | 'out_of_stock';
   priceInr: number;
   brand: string;
   productType: string;
   mpn?: string;
+  material?: string;
+  color?: string;
+  shippingWeight?: string;
+  highlights: string[];
+  identifierExists: 'yes' | 'no';
+};
+
+const BRAND_OVERRIDES_BY_ID: Record<string, string> = {
+  'amcs-9': 'Advance',
+  'amcs-17': 'LactoTrack',
 };
 
 const asRecords = (items: unknown): RawRecord[] =>
@@ -40,71 +51,24 @@ const escapeXml = (str = '') =>
 
 const escapeCdata = (str = '') => String(str).replace(/]]>/g, ']]]]><![CDATA[>');
 
-const cleanBrandValue = (raw: string): string => {
-  const cleaned = raw
-    .replace(/\b(ultra\s*pro|ultra\s*mb|ultra\s*v\d+|ultra|max|pro\s*20|plus|bond|combo|dual|gold|machine|analyzer|separator|milk)\b/gi, '')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-  return cleaned || raw.trim();
-};
-
-const resolveBrand = (record: RawRecord, title: string, description: string): string => {
-  // 1. Direct brand/manufacturer field (agar ho)
-  for (const key of ['brand', 'manufacturer']) {
-    const val = record[key];
-    if (typeof val === 'string' && val.trim()) return val.trim();
-  }
-
-  // 2. products.ts ke features array mein { key: "Brand", value: "..." }
-  if (Array.isArray(record.features)) {
-    for (const feat of asRecords(record.features)) {
-      const key = String(feat.key ?? '').trim().toLowerCase();
-      const val = typeof feat.value === 'string' ? feat.value.trim() : '';
-      if (key === 'brand' && val) {
-        return cleanBrandValue(val);
-      }
+const cleanCloudinaryForMerchant = (url: string): string =>
+  url.replace(
+    /(\/image\/upload\/)([^/]*,)?dpr_auto(,[^/]*)?\//,
+    (_, prefix, before = '', after = '') => {
+      const merged = `${before}${after}`.replace(/^,+|,+$/g, '').replace(/,{2,}/g, ',');
+      return merged ? `${prefix}${merged}/` : prefix;
     }
-  }
-
-  // 3. specifications object (spareparts.ts) mein Brand / BrandCompatibility
-  if (record.specifications && typeof record.specifications === 'object') {
-    const specs = record.specifications as RawRecord;
-    for (const key of ['Brand', 'brand', 'BrandCompatibility']) {
-      const val = specs[key];
-      if (typeof val === 'string' && val.trim()) return cleanBrandValue(val.trim());
-    }
-  }
-
-  // 4. Keywords / title se automatic prefix extraction (agar brand token pehle ya keywords mein ho)
-  const keywordsList = Array.isArray(record.keywords)
-    ? record.keywords.map((k) => String(k).toLowerCase())
-    : String(record.keywords ?? '')
-        .toLowerCase()
-        .split(',');
-
-  const kwBrand = keywordsList
-    .map((k) => k.trim())
-    .find((k) => /^(ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)\b/.test(k));
-
-  if (kwBrand) {
-    const match = kwBrand.match(/^(ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)/);
-    if (match) {
-      return match[0]
-        .split(/\s+/)
-        .map((w) => (w === 'jsed' || w === 'krei' ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
-        .join(' ');
-    }
-  }
-
-  const titleMatch = `${title} ${description}`.match(
-    /\b(Paras Gold|Paras|Ekomilk|Lactoscan|Dairy Khata|KREI|Advance|JSED)\b/i
   );
-  if (titleMatch) {
-    const found = titleMatch[1];
-    return /^(jsed|krei)$/i.test(found) ? found.toUpperCase() : found;
-  }
 
-  return DEFAULT_BRAND;
+const toAbsoluteUrl = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  const fullUrl =
+    trimmed.startsWith('http://') || trimmed.startsWith('https://')
+      ? trimmed
+      : `${SITE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+  return cleanCloudinaryForMerchant(fullUrl);
 };
 
 const parsePriceInr = (raw: unknown): number | null => {
@@ -121,12 +85,158 @@ const parsePriceInr = (raw: unknown): number | null => {
   return null;
 };
 
-const toAbsoluteUrl = (rawUrl: unknown): string => {
-  if (typeof rawUrl !== 'string') return '';
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return '';
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-  return `${SITE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+const findFeatureValue = (record: RawRecord, keys: string[]): string => {
+  const targets = keys.map((k) => k.toLowerCase());
+
+  if (Array.isArray(record.features)) {
+    for (const feat of asRecords(record.features)) {
+      const k = String(feat.key ?? '').trim().toLowerCase();
+      const v = typeof feat.value === 'string' ? feat.value.trim() : '';
+      if (targets.includes(k) && v) return v;
+    }
+  }
+
+  if (Array.isArray(record.specsTable)) {
+    for (const row of asRecords(record.specsTable)) {
+      const k = String(row.label ?? '').trim().toLowerCase();
+      const v = typeof row.value === 'string' ? row.value.trim() : '';
+      if (targets.includes(k) && v) return v;
+    }
+  }
+
+  if (record.specifications && typeof record.specifications === 'object') {
+    const specs = record.specifications as RawRecord;
+    for (const key of keys) {
+      const v = specs[key];
+      if (typeof v === 'string' && v.trim()) return v.trim();
+    }
+  }
+
+  return '';
+};
+
+const normalizeBrandName = (raw: string, id: string): string => {
+  if (BRAND_OVERRIDES_BY_ID[id]) return BRAND_OVERRIDES_BY_ID[id];
+
+  let brand = raw.trim();
+  if (!brand) return DEFAULT_BRAND;
+
+  if (brand.includes('&')) {
+    brand = brand.split('&')[0].trim();
+  }
+
+  brand = brand
+    .replace(
+      /\b(ultra\s*pro|ultra\s*mb|ultra\s*v\d+|ultra|max|pro\s*20|plus|bond|combo|dual|gold|machine|analyzer|separator|milk)\b/gi,
+      ''
+    )
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  return brand || DEFAULT_BRAND;
+};
+
+const resolveBrand = (
+  record: RawRecord,
+  id: string,
+  title: string,
+  description: string
+): string => {
+  if (BRAND_OVERRIDES_BY_ID[id]) return BRAND_OVERRIDES_BY_ID[id];
+
+  for (const key of ['brand', 'manufacturer']) {
+    const val = record[key];
+    if (typeof val === 'string' && val.trim()) {
+      return normalizeBrandName(val, id);
+    }
+  }
+
+  const fromSpecsOrFeatures = findFeatureValue(record, [
+    'Brand',
+    'brand',
+    'BrandCompatibility',
+  ]);
+  if (fromSpecsOrFeatures) {
+    return normalizeBrandName(fromSpecsOrFeatures, id);
+  }
+
+  const keywordsList = Array.isArray(record.keywords)
+    ? record.keywords.map((k) => String(k).toLowerCase())
+    : String(record.keywords ?? '')
+        .toLowerCase()
+        .split(',');
+
+  const kwBrand = keywordsList
+    .map((k) => k.trim())
+    .find((k) =>
+      /^(lactotrack|ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)\b/.test(k)
+    );
+
+  if (kwBrand) {
+    const match = kwBrand.match(
+      /^(lactotrack|ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)/
+    );
+    if (match) {
+      return normalizeBrandName(
+        match[0]
+          .split(/\s+/)
+          .map((w) =>
+            w === 'jsed' || w === 'krei' ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)
+          )
+          .join(' '),
+        id
+      );
+    }
+  }
+
+  const titleMatch = `${title} ${description}`.match(
+    /\b(LactoTrack|Paras Gold|Paras|Ekomilk|Lactoscan|Dairy Khata|KREI|Advance|JSED)\b/i
+  );
+  if (titleMatch) {
+    const found = titleMatch[1];
+    const formatted = /^(jsed|krei)$/i.test(found) ? found.toUpperCase() : found;
+    return normalizeBrandName(formatted, id);
+  }
+
+  return DEFAULT_BRAND;
+};
+
+const parseShippingWeight = (raw: string): string => {
+  const match = raw.match(/(\d+(?:\.\d+)?)\s*(kg|g)\b/i);
+  if (!match) return '';
+  return `${match[1]} ${match[2].toLowerCase()}`;
+};
+
+const buildHighlights = (record: RawRecord): string[] => {
+  const out: string[] = [];
+  const seen = new Set<string>();
+
+  const pushHighlight = (text: string) => {
+    const cleaned = text.replace(/\s+/g, ' ').trim();
+    if (!cleaned || cleaned.length > 150) return;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(cleaned);
+  };
+
+  if (Array.isArray(record.keyFeatures)) {
+    for (const kf of record.keyFeatures) {
+      if (typeof kf === 'string') pushHighlight(kf);
+    }
+  }
+
+  if (Array.isArray(record.features)) {
+    for (const feat of asRecords(record.features)) {
+      const k = String(feat.key ?? '').trim();
+      const v = String(feat.value ?? '').trim();
+      if (k.toLowerCase() === 'price' || !v) continue;
+      pushHighlight(k ? `${k}: ${v}` : v);
+      if (out.length >= 6) break;
+    }
+  }
+
+  return out.slice(0, 6);
 };
 
 export const GET: APIRoute = async () => {
@@ -166,7 +276,11 @@ export const GET: APIRoute = async () => {
     records.forEach((p, idx) => {
       const priceInr = parsePriceInr(p.price);
       const images = Array.isArray(p.images) ? asRecords(p.images) : [];
-      const imageLink = toAbsoluteUrl(images[0]?.src);
+      const imageUrls = images
+        .map((img) => toAbsoluteUrl(img.src))
+        .filter((u): u is string => Boolean(u));
+
+      const imageLink = imageUrls[0] ?? '';
       const slug = String(p.url ?? p.id ?? '').trim();
       const title = String(p.name ?? '').trim();
 
@@ -177,6 +291,9 @@ export const GET: APIRoute = async () => {
       seenIds.add(uniqueId);
 
       const description = String(p.smallDesc ?? p.metaDescription ?? p.desc ?? title).trim();
+      const material = findFeatureValue(p, ['Machine Body Material', 'Material', 'Body Material']);
+      const color = findFeatureValue(p, ['Color', 'Display Color']);
+      const weightRaw = findFeatureValue(p, ['Weight', 'Unit Weight']);
 
       entries.push({
         id: uniqueId,
@@ -184,10 +301,16 @@ export const GET: APIRoute = async () => {
         description,
         link: `${SITE_URL}/${group.route}/${slug}`,
         imageLink,
+        additionalImages: imageUrls.slice(1, 10),
         availability: 'in_stock',
         priceInr,
-        brand: resolveBrand(p, title, description),
+        brand: resolveBrand(p, uniqueId, title, description),
         productType: group.productType,
+        material: material || undefined,
+        color: color || undefined,
+        shippingWeight: parseShippingWeight(weightRaw) || undefined,
+        highlights: buildHighlights(p),
+        identifierExists: 'no',
       });
     });
   }
@@ -208,6 +331,11 @@ export const GET: APIRoute = async () => {
     const description = String(sp.metaDescription ?? sp.description ?? title).trim();
     const stockText = String(sp.stockStatus ?? '').toLowerCase();
     const availability = stockText.includes('out') ? 'out_of_stock' : 'in_stock';
+    const sku = typeof sp.sku === 'string' && sp.sku.trim() ? sp.sku.trim() : undefined;
+
+    const material = findFeatureValue(sp, ['Material', 'Machine Body Material']);
+    const color = findFeatureValue(sp, ['Color']);
+    const weightRaw = findFeatureValue(sp, ['Weight']);
 
     entries.push({
       id: uniqueId,
@@ -215,11 +343,17 @@ export const GET: APIRoute = async () => {
       description,
       link: `${SITE_URL}/milk-testing-machine-spare-parts/${slug}`,
       imageLink,
+      additionalImages: [],
       availability,
       priceInr,
-      brand: resolveBrand(sp, title, description),
+      brand: resolveBrand(sp, uniqueId, title, description),
       productType: String(sp.category ?? 'Milk Analyzer Spare Parts'),
-      mpn: typeof sp.sku === 'string' ? sp.sku : undefined,
+      mpn: sku,
+      material: material || undefined,
+      color: color || undefined,
+      shippingWeight: parseShippingWeight(weightRaw) || undefined,
+      highlights: buildHighlights(sp),
+      identifierExists: sku ? 'yes' : 'no',
     });
   });
 
@@ -232,12 +366,22 @@ export const GET: APIRoute = async () => {
         <g:description><![CDATA[${escapeCdata(item.description)}]]></g:description>
         <g:link>${escapeXml(item.link)}</g:link>
         <g:image_link>${escapeXml(item.imageLink)}</g:image_link>
+        ${item.additionalImages
+          .map((img) => `<g:additional_image_link>${escapeXml(img)}</g:additional_image_link>`)
+          .join('\n        ')}
         <g:availability>${item.availability}</g:availability>
         <g:price>${item.priceInr.toFixed(2)} INR</g:price>
         <g:brand><![CDATA[${escapeCdata(item.brand)}]]></g:brand>
         <g:condition>new</g:condition>
+        <g:identifier_exists>${item.identifierExists}</g:identifier_exists>
         <g:product_type><![CDATA[${escapeCdata(item.productType)}]]></g:product_type>
         ${item.mpn ? `<g:mpn>${escapeXml(item.mpn)}</g:mpn>` : ''}
+        ${item.material ? `<g:material><![CDATA[${escapeCdata(item.material)}]]></g:material>` : ''}
+        ${item.color ? `<g:color><![CDATA[${escapeCdata(item.color)}]]></g:color>` : ''}
+        ${item.shippingWeight ? `<g:shipping_weight>${escapeXml(item.shippingWeight)}</g:shipping_weight>` : ''}
+        ${item.highlights
+          .map((h) => `<g:product_highlight><![CDATA[${escapeCdata(h)}]]></g:product_highlight>`)
+          .join('\n        ')}
       </item>`
     )
     .join('');
