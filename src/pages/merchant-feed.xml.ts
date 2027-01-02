@@ -51,18 +51,36 @@ const escapeXml = (str = '') =>
 
 const escapeCdata = (str = '') => String(str).replace(/]]>/g, ']]]]><![CDATA[>');
 
-const cleanCloudinaryForMerchant = (url: string): string =>
-  url.replace(
-    /(\/image\/upload\/)([^/]*,)?dpr_auto(,[^/]*)?\//,
-    (_, prefix, before = '', after = '') => {
-      const merged = `${before}${after}`.replace(/^,+|,+$/g, '').replace(/,{2,}/g, ',');
-      return merged ? `${prefix}${merged}/` : prefix;
+const cleanCloudinaryForMerchant = (url: string): string => {
+  // GMC crawler ke liye dpr_auto aur f_auto/q_auto dynamic params hata kar direct delivery URL banayein
+  return url.replace(
+    /(\/image\/upload\/)([^/]*\/)?(v\d+\/)/,
+    (_, uploadPrefix, transforms = '', version) => {
+      const cleanedTransforms = transforms
+        .split(',')
+        .map((t) => t.trim())
+        .filter((t) => t && !['f_auto', 'q_auto', 'dpr_auto'].includes(t))
+        .join(',');
+      return cleanedTransforms
+        ? `${uploadPrefix}${cleanedTransforms}/${version}`
+        : `${uploadPrefix}${version}`;
     }
   );
+};
+
+const extractUrlString = (raw: unknown): string => {
+  if (typeof raw === 'string') return raw.trim();
+  if (raw && typeof raw === 'object') {
+    const obj = raw as RawRecord;
+    for (const k of ['src', 'url', 'href']) {
+      if (typeof obj[k] === 'string' && obj[k].trim()) return obj[k].trim();
+    }
+  }
+  return '';
+};
 
 const toAbsoluteUrl = (rawUrl: unknown): string => {
-  if (typeof rawUrl !== 'string') return '';
-  const trimmed = rawUrl.trim();
+  const trimmed = extractUrlString(rawUrl);
   if (!trimmed) return '';
   const fullUrl =
     trimmed.startsWith('http://') || trimmed.startsWith('https://')
@@ -269,6 +287,7 @@ export const GET: APIRoute = async () => {
 
   const entries: FeedItem[] = [];
   const seenIds = new Set<string>();
+  const skippedItems: string[] = [];
 
   for (const group of productGroups) {
     const records = asRecords(group.items);
@@ -277,14 +296,18 @@ export const GET: APIRoute = async () => {
       const priceInr = parsePriceInr(p.price);
       const images = Array.isArray(p.images) ? asRecords(p.images) : [];
       const imageUrls = images
-        .map((img) => toAbsoluteUrl(img.src))
+        .map((img) => toAbsoluteUrl(img.src ?? img))
         .filter((u): u is string => Boolean(u));
 
-      const imageLink = imageUrls[0] ?? '';
+      const fallbackImg = toAbsoluteUrl(p.image ?? p.photo ?? p.moreDetails);
+      const imageLink = imageUrls[0] ?? fallbackImg;
       const slug = String(p.url ?? p.id ?? '').trim();
       const title = String(p.name ?? '').trim();
 
-      if (!priceInr || !imageLink || !slug || !title) return;
+      if (!priceInr || !imageLink || !slug || !title) {
+        skippedItems.push(`${group.prefix}:${slug || idx + 1}`);
+        return;
+      }
 
       const baseId = `${group.prefix}-${String(p.id ?? idx + 1)}`;
       const uniqueId = seenIds.has(baseId) ? `${baseId}-${slug}` : baseId;
@@ -318,11 +341,14 @@ export const GET: APIRoute = async () => {
   const spareRecords = asRecords(spareParts);
   spareRecords.forEach((sp, idx) => {
     const priceInr = parsePriceInr(sp.price);
-    const imageLink = toAbsoluteUrl(sp.photo);
+    const imageLink = toAbsoluteUrl(sp.photo ?? sp.image);
     const slug = String(sp.url ?? sp.id ?? '').trim();
     const title = String(sp.name ?? '').trim();
 
-    if (!priceInr || !imageLink || !slug || !title) return;
+    if (!priceInr || !imageLink || !slug || !title) {
+      skippedItems.push(`spare:${slug || idx + 1}`);
+      return;
+    }
 
     const baseId = `spare-${String(sp.sku ?? sp.id ?? idx + 1)}`;
     const uniqueId = seenIds.has(baseId) ? `${baseId}-${slug}` : baseId;
@@ -400,6 +426,8 @@ export const GET: APIRoute = async () => {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=3600',
+      'X-Feed-Items': String(entries.length),
+      'X-Skipped-Items': skippedItems.join(',') || 'none',
     },
   });
 };
