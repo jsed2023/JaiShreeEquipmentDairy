@@ -1,4 +1,3 @@
-
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = () => {
@@ -24,6 +23,12 @@ Allow: /
 # Perplexity
 User-agent: PerplexityBot
 Allow: /
+
+# Google Search & Merchant Center
+User-agent: Googlebot
+Allow: /
+Disallow: /private/
+Disallow: /admin/
 
 # General search engine crawlers
 User-agent: *

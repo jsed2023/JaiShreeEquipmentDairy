@@ -2527,7 +2527,7 @@ export const creamSeparatorMachine: Products[] = [
       "Paras 7 UT HO 60 LPH cream separator, Paras hand operated milk cream separator, 60 LPH milk cream separator price, buy Paras 60 LPH cream separator, purchase hand operated cream separator, manual milk separator machine price, small dairy cream separator, stainless steel milk separator, Paras milk separator dealer, Paras cream separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, milk separator supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy ",
   },
   {
-    id: 10,
+    id: 2,
     name: "Paras Gold Hand Operated Milk Cream Separator GR 7",
     url: "paras-gold-hand-operated-milk-cream-separator",
     updatedAt: "2026-12-05",
@@ -2701,7 +2701,7 @@ export const creamSeparatorMachine: Products[] = [
       "Paras Gold GR 7 UT HO cream separator, Paras Gold hand operated milk cream separator, GR 7 60 LPH cream separator, Paras manual cream separator, hand operated milk separator price, 60 LPH milk cream separator, manual milk cream separator without electricity, gold finish cream separator, stainless steel milk separator, adjustable cream separator machine, dairy farm cream separator, milk collection centre equipment, cream separator for sweet shops, malai making machine, cream separator for bakery, milk separator for ghee production, household milk cream separator, skimmed milk preparation machine, Paras cream separator dealer, Paras milk separator supplier, milk cream separator Sri Ganganagar, dairy equipment supplier Rajasthan, Jai Shree Equipment Dairy",
   },
   {
-    id: 2,
+    id: 3,
     name: "Paras Milk Cream Separator Machine 7 UT AE 60 LPH",
     url: "cream-separator-machine-7-ut-ae-60-lph",
     updatedAt: "2026-07-09",
@@ -2800,7 +2800,7 @@ export const creamSeparatorMachine: Products[] = [
       " Paras 7 UT AE 60 LPH cream separator, Paras electric milk cream separator, 60 LPH electric cream separator price, buy Paras electric cream separator, purchase 60 LPH milk separator, electric milk separator machine price, small electric dairy separator, stainless steel electric cream separator, Paras milk separator dealer, Paras cream separator supplier, Paras cream separator distributor, buy electric cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, cream separator supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
   },
   {
-    id: 3,
+    id: 4,
     name: "Paras Milk Cream Separator Machine 8 HO 90 LPH",
     url: "cream-separator-machine-8-ho-90-lph",
     updatedAt: "2026-07-09",
@@ -2909,7 +2909,7 @@ export const creamSeparatorMachine: Products[] = [
       " Paras 8 HO 90 LPH cream separator, Paras hand operated cream separator, 90 LPH milk separator price, buy Paras 90 LPH milk separator, purchase manual milk cream separator, manual milk separator machine price, hand operated dairy separator, stainless steel milk cream separator, Paras cream separator dealer, Paras milk separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator supplier in Hanumangarh, dairy machinery dealer in Anupgarh, milk processing equipment Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
   },
   {
-    id: 4,
+    id: 5,
     name: "Paras Milk Cream Separator Machine 8 AE 90 LPH",
     url: "cream-separator-machine-8-ae-90-lph",
     updatedAt: "2026-07-09",
@@ -3024,7 +3024,7 @@ export const creamSeparatorMachine: Products[] = [
       " Paras 8 AE 90 LPH cream separator, Paras electric cream separator machine, 90 LPH electric milk separator price, buy Paras 90 LPH cream separator, purchase electric milk cream separator, electric dairy cream separator, commercial milk separator machine price, stainless steel electric milk separator, Paras cream separator price, Paras milk separator dealer, milk separator supplier, Paras cream separator distributor, buy cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, dairy machinery supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
   },
   {
-    id: 5,
+    id: 6,
     name: "Paras Milk Cream Separator Machine 9 DUAL 165 LPH",
     url: "cream-separator-machine-9-dual-165-lph",
     updatedAt: "2026-07-09",
@@ -3144,7 +3144,7 @@ export const creamSeparatorMachine: Products[] = [
       "Paras 9 DUAL 165 LPH cream separator, Paras dual operated milk separator, electric and hand operated cream separator, 165 LPH milk separator price, buy Paras dual cream separator, purchase dual operation milk separator, dual operation dairy separator machine, commercial milk cream separator, stainless steel milk separator, Paras cream separator dealer, Paras milk separator supplier, Paras dual cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, dairy equipment supplier Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
   },
   {
-    id: 6,
+    id: 7,
     name: "Paras Milk Cream Separator Machine 9 AE 165 LPH",
     url: "cream-separator-machine-9-ae-165-lph",
     updatedAt: "2026-07-09",
@@ -3264,7 +3264,7 @@ export const creamSeparatorMachine: Products[] = [
       " Paras 9 AE 165 LPH cream separator, Paras electric milk cream separator 165 LPH, 165 LPH electric cream separator price, buy Paras 165 LPH milk separator, purchase electric cream separator, commercial electric milk separator machine, automatic dairy cream separator, stainless steel milk processing machine, Paras cream separator price, Paras milk separator supplier, Paras milk separator dealer, Paras electric cream separator distributor, buy cream separator in Sri Ganganagar, milk separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, dairy machinery supplier Rajasthan, Paras dairy machinery, Jai Shree Equipment Dairy",
   },
   {
-    id: 7,
+    id: 8,
     name: "Paras Milk Cream Separator Machine AED 165 LPH",
     url: "paras-milk-cream-separator-aed-165-lph",
     updatedAt: "2026-07-09",
@@ -3384,7 +3384,7 @@ export const creamSeparatorMachine: Products[] = [
       " Paras AED 165 LPH milk cream separator, Paras AED electric cream separator, 165 LPH stainless steel milk separator, Paras AED cream separator price, buy Paras AED 165 LPH machine, purchase Paras electric cream separator, electric dairy cream separator machine, semi automatic milk separator, commercial dairy processing equipment, Paras milk separator dealer, Paras cream separator supplier, Paras milk cream separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy machinery supplier in Anupgarh, dairy equipment Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
   },
   {
-    id: 8,
+    id: 9,
     name: "Paras Milk Cream Separator Machine 11 AE 300 LHP",
     url: "paras-milk-cream-separator-11-AE-300-lph",
     updatedAt: "2026-07-09",
@@ -3504,7 +3504,7 @@ export const creamSeparatorMachine: Products[] = [
       " Paras 11 AE 300 LPH cream separator, Paras 300 LPH electric milk separator, 300 LPH cream separator machine price, buy Paras 300 LPH milk cream separator, purchase industrial milk separator, industrial electric milk separator, commercial dairy cream separator machine, high capacity milk separator, stainless steel dairy separator, Paras 300 LPH machine dealer, Paras cream separator supplier, Paras milk separator distributor, buy milk separator in Sri Ganganagar, cream separator dealer in Hanumangarh, dairy equipment supplier in Anupgarh, industrial dairy machinery Rajasthan, Paras dairy equipment, Jai Shree Equipment Dairy",
   },
   {
-    id: 9,
+    id: 10,
     name: "Paras Milk Cream Separator Machine AE 600 LHP",
     url: "paras-milk-cream-separator-AE-600-lph",
     updatedAt: "2026-07-09",
@@ -3653,11 +3653,11 @@ export const MilkTestingEquipment: Products[] = [
         key: "Brand",
         value: "Ekomilk",
       },
-       {
-  id: "1A",
-  key: "Model",
-  value: "Ultra MB",
-},
+      {
+        id: "1A",
+        key: "Model",
+        value: "Ultra MB",
+      },
       {
         id: "1B",
         key: "Equipment Type",
@@ -3756,254 +3756,253 @@ export const MilkTestingEquipment: Products[] = [
       "milk fat machine, Ekomilk Ultra Milk Analyzer, Milk Analyzer Machine, Milk Testing Machine, Milk Quality Control, Milk Analysis, Milk Testing Laboratory, Ekomilk Ultra Milk Analyzer Sri Ganganagar, Ekomilk Ultra Milk Analyzer Bikaner, Ekomilk Ultra Milk Analyzer Hanumangarh, Ekomilk Ultra Milk Analyzer Anupgarh, Best Milk Analyzer Machine in Sri Ganganagar, Reliable Milk Testing Equipment in Bikaner, Accurate Milk Analysis Machine in Hanumangarh, Affordable Dairy Equipment in Anupgarh, Buy Ekomilk Ultra Milk Analyzer in Sri Ganganagar, Purchase Milk Analyzer Machine in Bikaner, Get Milk Testing Equipment in Hanumangarh, Ekomilk Ultra Milk Analyzer Price in Sri Ganganagar, Ekomilk Ultra Milk Analyzer Cost in Bikaner, Ekomilk Ultra Milk Analyzer Dealers in Hanumangarh, Ekomilk Ultra Milk Analyzer Suppliers in Anupgarh, Ekomilk Ultra Milk Analyzer, Milk Analyzer Machine, Milk Testing Machine",
   },
 
-{
-  id: 14,
-  name: "Ekomilk Ultra MB Ultrasonic Milk Analyzer",
-  url: "ekomilk-ultra-mb",
-  updatedAt: "2026-12-19",
-  category: "milk-testing-equipment",
-
-  smallDesc:
-    "Ekomilk Ultra MB Ultrasonic Milk Analyzer is designed for rapid cow milk, buffalo milk and mixed milk testing. It supports analysis of FAT, SNF, protein, density and added water for dairy laboratories, milk collection centres and dairy farms.",
-
-  images: [
-    {
-      src: cld(
-        "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261052/Ekomilk_Ultra_Milk_Anlayzer_kwab45.webp",
-      ),
-      alt: "Ekomilk Ultra MB Ultrasonic Milk Analyzer for dairy milk quality testing",
-    },
-  ],
-
-  price: "36,500",
-
-  moreDetails: cld(
-    "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797260999/Technical_Detaits_e3dfjb.webp",
-  ),
-
-  features: [
-    {
-      id: "14A",
-      key: "Brand",
-      value: "Ekomilk",
-    },
-    {
-      id: "14B",
-      key: "Model",
-      value: "Ultra MB",
-    },
-    {
-      id: "14C",
-      key: "Technology",
-      value: "Ultrasonic",
-    },
-    {
-      id: "14D",
-      key: "Equipment Type",
-      value: "Ultrasonic Milk Analyzer",
-    },
-    {
-      id: "14E",
-      key: "Milk Testing Modes",
-      value: "Cow Milk, Buffalo Milk and Mixed Milk",
-    },
-    {
-      id: "14F",
-      key: "Measuring Cycle",
-      value: "Less Than 40 Seconds",
-    },
-    {
-      id: "14G",
-      key: "Measuring Capacity",
-      value: "Approximately 65–70 Measurements per Hour",
-    },
-    {
-      id: "14H",
-      key: "Basic Testing Parameters",
-      value: "FAT, SNF, Protein, Density and Added Water",
-    },
-    {
-      id: "14I",
-      key: "Display",
-      value: "16x2 LCD Yellow Green",
-    },
-    {
-      id: "14J",
-      key: "Power Supply",
-      value: "220V AC / 12V DC",
-    },
-    {
-      id: "14K",
-      key: "Power Consumption",
-      value: "Maximum 30W",
-    },
-    {
-      id: "14L",
-      key: "Connectivity",
-      value: "RS232 and USB",
-    },
-    {
-      id: "14M",
-      key: "Country of Origin",
-      value: "Bulgaria",
-    },
-  ],
-
-  specsTable: [
-    {
-      label: "Brand",
-      value: "Ekomilk",
-    },
-    {
-      label: "Model",
-      value: "Ultra MB",
-    },
-    {
-      label: "Technology",
-      value: "Ultrasonic Milk Analysis",
-    },
-    {
-      label: "Equipment Type",
-      value: "Milk Analyzer",
-    },
-    {
-      label: "Milk Types",
-      value: "Cow Milk, Buffalo Milk and Mixed Milk",
-    },
-    {
-      label: "Measuring Cycle",
-      value: "Less Than 40 Seconds",
-    },
-    {
-      label: "Measuring Capacity",
-      value: "65–70 Measurements per Hour",
-    },
-    {
-      label: "Milk Fat (FAT)",
-      value: "0.5% – 12%",
-    },
-    {
-      label: "Solids Not Fat (SNF)",
-      value: "6% – 12%",
-    },
-    {
-      label: "Protein",
-      value: "2% – 6%",
-    },
-    {
-      label: "Added Water",
-      value: "0% – 60%",
-    },
-    {
-      label: "Milk Density",
-      value: "1.0200 – 1.0400 g/cm³",
-    },
-    {
-      label: "Freezing Point",
-      value: "0 to -1.00°C",
-    },
-    {
-      label: "Power Supply",
-      value: "220V AC / 12V DC",
-    },
-    {
-      label: "Optional Power Supply",
-      value: "110V AC",
-    },
-    {
-      label: "Power Consumption",
-      value: "Maximum 30W",
-    },
-    {
-      label: "Phase",
-      value: "Single Phase",
-    },
-    {
-      label: "Display Type",
-      value: "16x2 LCD",
-    },
-    {
-      label: "Display Color",
-      value: "Yellow Green",
-    },
-    {
-      label: "Connectivity",
-      value: "RS232 and USB",
-    },
-    {
-      label: "Printer Support",
-      value: "Compatible Printer Support",
-    },
-    {
-      label: "Machine Body Material",
-      value: "Plastic",
-    },
-    {
-      label: "Country of Origin",
-      value: "Bulgaria",
-    },
-    {
-      label: "Price",
-      value: "₹36,500",
-    },
-  ],
-
-  applications: [
-    {
-      name: "Dairy Laboratory Testing",
-      usage:
-        "Used for routine milk composition analysis in dairy laboratories. It supports testing of important milk quality parameters such as FAT, SNF, protein and other supported measurements.",
-    },
-    {
-      name: "Milk Collection Centres",
-      usage:
-        "Suitable for milk collection centres that need to check milk quality during daily collection, testing and procurement operations.",
-    },
-    {
-      name: "Cow Milk Testing",
-      usage:
-        "Designed to support cow milk analysis for routine dairy quality assessment and milk composition testing.",
-    },
-    {
-      name: "Buffalo Milk Testing",
-      usage:
-        "Supports buffalo milk testing mode for dairy farms, collection centres and milk testing laboratories.",
-    },
-    {
-      name: "Mixed Milk Testing",
-      usage:
-        "Can be used for mixed milk analysis in dairy environments where cow and buffalo milk are collected and tested.",
-    },
-    {
-      name: "Dairy Farms",
-      usage:
-        "Useful for routine milk quality monitoring and sample analysis in commercial dairy farm operations.",
-    },
-    {
-      name: "Milk Procurement Centres",
-      usage:
-        "Helps dairy procurement businesses assess milk composition during milk purchasing and collection activities.",
-    },
-    {
-      name: "Milk Processing Units",
-      usage:
-        "Suitable for milk processing facilities that require routine milk sample analysis as part of their quality control process.",
-    },
-    {
-      name: "Dairy Cooperative Societies",
-      usage:
-        "Supports milk testing and quality assessment workflows in dairy cooperative societies and milk collection networks.",
-    },
-  ],
-
-  desc:
-    "The Ekomilk Ultra MB Ultrasonic Milk Analyzer is designed for rapid milk quality analysis in dairy laboratories, milk collection centres, dairy farms and milk processing units. It uses ultrasonic technology to analyze milk samples and support routine dairy quality control operations. The Ekomilk Ultra MB supports cow milk, buffalo milk and mixed milk testing modes. According to the manufacturer's product information, the measuring cycle is less than 40 seconds, with an approximate capacity of 65–70 measurements per hour. The listed basic measurement parameters include milk fat (FAT), solids not fat (SNF), protein, milk density and added water. The manufacturer's product information also describes additional measurement options, which may include lactose, conductivity, pH, temperature and other dairy testing parameters depending on the instrument configuration. The analyzer features a display for viewing measurement results and supports RS232 and USB connectivity. Manufacturer documentation also describes data collection and compatible printer support. The listed power consumption is up to 30W, with 220V AC / 12V DC power supply options. The Ekomilk Ultra MB Ultrasonic Milk Analyzer is suitable for dairy quality testing, milk procurement, milk collection and laboratory applications. Its cow milk, buffalo milk and mixed milk testing modes make it relevant to different dairy testing environments. If you are looking for an Ekomilk Ultra MB Milk Analyzer in India, contact us for the latest price, availability, technical specifications and product details. Confirm the supplied model configuration and included measurement parameters before purchase.",
-
-  keywords:
-    "Ekomilk Ultra MB, Ekomilk Ultra MB Ultrasonic Milk Analyzer, Ekomilk Ultra MB Milk Analyzer Price, Ekomilk Milk Analyzer India, Ekomilk Ultrasonic Milk Analyzer, Ultrasonic Milk Analyzer, Ultrasonic Milk Testing Machine, Milk Analyzer Machine, Milk Testing Machine, Milk Testing Equipment, Dairy Milk Analyzer, Multi Parameter Milk Analyzer, Milk Fat Analyzer, FAT SNF Analyzer, Milk Protein Analyzer, Milk Density Analyzer, Added Water Testing Machine, Cow Milk Analyzer, Buffalo Milk Analyzer, Mixed Milk Analyzer, Cow Milk Testing Machine, Buffalo Milk Testing Machine, Dairy Laboratory Equipment, Milk Collection Centre Equipment, Milk Procurement Testing Machine, Milk Quality Testing Equipment, Dairy Quality Control Machine, Ekomilk Milk Analyzer Rajasthan, Milk Analyzer Sri Ganganagar, Milk Analyzer Bikaner, Milk Analyzer Hanumangarh, Milk Analyzer Anupgarh, Milk Testing Machine Rajasthan",
-},
   {
     id: 2,
+    name: "Ekomilk Ultra MB Ultrasonic Milk Analyzer",
+    url: "ekomilk-ultra-mb",
+    updatedAt: "2026-12-19",
+    category: "milk-testing-equipment",
+
+    smallDesc:
+      "Ekomilk Ultra MB Ultrasonic Milk Analyzer is designed for rapid cow milk, buffalo milk and mixed milk testing. It supports analysis of FAT, SNF, protein, density and added water for dairy laboratories, milk collection centres and dairy farms.",
+
+    images: [
+      {
+        src: cld(
+          "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797261052/Ekomilk_Ultra_Milk_Anlayzer_kwab45.webp",
+        ),
+        alt: "Ekomilk Ultra MB Ultrasonic Milk Analyzer for dairy milk quality testing",
+      },
+    ],
+
+    price: "36,500",
+
+    moreDetails: cld(
+      "https://res.cloudinary.com/dddhtbuzs/image/upload/v1797260999/Technical_Detaits_e3dfjb.webp",
+    ),
+
+    features: [
+      {
+        id: "14A",
+        key: "Brand",
+        value: "Ekomilk",
+      },
+      {
+        id: "14B",
+        key: "Model",
+        value: "Ultra MB",
+      },
+      {
+        id: "14C",
+        key: "Technology",
+        value: "Ultrasonic",
+      },
+      {
+        id: "14D",
+        key: "Equipment Type",
+        value: "Ultrasonic Milk Analyzer",
+      },
+      {
+        id: "14E",
+        key: "Milk Testing Modes",
+        value: "Cow Milk, Buffalo Milk and Mixed Milk",
+      },
+      {
+        id: "14F",
+        key: "Measuring Cycle",
+        value: "Less Than 40 Seconds",
+      },
+      {
+        id: "14G",
+        key: "Measuring Capacity",
+        value: "Approximately 65–70 Measurements per Hour",
+      },
+      {
+        id: "14H",
+        key: "Basic Testing Parameters",
+        value: "FAT, SNF, Protein, Density and Added Water",
+      },
+      {
+        id: "14I",
+        key: "Display",
+        value: "16x2 LCD Yellow Green",
+      },
+      {
+        id: "14J",
+        key: "Power Supply",
+        value: "220V AC / 12V DC",
+      },
+      {
+        id: "14K",
+        key: "Power Consumption",
+        value: "Maximum 30W",
+      },
+      {
+        id: "14L",
+        key: "Connectivity",
+        value: "RS232 and USB",
+      },
+      {
+        id: "14M",
+        key: "Country of Origin",
+        value: "Bulgaria",
+      },
+    ],
+
+    specsTable: [
+      {
+        label: "Brand",
+        value: "Ekomilk",
+      },
+      {
+        label: "Model",
+        value: "Ultra MB",
+      },
+      {
+        label: "Technology",
+        value: "Ultrasonic Milk Analysis",
+      },
+      {
+        label: "Equipment Type",
+        value: "Milk Analyzer",
+      },
+      {
+        label: "Milk Types",
+        value: "Cow Milk, Buffalo Milk and Mixed Milk",
+      },
+      {
+        label: "Measuring Cycle",
+        value: "Less Than 40 Seconds",
+      },
+      {
+        label: "Measuring Capacity",
+        value: "65–70 Measurements per Hour",
+      },
+      {
+        label: "Milk Fat (FAT)",
+        value: "0.5% – 12%",
+      },
+      {
+        label: "Solids Not Fat (SNF)",
+        value: "6% – 12%",
+      },
+      {
+        label: "Protein",
+        value: "2% – 6%",
+      },
+      {
+        label: "Added Water",
+        value: "0% – 60%",
+      },
+      {
+        label: "Milk Density",
+        value: "1.0200 – 1.0400 g/cm³",
+      },
+      {
+        label: "Freezing Point",
+        value: "0 to -1.00°C",
+      },
+      {
+        label: "Power Supply",
+        value: "220V AC / 12V DC",
+      },
+      {
+        label: "Optional Power Supply",
+        value: "110V AC",
+      },
+      {
+        label: "Power Consumption",
+        value: "Maximum 30W",
+      },
+      {
+        label: "Phase",
+        value: "Single Phase",
+      },
+      {
+        label: "Display Type",
+        value: "16x2 LCD",
+      },
+      {
+        label: "Display Color",
+        value: "Yellow Green",
+      },
+      {
+        label: "Connectivity",
+        value: "RS232 and USB",
+      },
+      {
+        label: "Printer Support",
+        value: "Compatible Printer Support",
+      },
+      {
+        label: "Machine Body Material",
+        value: "Plastic",
+      },
+      {
+        label: "Country of Origin",
+        value: "Bulgaria",
+      },
+      {
+        label: "Price",
+        value: "₹36,500",
+      },
+    ],
+
+    applications: [
+      {
+        name: "Dairy Laboratory Testing",
+        usage:
+          "Used for routine milk composition analysis in dairy laboratories. It supports testing of important milk quality parameters such as FAT, SNF, protein and other supported measurements.",
+      },
+      {
+        name: "Milk Collection Centres",
+        usage:
+          "Suitable for milk collection centres that need to check milk quality during daily collection, testing and procurement operations.",
+      },
+      {
+        name: "Cow Milk Testing",
+        usage:
+          "Designed to support cow milk analysis for routine dairy quality assessment and milk composition testing.",
+      },
+      {
+        name: "Buffalo Milk Testing",
+        usage:
+          "Supports buffalo milk testing mode for dairy farms, collection centres and milk testing laboratories.",
+      },
+      {
+        name: "Mixed Milk Testing",
+        usage:
+          "Can be used for mixed milk analysis in dairy environments where cow and buffalo milk are collected and tested.",
+      },
+      {
+        name: "Dairy Farms",
+        usage:
+          "Useful for routine milk quality monitoring and sample analysis in commercial dairy farm operations.",
+      },
+      {
+        name: "Milk Procurement Centres",
+        usage:
+          "Helps dairy procurement businesses assess milk composition during milk purchasing and collection activities.",
+      },
+      {
+        name: "Milk Processing Units",
+        usage:
+          "Suitable for milk processing facilities that require routine milk sample analysis as part of their quality control process.",
+      },
+      {
+        name: "Dairy Cooperative Societies",
+        usage:
+          "Supports milk testing and quality assessment workflows in dairy cooperative societies and milk collection networks.",
+      },
+    ],
+
+    desc: "The Ekomilk Ultra MB Ultrasonic Milk Analyzer is designed for rapid milk quality analysis in dairy laboratories, milk collection centres, dairy farms and milk processing units. It uses ultrasonic technology to analyze milk samples and support routine dairy quality control operations. The Ekomilk Ultra MB supports cow milk, buffalo milk and mixed milk testing modes. According to the manufacturer's product information, the measuring cycle is less than 40 seconds, with an approximate capacity of 65–70 measurements per hour. The listed basic measurement parameters include milk fat (FAT), solids not fat (SNF), protein, milk density and added water. The manufacturer's product information also describes additional measurement options, which may include lactose, conductivity, pH, temperature and other dairy testing parameters depending on the instrument configuration. The analyzer features a display for viewing measurement results and supports RS232 and USB connectivity. Manufacturer documentation also describes data collection and compatible printer support. The listed power consumption is up to 30W, with 220V AC / 12V DC power supply options. The Ekomilk Ultra MB Ultrasonic Milk Analyzer is suitable for dairy quality testing, milk procurement, milk collection and laboratory applications. Its cow milk, buffalo milk and mixed milk testing modes make it relevant to different dairy testing environments. If you are looking for an Ekomilk Ultra MB Milk Analyzer in India, contact us for the latest price, availability, technical specifications and product details. Confirm the supplied model configuration and included measurement parameters before purchase.",
+
+    keywords:
+      "Ekomilk Ultra MB, Ekomilk Ultra MB Ultrasonic Milk Analyzer, Ekomilk Ultra MB Milk Analyzer Price, Ekomilk Milk Analyzer India, Ekomilk Ultrasonic Milk Analyzer, Ultrasonic Milk Analyzer, Ultrasonic Milk Testing Machine, Milk Analyzer Machine, Milk Testing Machine, Milk Testing Equipment, Dairy Milk Analyzer, Multi Parameter Milk Analyzer, Milk Fat Analyzer, FAT SNF Analyzer, Milk Protein Analyzer, Milk Density Analyzer, Added Water Testing Machine, Cow Milk Analyzer, Buffalo Milk Analyzer, Mixed Milk Analyzer, Cow Milk Testing Machine, Buffalo Milk Testing Machine, Dairy Laboratory Equipment, Milk Collection Centre Equipment, Milk Procurement Testing Machine, Milk Quality Testing Equipment, Dairy Quality Control Machine, Ekomilk Milk Analyzer Rajasthan, Milk Analyzer Sri Ganganagar, Milk Analyzer Bikaner, Milk Analyzer Hanumangarh, Milk Analyzer Anupgarh, Milk Testing Machine Rajasthan",
+  },
+  {
+    id: 3,
     name: "Milk Analyzer Advance",
     url: "milk-analyzer-advance",
     updatedAt: "2026-07-10",
@@ -4127,7 +4126,7 @@ export const MilkTestingEquipment: Products[] = [
       "Milk Analyzer Advance, milk fat machine, milk testing machine, milk quality testing, milk analysis, milk testing instrument, milk analyzer, milk testing device, milk analyzer machine Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy machinery Anupgarh, milk quality testing Sri Ganganagar, milk analysis Bikaner, milk testing instrument Hanumangarh, milk analyzer Anupgarh, milk testing device Sri Ganganagar, milk testing device Bikaner, milk testing device Hanumangarh, milk testing device Anupgarh, advanced milk analyzer machine Sri Ganganagar, latest milk testing machine Bikaner, high quality dairy equipment Hanumangarh, efficient dairy machinery Anupgarh, accurate milk quality testing Sri Ganganagar, reliable milk analysis Bikaner, precise milk testing instrument Hanumangarh, modern milk analyzer Anupgarh, cutting edge milk testing device Sri Ganganagar, state of the art milk testing device Bikaner, top notch milk testing device Hanumangarh, best in class milk testing device Anupgarh,  milk analyzer machine, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk testing instrument, milk analyzer, milk testing device, milk analyzer machine Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy machinery Anupgarh, milk quality testing Sri Ganganagar, milk analysis Bikaner, milk testing instrument Hanumangarh, milk analyzer Anupgarh, milk testing device Sri Ganganagar, milk testing device Bikaner, milk testing device Hanumangarh, milk testing device Anupgarh, advanced milk analyzer machine Sri Ganganagar, latest milk testing machine Bikaner, high quality dairy equipment Hanumangarh, efficient dairy machinery Anupgarh, accurate milk quality testing Sri Ganganagar, reliable milk analysis Bikaner, precise milk testing instrument Hanumangarh, modern milk analyzer Anupgarh, cutting edge milk testing device Sri Ganganagar, state of the art milk testing device Bikaner, top-notch milk testing device Hanumangarh, best-in-class milk testing device Anupgarh",
   },
   {
-    id: 3,
+    id: 4,
     name: "Ekomilk Ultra Pro",
     url: "ekomilk-ultra-pro",
     updatedAt: "2026-07-10",
@@ -4251,7 +4250,7 @@ export const MilkTestingEquipment: Products[] = [
       "Ekomilk Ultra Pro, milk fat machine, Ekomilk Milk Analyzer, Milk Analyzer Machine, Milk Testing, Milk Quality Control, Ekomilk Ultra pro in Sri Ganganagar, Ekomilk Ultra pro in Bikaner, Ekomilk Ultra pro in Hanumangarh, Ekomilk Ultra pro in Anupgarh, Ekomilk Ultra pro Near Me, Jai Shree Equipment Dairy  Best Milk Analyzer Machine in Sri Ganganagar, Buy Ekomilk Ultra pro in Bikaner, Ekomilk Ultra pro Price in Hanumangarh, Ekomilk Ultra pro Features and Benefits, How to Use Ekomilk Ultra pro, Ekomilk Ultra pro Maintenance Tips",
   },
   {
-    id: 4,
+    id: 5,
     name: "Advance Milk Analyzer Plus",
     url: "advance-milk-analyzer-plus",
     updatedAt: "2026-07-10",
@@ -4375,7 +4374,7 @@ export const MilkTestingEquipment: Products[] = [
       "Advance Milk Analyzer plus, milk fat machine, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk testing instrument, milk quality analyzer, milk analyzer Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy technology Anupgarh, milk quality control Sri Ganganagar, milk analysis Bikaner, milk testing Hanumangarh, milk analyzer machine Anupgarh, milk testing instrument Sri Ganganagar, milk quality analyzer Bikaner, Advance Milk Analyzer Plus Anupgarh, Advance Milk Analyzer Plus Bikaner, Advance Milk Analyzer Plus Sri Ganganagar, Advance Milk Analyzer Plus Hanumangarh, milk fat testing, milk protein testing, milk SNF testing, milk density testing, milk quality assurance, milk collection centers",
   },
   {
-    id: 5,
+    id: 6,
     name: "Milk Analyzer Lactoscan",
     url: "milk-analyzer-lactoscan",
     updatedAt: "2026-07-10",
@@ -4503,7 +4502,7 @@ export const MilkTestingEquipment: Products[] = [
   },
 
   {
-    id: 6,
+    id: 7,
     name: "Milk Analyzer Lactoscan With Stirrer",
     url: "milk-analyzer-lactoscan-with-stirrer",
     updatedAt: "2026-07-10",
@@ -4636,7 +4635,7 @@ export const MilkTestingEquipment: Products[] = [
       "Milk Analyzer Lactoscan With Stirrer, Lactoscan Milk Analyzer With Stirrer, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk testing instrument, milk analyzer Sri Ganganagar, Lactoscan Sri Ganganagar, milk testing machine Sri Ganganagar, dairy equipment Sri Ganganagar, dairy machinery Sri Ganganagar, milk quality control Sri Ganganagar, milk analysis Sri Ganganagar, milk testing Sri Ganganagar, milk analyzer machine Sri Ganganagar, milk testing instrument Sri Ganganagar, milk analyzer Bikaner, Lactoscan Bikaner, milk testing machine Bikaner, dairy equipment Bikaner, dairy machinery Bikaner, milk quality control Bikaner, milk analysis Bikaner, milk testing Bikaner, milk analyzer machine Bikaner, milk testing instrument Bikaner, milk analyzer Hanumangarh, Lactoscan Hanumangarh, milk testing machine Hanumangarh, dairy equipment Hanumangarh, dairy machinery Hanumangarh, milk quality control Hanumangarh, milk analysis Hanumangarh, milk testing Hanumangarh, milk analyzer machine Hanumangarh, milk testing instrument Hanumangarh, milk analyzer Anupgarh, Lactoscan Anupgarh, milk testing machine Anupgarh, dairy equipment Anupgarh, dairy machinery Anupgarh, milk quality control Anupgarh, milk analysis Anupgarh, milk testing Anupgarh, milk analyzer machine Anupgarh, milk testing instrument Anupgarh, Jai Shree Equipment Dairy, Jai Shree Equipment Dairy Sri Ganganagar, Jai Shree Equipment Dairy Bikaner, Jai Shree Equipment Dairy Hanumangarh, Jai Shree Equipment Dairy Anupgarh",
   },
   {
-    id: 7,
+    id: 8,
     name: "Advance Max Machine",
     url: "advance-max-machine",
     updatedAt: "2026-07-11",
@@ -4803,7 +4802,7 @@ export const MilkTestingEquipment: Products[] = [
       "Advance Max, Milk Analyzer Advance, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk analyzer machine",
   },
   {
-    id: 8,
+    id: 9,
     name: "Advance Milk Analyzer Pro20",
     url: "advance-milk-analyzer-pro20",
     updatedAt: "2026-07-11",
@@ -4935,7 +4934,7 @@ export const MilkTestingEquipment: Products[] = [
       "Advance Milk Analyzer Pro20, Advance Milk Analyzer Plus, Advance Milk Analyzer Max, Advance Max, Milk Analyzer Advance, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk analyzer machine, Lactoscan Milk Analyser, Milk Analyzer Lactoscan",
   },
   {
-    id: 9,
+    id: 10,
     name: "Advance Milk Analyzer Plus with Ultrasonic Stirrer & Lithium Battery",
     url: "advance-milk-analyzer-plus-with-ultrasonic-stirrer-lithium-battery",
     updatedAt: "2026-07-11",
@@ -5071,7 +5070,7 @@ export const MilkTestingEquipment: Products[] = [
       "Advance Milk Analyzer Plus, ultrasonic milk analyzer, lithium battery milk analyzer, battery operated milk analyzer, milk testing machine India, milk quality control machine, dairy milk analyzer machine Rajasthan, milk analyzer Sri Ganganagar, milk testing machine Bikaner, dairy milk analyzer machine Hanumangarh, dairy milk fat testing machine Anupgarh, milk fat testing machine, milk SNF testing machine, milk protein testing equipment, ultrasonic milk analyzer for dairy farms",
   },
   {
-    id: 10,
+    id: 11,
     name: "Ekomilk Ultra Milk Analyzer with Digital Milk Stirrer",
     url: "ekomilk-ultra-milk-analyzer-digital-stirrer",
     updatedAt: "2026-07-11",
@@ -5216,7 +5215,7 @@ export const MilkTestingEquipment: Products[] = [
       "ekomilk ultra milk analyzer, ultrasonic milk stirrer machine, milk analyzer with stirrer india, milk testing machine for dairy farms, milk fat snf testing machine, ultrasonic milk analyzer india, milk quality testing equipment, digital milk analyzer machine, dairy milk testing machine rajasthan, milk analyzer machine sri ganganagar, milk testing machine bikaner, dairy equipment hanumangarh, milk analyzer anupgarh, milk testing machine for collection center, milk analyzer price india, best milk analyzer machine india, milk analyzer supplier rajasthan, dairy milk analyzer machine india, milk analyzer with ultrasonic stirrer, milk testing equipment for dairy labs",
   },
   {
-    id: 11,
+    id: 12,
     name: "Ekomilk Ultra Milk Analyzer with Ultrasonic Milk Stirrer",
     url: "ekomilk-ultra-milk-analyzer-ultrasonic-stirrer",
     updatedAt: "2026-07-11",
@@ -5377,7 +5376,7 @@ export const MilkTestingEquipment: Products[] = [
       "ekomilk ultra milk analyzer, ultrasonic milk stirrer machine, milk analyzer with stirrer india, milk testing machine for dairy farms, milk fat snf testing machine, ultrasonic milk analyzer india, milk quality testing equipment, digital milk analyzer machine, dairy milk testing machine rajasthan, milk analyzer machine sri ganganagar, milk testing machine bikaner, dairy equipment hanumangarh, milk analyzer anupgarh, milk testing machine for collection center, milk analyzer price india, best milk analyzer machine india, milk analyzer supplier rajasthan, dairy milk analyzer machine india, milk analyzer with ultrasonic stirrer, milk testing equipment for dairy labs",
   },
   {
-    id: 12,
+    id: 13,
 
     name: "Ekomilk Ultra Machine",
 
@@ -5595,7 +5594,7 @@ export const MilkTestingEquipment: Products[] = [
       "ekomilk ultra, ekomilk ultra milk analyzer, ekomilk ultra analyzer machine, ekomilk ultra machine, ekomilk ultra machine price, ekomilk ultra price in india, ekomilk ultra near me, ekomilk ultra nearby, ekomilk ultra milk analyzer near me, digital milk analyzer machine, automatic milk analyzer machine, ultrasonic milk analyzer, milk analyzer machine india, milk testing machine, dairy milk testing machine, milk fat testing machine, milk fat snf testing machine, milk quality testing machine, milk analyzer supplier rajasthan, milk analyzer machine rajasthan, dairy equipment supplier india, milk testing equipment india, milk analyzer for dairy farm, milk analyzer for milk collection center, milk analyzer for dairy cooperative, dairy laboratory equipment, milk analyzer machine supplier, electronic milk analyzer, portable milk analyzer machine, milk adulteration testing machine, milk analyzer manufacturer india, dairy milk analyzer supplier, smart milk analyzer machine, dairy farm testing equipment, milk analyzer with printer, high accuracy milk analyzer, bulk milk testing machine, dairy automation equipment, milk analyzer for village dairy, dairy equipment manufacturer india, milk testing laboratory equipment, dairy quality testing equipment, SNF testing machine for milk, digital fat testing machine, milk collection center equipment, milk analyzer dealer rajasthan, milk analyzer in sri ganganagar, dairy equipment in rajasthan, ultrasonic milk testing machine, best milk analyzer machine in india,",
   },
   {
-    id: 13,
+    id: 14,
 
     name: "Advance Milk Analyzer Ultra",
 
@@ -6277,7 +6276,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Milk Analyzer , milk fat machine, milk testing machine, milk quality testing, milk analysis, milk testing instrument, milk analyzer, milk testing device, milk analyzer machine Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy machinery Anupgarh, milk quality testing Sri Ganganagar, milk analysis Bikaner, milk testing instrument Hanumangarh, milk analyzer Anupgarh, milk testing device Sri Ganganagar, milk testing device Bikaner, milk testing device Hanumangarh, milk testing device Anupgarh, advanced milk analyzer machine Sri Ganganagar, latest milk testing machine Bikaner, high quality dairy equipment Hanumangarh, efficient dairy machinery Anupgarh, accurate milk quality testing Sri Ganganagar, reliable milk analysis Bikaner, precise milk testing instrument Hanumangarh, modern milk analyzer Anupgarh, cutting edge milk testing device Sri Ganganagar, state of the art milk testing device Bikaner, top notch milk testing device Hanumangarh, best in class milk testing device Anupgarh,  milk analyzer machine, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk testing instrument, milk analyzer, milk testing device, milk analyzer machine Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy machinery Anupgarh, milk quality testing Sri Ganganagar, milk analysis Bikaner, milk testing instrument Hanumangarh, milk analyzer Anupgarh, milk testing device Sri Ganganagar, milk testing device Bikaner, milk testing device Hanumangarh, milk testing device Anupgarh, advanced milk analyzer machine Sri Ganganagar, latest milk testing machine Bikaner, high quality dairy equipment Hanumangarh, efficient dairy machinery Anupgarh, accurate milk quality testing Sri Ganganagar, reliable milk analysis Bikaner, precise milk testing instrument Hanumangarh, modern milk analyzer Anupgarh, cutting edge milk testing device Sri Ganganagar, state of the art milk testing device Bikaner, top-notch milk testing device Hanumangarh, best-in-class milk testing device Anupgarh",
   },
   {
-    id: 3,
+    id: 4,
     name: "Ekomilk Pro Analyzer",
     url: "ekomilk-pro-analyzer",
     updatedAt: "2026-07-12",
@@ -6418,7 +6417,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Ekomilk Pro, milk fat machine, Ekomilk Milk Analyzer, Milk Analyzer Machine, Milk Testing, Milk Quality Control, Ekomilk Ultra pro in Sri Ganganagar, Ekomilk Ultra pro in Bikaner, Ekomilk Ultra pro in Hanumangarh, Ekomilk Ultra pro in Anupgarh, Ekomilk Ultra pro Near Me, Jai Shree Equipment Dairy  Best Milk Analyzer Machine in Sri Ganganagar, Buy Ekomilk Ultra pro in Bikaner, Ekomilk Ultra pro Price in Hanumangarh, Ekomilk Ultra pro Features and Benefits, How to Use Ekomilk Ultra pro, Ekomilk Ultra pro Maintenance Tips",
   },
   {
-    id: 4,
+    id: 5,
     name: "Advance Milk Analyzer Plus Machine",
     url: "advance-milk-analyzer-plus-machine",
     updatedAt: "2026-07-12",
@@ -6564,7 +6563,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Milk Analyzer plus, milk fat machine, milk testing machine, milk quality control, milk analysis, milk testing, milk analyzer machine, milk testing instrument, milk quality analyzer, milk analyzer Sri Ganganagar, milk testing machine Bikaner, dairy equipment Hanumangarh, dairy technology Anupgarh, milk quality control Sri Ganganagar, milk analysis Bikaner, milk testing Hanumangarh, milk analyzer machine Anupgarh, milk testing instrument Sri Ganganagar, milk quality analyzer Bikaner, Advance Milk Analyzer Plus Anupgarh, Advance Milk Analyzer Plus Bikaner, Advance Milk Analyzer Plus Sri Ganganagar, Advance Milk Analyzer Plus Hanumangarh, milk fat testing, milk protein testing, milk SNF testing, milk density testing, milk quality assurance, milk collection centers",
   },
   {
-    id: 5,
+    id: 6,
     name: "Lactoscan Milk Analyzer ",
     url: "lactoscan-milk-analyzer",
     updatedAt: "2026-07-12",
@@ -6715,7 +6714,7 @@ export const MilkAnalyzerMachines: Products[] = [
   },
 
   {
-    id: 6,
+    id: 7,
     name: "Lactoscan Milk Analyzer With Stirrer",
     url: "lactoscan-milk-analyzer-with-stirrer",
     updatedAt: "2026-07-12",
@@ -6874,7 +6873,7 @@ export const MilkAnalyzerMachines: Products[] = [
   },
 
   {
-    id: 7,
+    id: 8,
     name: "Advance Max Combo Machine",
     url: "advance-max-combo",
     updatedAt: "2026-07-12",
@@ -7025,7 +7024,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Max Combo Machine, Advance Max Milk Analyzer, Advance milk testing machine, milk analyzer with data processor, milk collection system, milk fat testing machine, FAT SNF testing machine, milk quality analyzer, dairy equipment, dairy machinery, milk analysis machine, milk collection centre equipment, Jai Shree Equipment Dairy",
   },
   {
-    id: 8,
+    id: 9,
     name: "Advance Pro20 milk Analyzer",
     url: "advance-pro20-milk-analyzer",
     updatedAt: "2026-07-12",
@@ -7175,7 +7174,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Milk Analyzer Pro20, Advance Milk Analyzer Plus, Advance Milk Analyzer Max, Advance Max, Milk Analyzer Advance, milk testing machine, dairy equipment, dairy machinery, dairy technology, milk quality testing, milk analysis, milk analyzer machine, Lactoscan Milk Analyser, Milk Analyzer Lactoscan",
   },
   {
-    id: 9,
+    id: 10,
     name: "Advance Milk Analyzer with Ultrasonic Stirrer & Lithium Battery",
     url: "advance-milk-analyzer-with-ultrasonic-stirrer-lithium-battery",
     updatedAt: "2026-07-12",
@@ -7317,7 +7316,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Milk Analyzer Plus, ultrasonic milk analyzer, lithium battery milk analyzer, battery operated milk analyzer, milk testing machine India, milk quality control machine, dairy milk analyzer machine Rajasthan, milk analyzer Sri Ganganagar, milk testing machine Bikaner, dairy milk analyzer machine Hanumangarh, dairy milk fat testing machine Anupgarh, milk fat testing machine, milk SNF testing machine, milk protein testing equipment, ultrasonic milk analyzer for dairy farms",
   },
   {
-    id: 10,
+    id: 11,
     name: "Ekomilk Ultra with Digital Milk Stirrer",
     url: "ekomilk-ultra-digital-stirrer",
     updatedAt: "2026-07-12",
@@ -7465,7 +7464,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "ekomilk ultra milk analyzer, ultrasonic milk stirrer machine, milk analyzer with stirrer india, milk testing machine for dairy farms, milk fat snf testing machine, ultrasonic milk analyzer india, milk quality testing equipment, digital milk analyzer machine, dairy milk testing machine rajasthan, milk analyzer machine sri ganganagar, milk testing machine bikaner, dairy equipment hanumangarh, milk analyzer anupgarh, milk testing machine for collection center, milk analyzer price india, best milk analyzer machine india, milk analyzer supplier rajasthan, dairy milk analyzer machine india, milk analyzer with ultrasonic stirrer, milk testing equipment for dairy labs",
   },
   {
-    id: 11,
+    id: 12,
     name: "Ekomilk Ultra with Ultrasonic Milk Stirrer",
     url: "ekomilk-ultra-ultrasonic-stirrer",
     updatedAt: "2026-07-12",
@@ -7625,7 +7624,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "ekomilk ultra milk analyzer, ultrasonic milk stirrer machine, milk analyzer with stirrer india, milk testing machine for dairy farms, milk fat snf testing machine, ultrasonic milk analyzer india, milk quality testing equipment, digital milk analyzer machine, dairy milk testing machine rajasthan, milk analyzer machine sri ganganagar, milk testing machine bikaner, dairy equipment hanumangarh, milk analyzer anupgarh, milk testing machine for collection center, milk analyzer price india, best milk analyzer machine india, milk analyzer supplier rajasthan, dairy milk analyzer machine india, milk analyzer with ultrasonic stirrer, milk testing equipment for dairy labs",
   },
   {
-    id: 12,
+    id: 13,
 
     name: "Ekomilk Ultra Digital Machine",
 
@@ -7865,7 +7864,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "ekomilk ultra, ekomilk ultra Digital, ekomilk ultra milk analyzer, ekomilk ultra analyzer machine, ekomilk ultra machine, ekomilk ultra machine price, ekomilk ultra price in india, ekomilk ultra near me, ekomilk ultra nearby, ekomilk ultra milk analyzer near me, digital milk analyzer machine, automatic milk analyzer machine, ultrasonic milk analyzer, milk analyzer machine india, milk testing machine, dairy milk testing machine, milk fat testing machine, milk fat snf testing machine, milk quality testing machine, milk analyzer supplier rajasthan, milk analyzer machine rajasthan, dairy equipment supplier india, milk testing equipment india, milk analyzer for dairy farm, milk analyzer for milk collection center, milk analyzer for dairy cooperative, dairy laboratory equipment, milk analyzer machine supplier, electronic milk analyzer, portable milk analyzer machine, milk adulteration testing machine, milk analyzer manufacturer india, dairy milk analyzer supplier, smart milk analyzer machine, dairy farm testing equipment, milk analyzer with printer, high accuracy milk analyzer, bulk milk testing machine, dairy automation equipment, milk analyzer for village dairy, dairy equipment manufacturer india, milk testing laboratory equipment, dairy quality testing equipment, SNF testing machine for milk, digital fat testing machine, milk collection center equipment, milk analyzer dealer rajasthan, milk analyzer in sri ganganagar, dairy equipment in rajasthan, ultrasonic milk testing machine, best milk analyzer machine in india,",
   },
   {
-    id: 13,
+    id: 14,
 
     name: "Advance Milk Analyzer Ultra Machine",
 
@@ -8073,7 +8072,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Milk Analyzer Ultra, milk analyzer machine, digital milk analyzer, automatic milk testing machine, dairy milk analyzer, milk FAT testing machine, SNF testing machine, milk quality testing machine, dairy testing equipment, milk analyzer machine India, milk analyzer Sri Ganganagar, milk analyzer Bikaner, dairy equipment Hanumangarh, milk testing machine Suratgarh, milk analyzer Anupgarh, dairy lab equipment, milk collection center machine, automatic dairy analyzer, smart milk analyzer machine, best milk analyzer machine India, professional milk testing machine, milk analyzer supplier Rajasthan, digital dairy testing machine, protein testing milk analyzer, lactose testing machine, dairy automation equipment, milk testing equipment Rajasthan, high accuracy milk analyzer machine, dairy farm machine, milk testing device, dairy analyzer machine, milk analyzer for dairy plant",
   },
   {
-    id: 14,
+    id: 15,
     name: "Advance Bond Machine",
     url: "advance-bond-machine",
     updatedAt: "2026-07-12",
@@ -8300,7 +8299,7 @@ export const MilkAnalyzerMachines: Products[] = [
       "Advance Bond Machine, milk analyzer machine, milk analyzer for dairy farms, milk testing machine, milk fat testing machine, SNF testing machine, CLR testing machine, dairy milk analyzer, milk collection machine, DPU milk machine, milk ultrasonic stirrer, weighing scale machine, thermal printer milk machine, dairy equipment, automatic milk analyzer, milk collection system, dairy farm equipment, milk quality testing machine, milk analyzer Rajasthan, milk analyzer Ganganagar, milk analyzer Bikaner, milk analyzer Hanumangarh, milk analyzer Anupgarh, dairy automation machine, milk collection software machine",
   },
   {
-    id: 15,
+    id: 16,
     name: "Advance Milk Bond Machine",
     url: "advance-milk-bond-machine",
     updatedAt: "2026-07-12",
