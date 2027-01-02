@@ -25,6 +25,11 @@ type FeedItem = {
   mpn?: string;
 };
 
+const BRAND_OVERRIDES_BY_ID: Record<string, string> = {
+  'amcs-9': 'Advance',
+  'amcs-17': 'LactoTrack',
+};
+
 const asRecords = (items: unknown): RawRecord[] =>
   Array.isArray(items)
     ? items.filter((item): item is RawRecord => Boolean(item && typeof item === 'object'))
@@ -40,19 +45,39 @@ const escapeXml = (str = '') =>
 
 const escapeCdata = (str = '') => String(str).replace(/]]>/g, ']]]]><![CDATA[>');
 
-const cleanBrandValue = (raw: string): string => {
-  const cleaned = raw
-    .replace(/\b(ultra\s*pro|ultra\s*mb|ultra\s*v\d+|ultra|max|pro\s*20|plus|bond|combo|dual|gold|machine|analyzer|separator|milk)\b/gi, '')
+const cleanBrandValue = (raw: string, id: string): string => {
+  if (BRAND_OVERRIDES_BY_ID[id]) return BRAND_OVERRIDES_BY_ID[id];
+
+  let brand = raw.trim();
+  if (!brand) return DEFAULT_BRAND;
+
+  if (brand.includes('&')) {
+    brand = brand.split('&')[0].trim();
+  }
+
+  const cleaned = brand
+    .replace(
+      /\b(ultra\s*pro|ultra\s*mb|ultra\s*v\d+|ultra|max|pro\s*20|plus|bond|combo|dual|gold|machine|analyzer|separator|milk)\b/gi,
+      ''
+    )
     .replace(/\s{2,}/g, ' ')
     .trim();
-  return cleaned || raw.trim();
+
+  return cleaned || brand;
 };
 
-const resolveBrand = (record: RawRecord, title: string, description: string): string => {
+const resolveBrand = (
+  record: RawRecord,
+  id: string,
+  title: string,
+  description: string
+): string => {
+  if (BRAND_OVERRIDES_BY_ID[id]) return BRAND_OVERRIDES_BY_ID[id];
+
   // 1. Direct brand/manufacturer field (agar ho)
   for (const key of ['brand', 'manufacturer']) {
     const val = record[key];
-    if (typeof val === 'string' && val.trim()) return val.trim();
+    if (typeof val === 'string' && val.trim()) return cleanBrandValue(val, id);
   }
 
   // 2. products.ts ke features array mein { key: "Brand", value: "..." }
@@ -61,21 +86,32 @@ const resolveBrand = (record: RawRecord, title: string, description: string): st
       const key = String(feat.key ?? '').trim().toLowerCase();
       const val = typeof feat.value === 'string' ? feat.value.trim() : '';
       if (key === 'brand' && val) {
-        return cleanBrandValue(val);
+        return cleanBrandValue(val, id);
       }
     }
   }
 
-  // 3. specifications object (spareparts.ts) mein Brand / BrandCompatibility
+  // 3. products.ts ke specsTable array mein { label: "Brand", value: "..." }
+  if (Array.isArray(record.specsTable)) {
+    for (const row of asRecords(record.specsTable)) {
+      const label = String(row.label ?? '').trim().toLowerCase();
+      const val = typeof row.value === 'string' ? row.value.trim() : '';
+      if (label === 'brand' && val) {
+        return cleanBrandValue(val, id);
+      }
+    }
+  }
+
+  // 4. specifications object (spareparts.ts) mein Brand / BrandCompatibility
   if (record.specifications && typeof record.specifications === 'object') {
     const specs = record.specifications as RawRecord;
     for (const key of ['Brand', 'brand', 'BrandCompatibility']) {
       const val = specs[key];
-      if (typeof val === 'string' && val.trim()) return cleanBrandValue(val.trim());
+      if (typeof val === 'string' && val.trim()) return cleanBrandValue(val.trim(), id);
     }
   }
 
-  // 4. Keywords / title se automatic prefix extraction (agar brand token pehle ya keywords mein ho)
+  // 5. Keywords / title se automatic prefix extraction
   const keywordsList = Array.isArray(record.keywords)
     ? record.keywords.map((k) => String(k).toLowerCase())
     : String(record.keywords ?? '')
@@ -84,24 +120,32 @@ const resolveBrand = (record: RawRecord, title: string, description: string): st
 
   const kwBrand = keywordsList
     .map((k) => k.trim())
-    .find((k) => /^(ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)\b/.test(k));
+    .find((k) =>
+      /^(lactotrack|ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)\b/.test(k)
+    );
 
   if (kwBrand) {
-    const match = kwBrand.match(/^(ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)/);
+    const match = kwBrand.match(
+      /^(lactotrack|ekomilk|lactoscan|paras(\s+gold)?|dairy\s+khata|krei|advance|jsed)/
+    );
     if (match) {
-      return match[0]
+      const formatted = match[0]
         .split(/\s+/)
-        .map((w) => (w === 'jsed' || w === 'krei' ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+        .map((w) =>
+          w === 'jsed' || w === 'krei' ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)
+        )
         .join(' ');
+      return cleanBrandValue(formatted, id);
     }
   }
 
   const titleMatch = `${title} ${description}`.match(
-    /\b(Paras Gold|Paras|Ekomilk|Lactoscan|Dairy Khata|KREI|Advance|JSED)\b/i
+    /\b(LactoTrack|Paras Gold|Paras|Ekomilk|Lactoscan|Dairy Khata|KREI|Advance|JSED)\b/i
   );
   if (titleMatch) {
     const found = titleMatch[1];
-    return /^(jsed|krei)$/i.test(found) ? found.toUpperCase() : found;
+    const formatted = /^(jsed|krei)$/i.test(found) ? found.toUpperCase() : found;
+    return cleanBrandValue(formatted, id);
   }
 
   return DEFAULT_BRAND;
@@ -186,7 +230,7 @@ export const GET: APIRoute = async () => {
         imageLink,
         availability: 'in_stock',
         priceInr,
-        brand: resolveBrand(p, title, description),
+        brand: resolveBrand(p, uniqueId, title, description),
         productType: group.productType,
       });
     });
@@ -217,7 +261,7 @@ export const GET: APIRoute = async () => {
       imageLink,
       availability,
       priceInr,
-      brand: resolveBrand(sp, title, description),
+      brand: resolveBrand(sp, uniqueId, title, description),
       productType: String(sp.category ?? 'Milk Analyzer Spare Parts'),
       mpn: typeof sp.sku === 'string' ? sp.sku : undefined,
     });
